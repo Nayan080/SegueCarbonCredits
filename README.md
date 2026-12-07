@@ -23,7 +23,7 @@ npm run build
 
 ## Architecture
 
-- `index.html`, `src/main.js`, `src/styles.css`: accessible, responsive, progressively enhanced multi-page website.
+- `index.html`, `src/client.js`, `src/styles.css`: accessible, responsive, progressively enhanced multi-page website.
 - `src/scenario.js`: input-only illustrative financial arithmetic; no land-area credit rates or market prices are embedded.
 - `api/assessment.js`, `api/contact.js`: Vercel serverless form endpoints with input validation, same-origin checks, a honeypot, hashed-IP rate limiting and optional Resend notifications.
 - `supabase/migrations/001_initial_schema.sql`: Postgres records, audit/status history, roles, owner/admin RLS policies, private project document bucket and only the two intended anonymous write RPCs.
