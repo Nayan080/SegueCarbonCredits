@@ -20,5 +20,6 @@ test('rejects invalid areas and exposes a methodology status for all pathways', 
   assert.equal(areaToSquareMetres('NaN', 'Hectare'), null);
   assert.equal(Object.keys(pathwayIntelligence).length, 14);
   assert.match(pathwayIntelligence['13'].methodology[0].scope, /not a generic regenerative agriculture/);
-  assert.match(pathwayIntelligence['11'].methodology[0].code, /No direct biochar method/);
+  assert.match(pathwayIntelligence['11'].methodology[0].code, /Puro Biochar.*Verra VM0044.*Gold Standard PARC/);
+  assert.match(pathwayIntelligence['11'].methodology[0].scope, /No direct BEE biochar/);
 });

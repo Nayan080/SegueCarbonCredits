@@ -1,4 +1,5 @@
 import { enableInlineValidation, isPending, loadingState, retryButton, showFeedback, validateFields, withPending } from './ui-state.js';
+import { operatingStages, optionLabel, telemetryOptions } from './intake.js';
 
 export const projectStatuses = [
   'Submitted','Under Initial Review','Information Required','Preliminary Screening Completed',
@@ -112,7 +113,10 @@ const factSection = (title, pairs) => {
 
 function assessmentFacts(row) {
   const a = row.applicant ?? {};
+  const fitLabels = { priority:'High fit for priority screening', review:'Prior consideration / additionality review', screen:'Methodology and grouped scale review' };
+  const intake = [['Operating status',optionLabel(operatingStages,a.operational_status)],['Initial monitoring evidence',optionLabel(telemetryOptions,a.telemetry_readiness)],['Preliminary screen',fitLabels[a.preliminary_fit]]];
   return factSection('Applicant', [['Name',a.full_name],['Applicant type',a.applicant_type],['Email',a.email],['Phone',a.phone]])
+    + (a.asset_type?factSection('Intake screening',intake):'')
     + factSection('Location and resource', [['Country',a.country],['State or territory',a.state],['District',a.district],['Village or town',a.village],['Approximate location',a.location],['Resource',a.resource],['Rights',a.ownership],['Area',a.area&&[a.area,a.unit].filter(Boolean).join(' ')],['Use',a.land_use],['Documents available',a.land_records],['Other carbon project',a.other_project],['Current practices',a.vegetation],['Proposed activity',a.proposed_activity],['Expected duration (years)',a.duration],['Pathway of interest',a.interest],['Operating scale',a.capacity],['Other information',a.notes]]);
 }
 

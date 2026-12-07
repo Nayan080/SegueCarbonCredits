@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import assessment from '../api/assessment.js';
 import contact from '../api/contact.js';
+import { assessmentConsentVersion } from '../src/intake.js';
 
 function fakeRequest(method, headers={}) { return { method, headers, async *[Symbol.asyncIterator]() {} }; }
 function fakeResponse() { return { headers:{}, status(code){this.code=code;return this;}, setHeader(k,v){this.headers[k]=v;return this;}, end(body){this.body=body;} }; }
@@ -78,6 +79,30 @@ test('an expired account token cannot silently create an anonymous assessment',a
     await assessment(post(application,{authorization:'Bearer expired-test-token'}),response);
     assert.equal(response.code,401);
     assert.match(JSON.parse(response.body).error,/Sign in again/);
+    assert.equal(mock.mock.callCount(),1);
+  });
+});
+
+test('grouped intake stores the attested inputs and computes screening on the server',async t=>{
+  await withBackend(t,async()=>{
+    const mock=t.mock.method(globalThis,'fetch',async (url,request)=>{
+      assert.match(url,/submit_public_assessment$/);
+      const {p_payload}=JSON.parse(request.body);
+      assert.equal(p_payload.resource,'Grid-connected rooftop solar');
+      assert.equal(p_payload.capacity,'50 kW');
+      assert.equal(p_payload.telemetry_readiness,'energy');
+      assert.equal(p_payload.applicant_type,'OEM / EPC Installer');
+      assert.equal(p_payload.preliminary_fit,'review');
+      assert.equal(p_payload.consent_notice_version,assessmentConsentVersion);
+      return Response.json('SCC-TEST1234');
+    });
+    const body={...application,asset_type:'rooftop-solar',operational_status:'planned',capacity:'50 kW',telemetry_readiness:'energy',applicant_role:'installer',preliminary_fit:'priority'};
+    const rejected=fakeResponse();
+    await assessment(post({...body,consent:false}),rejected);
+    assert.equal(rejected.code,400);
+    const accepted=fakeResponse();
+    await assessment(post(body),accepted);
+    assert.equal(accepted.code,201);
     assert.equal(mock.mock.callCount(),1);
   });
 });

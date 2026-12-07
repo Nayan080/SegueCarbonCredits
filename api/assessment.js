@@ -1,4 +1,5 @@
 import { authenticatedUser, configured, ipHash, json, maybeNotify, readJson, RequestError, rpc, sameOrigin } from './_shared.js';
+import { applicantRoles, assessmentConsentVersion, assetTypes, operatingStages, optionLabel, preliminaryFit, telemetryOptions } from '../src/intake.js';
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phonePattern = /^\+?[0-9 ()-]{8,20}$/;
@@ -14,6 +15,17 @@ export default async function handler(req, res) {
       .map(key=>[key,typeof body[key]==='string'?body[key].trim().slice(0,key==='notes'?1800:240):'']));
     if (safe.country && safe.country!=='India') return json(res,400,{error:'This assessment is for resources in India.'});
     safe.country='India';
+    if (body.asset_type !== undefined) {
+      const {asset_type,operational_status,telemetry_readiness,applicant_role}=body;
+      const resource=optionLabel(assetTypes,asset_type), role=optionLabel(applicantRoles,applicant_role);
+      if (!resource||!role||!optionLabel(operatingStages,operational_status)||!optionLabel(telemetryOptions,telemetry_readiness)||!safe.capacity) {
+        return json(res,400,{error:'Complete your asset type, operating status, capacity, monitoring and applicant role.'});
+      }
+      Object.assign(safe,{
+        asset_type,operational_status,telemetry_readiness,applicant_role,resource,applicant_type:role,
+        preliminary_fit:preliminaryFit(asset_type,operational_status),consent_notice_version:assessmentConsentVersion,
+      });
+    }
     const required=['full_name','state','district','resource','interest'];
     if (body.consent!==true || required.some(key=>!safe[key]) || !emailPattern.test(safe.email) || !phonePattern.test(safe.phone)) {
       return json(res,400,{error:'Complete the required fields and confirm your consent.'});

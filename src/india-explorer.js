@@ -50,6 +50,11 @@ const categories = {
 };
 
 const stateKey = name => name.toLowerCase().replaceAll(' ','-');
+const pilotClusters = [
+  ['Western UP & Haryana–Punjab Belt','Parali biochar and CBG / biogas aggregation'],
+  ['NCR / Gujarat / Maharashtra Industrial Corridors','MSME biomass boiler and fuel-switching clusters'],
+  ['Southern & Coastal Agroforestry Belt','FPO grouped agroforestry and livestock methane'],
+];
 
 function result(region, category) {
   const possible = region ? region[3].split(' ') : Object.keys(categories);
@@ -60,9 +65,7 @@ function result(region, category) {
       const [title, id, description] = categories[key];
       return `<li><a data-link href="/opportunities#${id}">${title} <span aria-hidden="true">↗</span></a><p>${description}</p></li>`;
     }).join('')}</ul>`:'<p>No examples match this state and category.</p><button type="button" class="button button-outline button-small" data-clear-map-category>Show all pathways for this state</button>'}
-    <div class="exp-public-list"><strong>Public project directory</strong>
-      <p>No reviewed project locations have been published.</p><a data-link href="/opportunities">Browse all project pathways</a>
-    </div>`;
+    <p class="exp-public-list"><a data-link href="/opportunities">Browse all project pathways</a></p>`;
 }
 
 export function IndiaOpportunityMap() {
@@ -71,9 +74,8 @@ export function IndiaOpportunityMap() {
     <p>Select a state or territory to explore the resources and activities that might be considered there.</p></div>
     <div class="exp-map-grid"><figure class="exp-map-figure">
       <div class="exp-map-art">
-        <svg viewBox="48 150 686 790" role="img" aria-label="Survey of India state and union territory boundaries">
-          <image href="/public/india-states.svg" width="793.76" height="1122.56"/>
-        </svg>
+        <img data-india-map-image src="/public/india-states.svg" width="794" height="1123" loading="eager" fetchpriority="high" alt="Survey of India state and union territory boundaries">
+        <p data-india-map-fallback hidden>Map unavailable. Use the state or territory selector.</p>
         ${regions.map(([name,x,y]) => `<button type="button" tabindex="-1" class="exp-map-marker" data-map-region="${stateKey(name)}" aria-label="${name}" title="${name}" aria-pressed="false"
           style="--x:${(Number(x)-48)/6.86}%;--y:${(Number(y)-150)/7.9}%"></button>`).join('')}
       </div>
@@ -85,10 +87,25 @@ export function IndiaOpportunityMap() {
       </div>
       <div data-map-result>${result(null,'')}</div><p class="exp-sr" data-map-status role="status"></p>
     </div></div>
+    <section class="market-section market-callout">
+      <h2>Target Pilot Aggregation Clusters (2026–2027 — Illustrative, Not Issued Projects)</h2>
+      <p>These are target regions for outreach and screening. They do not represent active, verified, registered or issued projects.</p>
+      <ul class="market-clusters">${pilotClusters.map(([region,focus])=>`<li><strong>${region}</strong><p>${focus}</p></li>`).join('')}</ul>
+    </section>
   </section>`;
 }
 
 export function bindIndiaMap(root) {
+  const mapImage=root.querySelector('[data-india-map-image]');
+  const mapFallback=root.querySelector('[data-india-map-fallback]');
+  const showMap=()=>root.classList.add('exp-map-ready');
+  const showFallback=()=>{mapImage.hidden=true;mapFallback.hidden=false;};
+  mapImage.addEventListener('load',showMap,{once:true});
+  mapImage.addEventListener('error',showFallback,{once:true});
+  if (mapImage.complete) {
+    if (mapImage.naturalWidth) showMap();
+    else showFallback();
+  }
   const state = root.querySelector('[data-map-state]');
   const category = root.querySelector('[data-map-category]');
   const markers = [...root.querySelectorAll('[data-map-region]')];

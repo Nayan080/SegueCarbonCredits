@@ -22,6 +22,7 @@ export function renderPageHtml(template, path, site = '', missing = false) {
     .replace(/(<meta property="og:description" content=")[^"]*(" *\/?>)/, (_,start,end) => start+escape(description)+end)
     .replace('<!-- page-metadata -->', [
       site ? `<meta name="scc-site-origin" content="${escape(new URL(site).origin)}">` : '',
+      pagePath(path)==='/locations' ? '<link rel="preload" as="image" href="/public/india-states.svg" fetchpriority="high">' : '',
       metadata,
     ].filter(Boolean).join('\n  '));
   if (!missing) return html;

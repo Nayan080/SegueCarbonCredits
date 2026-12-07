@@ -1,11 +1,13 @@
+import { revenueModel } from './market.js';
+
 export const businessStages = [
-  ['Landowner', 'You own land or resources with potential.', 'Start with the location, resource, current use and rights. A preliminary assessment gives us enough context to start a conversation.', 'field', 'Field boundary', 'Resource details', 'Assessment'],
-  ['SegueCarbonCredits', 'We help you understand your carbon potential.', 'We review the details, classify the activity and identify pathways and evidence that may merit technical review.', 'screen', 'Location', 'Resource type', 'Pathway screen'],
-  ['Technical development', 'We coordinate the technical expertise needed to develop your project.', 'Specialists scope baseline studies, sampling, surveys and documentation for the proposed methodology.', 'soil', 'Soil samples', 'Tree inventory', 'Baseline study'],
-  ['Validation & verification', 'Your project follows applicable validation, monitoring and verification requirements.', 'Independent bodies review the design and later check monitored outcomes. The programme reviews evidence under its rules.', 'review', 'Design review', 'Monitoring', 'Independent check'],
-  ['Credit issuance', 'Eligible and verified outcomes may result in issued carbon credits.', 'Only the applicable programme or registry can issue units after its requirements are met. Quantity and vintage come from the issuance record.', 'credits', 'Verified outcome', 'Vintage', 'Registry record'],
-  ['Buyer connection', 'We help connect projects with potential carbon credit buyers.', 'Indian companies and eligible market participants can review project evidence, intended use and terms before discussing a transaction.', 'network', 'Project evidence', 'Buyer review', 'Commercial terms'],
-  ['Landowner value', 'Explore potential economic value while contributing to climate action.', 'Proceeds depend on whether a sale happens and on agreed costs and contract terms. Land management and monitoring can continue after a transaction.', 'value', 'Sale proceeds', 'Project costs', 'Owner share'],
+  ['Asset intake', 'Screen the asset before committing capital.', 'Describe the resource, stage and rights. OEM and EPC installers can identify start-date requirements and plan monitoring before commissioning.', 'field', 'Asset type', 'Operating stage', 'Carbon rights'],
+  ['Group formation', 'Group similar assets under an applicable method.', 'Confirm methodology fit, activity boundaries and eligibility criteria for units that join the group. Agree roles and credit rights in writing.', 'screen', 'Methodology', 'Group criteria', 'Written terms'],
+  ['Digital MRV', 'Build a traceable record for every unit.', 'Prepare a baseline and collect meter readings, IoT telemetry, site records or satellite evidence as allowed by the methodology.', 'soil', 'Meter records', 'Remote evidence', 'Baseline'],
+  ['Validation & verification', 'Independent bodies check the design and monitored outcomes.', 'The accredited body reviews the records against the methodology and reports findings under the programme.', 'review', 'Design review', 'Monitoring', 'Independent check'],
+  ['Credit issuance', 'The programme decides whether to issue credits.', 'Eligible and verified outcomes may result in issued units. Quantity and vintage come from the programme issuance record.', 'credits', 'Verified outcome', 'Vintage', 'Registry record'],
+  ['Permitted market route', 'Follow the rules that govern the issued credits.', 'Domestic CCCs follow the applicable CERC trading rules. Voluntary credits follow the relevant programme and transfer terms.', 'network', 'Credit type', 'Market route', 'Evidence'],
+  ['Revenue share', 'Allocate the agreed share of issued credits.', revenueModel, 'value', 'Credit allocation', 'Project costs', 'Owner share'],
 ];
 
 export const lifecycle = [
@@ -20,7 +22,7 @@ export const lifecycle = [
   ['Monitoring','soil','Collect measurements and records for each reporting period.','Project team, field and data specialists','Metering, field data, monitoring report','Missing readings, equipment or sampling errors','Provide the report for independent verification.'],
   ['Verification','review','An accredited independent body reviews reported outcomes and supporting data.','Accredited verification body','Monitoring report, source data, audit trail','Corrections can change reported quantities','Submit verified results for an issuance decision.'],
   ['Credit issuance','credits','The relevant programme may issue eligible units after its checks.','Programme administrator or registry','Verification outcome, vintage and registry record','Issuance is conditional and quantities can differ from estimates','Review buyer requirements and terms.'],
-  ['Buyer facilitation','network','Share authorized project information and discuss commercial fit.','Project owner, Segue, potential buyers','Registry record, due diligence, proposed terms','No assured buyer, price, or sale','Agree terms and manage transfer if a transaction proceeds.'],
+  ['Trading route and allocation','network','Confirm the permitted market route and apply the written allocation for issued credits.','Project owner, registry and authorized participants','Issuance record, applicable market rules, written rights agreement','No assured buyer, price, or sale','Follow the applicable transfer or exchange process if a transaction proceeds.'],
 ];
 
 export const explorerChoices = [
@@ -28,7 +30,7 @@ export const explorerChoices = [
   ['13','Regenerative agriculture','crop','Working farms and rice systems'],
   ['02','Agroforestry','trees','Farms, orchards and field boundaries'],
   ['01','Afforestation','forest','Suitable non-wetland land with limited tree cover'],
-  ['01','Reforestation','restore','Previously forested or degraded eligible land'],
+  ['01','Reforestation','restore','Previously forested or degraded eligible land','reforestation'],
   ['03','Mangrove restoration','coast','Suitable degraded mangrove habitat'],
   ['05','Biogas','energy','Manure and suitable organic feedstock'],
   ['06','Methane reduction','gas','Eligible landfill or managed waste sources'],
@@ -59,11 +61,11 @@ export const buyerRoles = [
 ];
 
 export const landownerSteps = [
-  ['Choose a resource','Tell us what you own, operate or manage.'],
-  ['Enter location and details','Share a state, district and the details available for the resource.'],
-  ['Review screening information','The preliminary screen helps identify information gaps and questions for technical review.'],
-  ['Explore possible pathways','A specialist can consider whether an applicable method covers the actual activity.'],
-  ['Connect with the team','Discuss boundaries, rights, expected effort and next steps.'],
-  ['Explore feasibility','Technical feasibility, scope, costs and monitoring need separate review.'],
-  ['Track progress','Use the project workspace to follow submitted assessments and requested information.'],
+  ['Asset and operating status','Choose a sample asset and operating stage.'],
+  ['Location','Select a sample state and district.'],
+  ['Scale and monitoring','Think about your unit’s capacity and which measurements are available.'],
+  ['Preliminary fit','The screen highlights the next technical questions.'],
+  ['Role and goal','The real form asks how you’re involved and what you want to achieve.'],
+  ['Contact and consent','The real form asks for contact details only at this step.'],
+  ['Review and submit','Check your answers before sending an enquiry.'],
 ];

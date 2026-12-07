@@ -3,6 +3,8 @@ import { scene, heroOverlay, ecosystemLines } from './experience-visuals.js';
 import { IndiaOpportunityMap, bindIndiaMap } from './india-explorer.js';
 import { BEE_METHODS_URL, pathwayIntelligence } from './project-data.js';
 import { socialImageAlt } from './page-meta.js';
+import { eligibilityRules, fastTrack, GOLD_BIOCHAR_URL, oemTrack, programmeDisclaimer, PURO_BIOCHAR_URL, PURO_ERW_URL, revenueModel, verifiedSource, VERRA_BIOCHAR_URL } from './market.js';
+import { assetTypes, operatingStages, preliminaryFit, telemetryOptions } from './intake.js';
 
 const fieldPhoto = '/public/kerala-fields.webp';
 const number = i => String(i + 1).padStart(2, '0');
@@ -18,8 +20,9 @@ export function CinematicHero(locale = 'en') {
   const hindi=locale==='hi';
   return `<section class="exp-hero">
     <div class="exp-hero-copy"><span class="exp-kicker">${hindi?'भारत में कार्बन परियोजनाएँ':'Carbon projects in India'}</span>
-      <h1>${hindi?'अपनी ज़मीन के लिए <em>संभावनाएँ जानें।</em>':'Find a carbon project <em>that fits your land.</em>'}</h1>
-      <p>${hindi?'भारत में अपनी ज़मीन या संसाधन के बारे में बताइए। हम शुरुआती संभावनाएँ समझने, विशेषज्ञों से जुड़ने और उचित स्थिति में संभावित खरीदारों से बातचीत करने में मदद करते हैं।':'Share what you own or manage in India. We help you identify pathways to assess, coordinate technical specialists and, where a project advances, introduce potential buyers.'}</p>
+      <h1>${hindi?'डिजिटल MRV और <em>समूह कार्बन परियोजनाएँ</em>':'Digital MRV and <em>grouped carbon projects</em>'}</h1>
+      <p>${hindi?'SegueCarbonCredits छोटे और मध्यम भारतीय CBG संयंत्रों, बायोमास बॉयलरों, बायोचार भट्ठियों और व्यावसायिक EV बेड़ों को समूह में जाँचता है। पद्धति के अनुसार मीटर, IoT और उपग्रह रिकॉर्ड उपयोग किए जा सकते हैं।':'SegueCarbonCredits is a Digital MRV (dMRV) and grouped-project aggregation platform for small and mid-sized Indian CBG and biogas plants, biomass boilers, biochar kilns and commercial EV fleets. Group similar assets and plan to collect IoT, meter and satellite evidence where the methodology permits.'}</p>
+      <p class="market-hero-note">${hindi?'समूह में सत्यापन की लागत साझा हो सकती है। अकेले ऑडिट के लिए ₹25–₹80 लाख केवल योजना का अनुमान है।':'Grouped projects can share verification costs. The ₹25L–₹80L standalone audit range is a planning estimate.'}</p>
       <div class="exp-actions">${action('/assessment',hindi?'शुरुआती आकलन शुरू करें':'Start a preliminary assessment')}${action('/process',hindi?'प्रक्रिया देखें':'See how it works',true)}</div>
     </div>
     <figure class="exp-hero-scene">
@@ -68,30 +71,47 @@ export function AnimatedProcessDiagram() {
 }
 
 function projectPanel(projects, index) {
-  const [id, title, kind, resource] = explorerChoices[index];
+  const [id, title, kind, resource,anchor = id] = explorerChoices[index];
   const [, , description, risks, docs] = projects.find(project => project[0] === id);
   const intel = pathwayIntelligence[id];
+  const priority=fastTrack.find(item=>item.id===id);
   const explanation = title === 'Afforestation' ? 'Explore establishing trees on suitable land with limited tree cover, under the applicable method.'
     : title === 'Reforestation' ? 'Explore re-establishing tree cover on eligible land with a documented history of tree loss.'
-    : description;
-  return `${scene(kind)}<div class="exp-panel-copy" id="${id}"><h3>${title}</h3><p>${explanation}</p>
+    : priority?.detail || description;
+  const methodLinks=id==='11'?`${verifiedSource(PURO_BIOCHAR_URL,'Puro biochar')} · ${verifiedSource(VERRA_BIOCHAR_URL,'Verra biochar')} · ${verifiedSource(GOLD_BIOCHAR_URL,'Gold Standard PARC')}`
+    : id==='12'?verifiedSource(PURO_ERW_URL,'Puro enhanced rock weathering')
+    : verifiedSource(BEE_METHODS_URL,'Browse BEE’s methodology catalogue');
+  return `${scene(kind)}<div class="exp-panel-copy" id="${anchor}"><h3>${priority?.title||title}</h3><p>${explanation}</p>
     <dl class="exp-detail-list"><div><dt>Indian application</dt><dd>${intel.india}</dd></div><div><dt>Resource</dt><dd>${resource}</dd></div>
     <div><dt>Eligibility to review</dt><dd>${risks}</dd></div><div><dt>Documents to gather</dt><dd>${docs}</dd></div></dl>
     <details class="audit-method-detail"><summary>Methodology, monitoring and risks</summary>
       <ul>${intel.methodology.map(method=>`<li><b>${method.code}</b> · ${method.name}<p>${method.scope}</p></li>`).join('')}</ul>
       <dl class="exp-detail-list">${[['Eligibility',intel.eligibility],['Baseline',intel.baseline],['Additionality',intel.additionality],['Monitoring',intel.monitoring],['Independent review',intel.verification],['Technical evidence',intel.technical],['Duration',intel.duration],['Co-benefits',intel.coBenefits],['Risk factors',intel.risks]].map(([label, text])=>`<div><dt>${label}</dt><dd>${text}</dd></div>`).join('')}</dl>
-      <a class="exp-text-link" href="${BEE_METHODS_URL}" target="_blank" rel="noopener">Browse BEE’s methodology catalogue ↗</a>
+      ${methodLinks}
     </details>
     ${action('/assessment','Share your project details')}</div>`;
 }
 
 export function ProjectExplorer(projects) {
   const requested = typeof location === 'undefined' ? '' : location.hash.slice(1);
-  const selected = Math.max(0,explorerChoices.findIndex(([id])=>id===requested));
+  const selectedIndex=explorerChoices.findIndex(([id,,,,anchor])=>(anchor||id)===requested);
+  const selected = selectedIndex===-1?explorerChoices.findIndex(([id])=>id===fastTrack[0].id):selectedIndex;
+  const choice=(index,label)=>`<button type="button" data-choice="${index}" aria-pressed="${index===selected}">${label}</button>`;
   return `<section class="exp-wrap exp-section" id="project-explorer" data-exp-control="projects">
     <header class="audit-page-intro"><h1>Explore project <em>pathways.</em></h1><p>Choose an activity to see relevant resources, documents and requirements. Eligibility depends on the applicable methodology and technical review.</p></header>
-    <div class="exp-explorer">
-      <div class="exp-choices" role="group" aria-label="Project categories">${explorerChoices.map((row,index)=>`<button type="button" data-choice="${index}" aria-pressed="${index===selected}">${row[1]}</button>`).join('')}</div>
+    ${eligibilityRules()}
+    <div class="exp-explorer market-explorer">
+      <div class="market-choice-groups">
+        <section aria-labelledby="priority-pathways"><h2 id="priority-pathways">Fast-Track Green Assets</h2>
+          <p>${fastTrackTarget}</p>
+          <div class="exp-choices market-priority-choices" role="group" aria-label="Fast-track pathways">${fastTrack.map(item=>`
+            <div>${choice(explorerChoices.findIndex(([id])=>id===item.id),item.title)}<small>${item.method}</small></div>`).join('')}</div>
+        </section>
+        <section aria-labelledby="other-pathways"><h2 id="other-pathways">All Other Pathways (Longer Horizon / Specialized)</h2>
+          <p>Longer-horizon or specialized projects. Eligibility depends on the applicable programme and methodology.</p>
+          <div class="exp-choices" role="group" aria-label="Longer-horizon or specialized pathways">${explorerChoices.map(([id,title],index)=>fastTrack.some(item=>item.id===id)?'':choice(index,title)).join('')}</div>
+        </section>
+      </div>
       <div class="exp-project-panel exp-panel" data-exp-panel>${projectPanel(projects,selected)}</div>
     </div><p class="exp-sr" role="status" data-exp-status></p>
   </section>`;
@@ -119,11 +139,9 @@ export function CarbonMeasurementVisual() {
   </div></section>`;
 }
 
-const journeyResources = ['Agricultural land','Forest or plantation','Coastal land','Waste or manure','Energy or industrial asset','Other'];
-
 export function LandownerJourney() {
   return `<section class="exp-band exp-soft"><div class="exp-wrap exp-section" id="landowner-journey" data-journey>
-    ${heading('Landowner walkthrough','You Don’t Need to Understand Carbon Markets. <em>We’ll Help You Navigate Them.</em>','Try a short demonstration of what the preliminary assessment and later steps ask for.')}
+    ${heading('Practice walkthrough','Try the assessment <em>without sending anything.</em>','Use sample details to see the steps before starting your enquiry.')}
     <div class="exp-preview-grid"><ol class="exp-preview-steps">${landownerSteps.map(([title],i)=>`<li${i===0?' aria-current="step"':''}><span>${number(i)}</span>${title}</li>`).join('')}</ol>
     <div class="exp-preview">
       <span class="exp-kicker" data-demo-progress>Preview · 01 / 07</span>
@@ -138,7 +156,7 @@ export function LandownerJourney() {
 export function BuyerEcosystem() {
   const roles = buyerRoles.map(([title],i)=>`<button type="button" data-choice="${i}" aria-pressed="${i===0}">${title}</button>`).join('');
   return `<section class="exp-band exp-dark"><div class="exp-wrap exp-section" id="buyer-ecosystem" data-exp-control="buyers">
-    ${heading('Buyer ecosystem','Connecting Climate Projects <em>With the Right Buyers.</em>','Select a participant to see where they fit. Segue facilitates introductions and project discussions. Formal decisions belong to independent bodies and the applicable programme.')}
+    ${heading('Buyer ecosystem','Who reviews a <em>carbon project?</em>','Select a participant to see their role. Segue prepares grouped-project evidence. Independent bodies assess it, and domestic CCC trades follow CERC rules.')}
     <div class="exp-buyer-grid"><div class="exp-buyer-board" data-active="0">
       ${ecosystemLines()}<div class="exp-buyer-hub"><b>S</b><span>SegueCarbonCredits</span></div><div class="exp-buyer-roles" role="group" aria-label="Ecosystem roles">${roles}</div>
     </div><div class="exp-panel exp-buyer-panel" data-exp-panel><div class="exp-panel-copy"><h3>${buyerRoles[0][0]}</h3><p>${buyerRoles[0][1]}</p></div></div></div>
@@ -147,7 +165,25 @@ export function BuyerEcosystem() {
   </div></section>`;
 }
 
-export function ExperienceHome(locale = 'en') {
+const fastTrackTarget = '6–12 month issuance target for qualifying, audit-ready projects. Monitoring, verification and programme approval can take longer.';
+
+function fastTrackHighlights(hindi) {
+  const translations=[
+    ['बायोगैस / कंप्रेस्ड बायोगैस (CBG)','पद्धति के अनुसार गैस मीटर से मीथेन कैप्चर और उत्पादन दर्ज करें।'],
+    ['औद्योगिक बायोमास बॉयलर और ईंधन बदलाव','पात्र बदलाव के लिए ईंधन और ऊर्जा मीटर के रिकॉर्ड रखें।'],
+    ['बायोचार (कृषि अवशेष / पराली)','अवशेष का स्रोत, उत्पादन रिकॉर्ड और टिकाऊ अंतिम उपयोग दर्ज करें।'],
+  ];
+  return `<section class="exp-wrap exp-section audit-home-entry market-fast-track">
+    <h2>${hindi?'त्वरित जाँच के लिए प्राथमिक परिसंपत्तियाँ':'Fast-Track Green Assets'}</h2>
+    <p>${hindi?'तैयार और पात्र परियोजनाओं के लिए क्रेडिट जारी होने का लक्ष्य 6–12 महीने है। सत्यापन और मंज़ूरी में अधिक समय लग सकता है।':fastTrackTarget}</p>
+    <div class="audit-audiences">${fastTrack.map((item,i)=>`<article>
+      <h3>${hindi?translations[i][0]:item.title}</h3><strong>${item.method}</strong><p>${hindi?translations[i][1]:item.detail}</p>
+      ${action(`/opportunities#${item.id}`,hindi?'पद्धति और आवश्यकताएँ':'Review requirements')}
+    </article>`).join('')}</div>
+  </section>`;
+}
+
+export function ExperienceHome(locale = 'en', calculator = '') {
   if (locale==='hi') return `<main class="exp-home">${CinematicHero('hi')}
     <section class="exp-wrap exp-section audit-home-entry"><div class="exp-section-heading"><h2>कहाँ से शुरू करें?</h2></div>
       <div class="audit-audiences">
@@ -155,17 +191,18 @@ export function ExperienceHome(locale = 'en') {
         <article><h3>परियोजना विकासकर्ता</h3><p>तकनीकी अध्ययन, दस्तावेज़ और समन्वय की भूमिका समझें।</p>${action('/services','हमारी सेवाएँ')}</article>
         <article><h3>संभावित खरीदार</h3><p>जानें कि खरीदार किन दस्तावेज़ों और मानदंडों को देखते हैं।</p>${action('/buyers','खरीदारों के लिए')}</article>
       </div>
-    </section></main>`;
+    </section>${fastTrackHighlights(true)}${calculator}</main>`;
   return `<main class="exp-home">${CinematicHero()}
+    ${fastTrackHighlights(false)}
     <section class="exp-wrap exp-section audit-home-entry">
       <div class="exp-section-heading"><h2>Where are you <em>starting from?</em></h2></div>
       <div class="audit-audiences">
         <article><h3>I own or manage a resource</h3><p>Compare possible activities for farms, forests, coastal land, and waste or energy assets.</p>${action('/opportunities','Explore project categories')}</article>
-        <article><h3>I develop projects</h3><p>See where screening, technical studies, documentation and coordination fit into a project.</p>${action('/services','See project services')}</article>
+        <article><h3>I install equipment</h3><p>Explore the OEM / EPC Partner Track and plan carbon screening and metering before commissioning.</p>${action('/services','Explore the partner track')}</article>
         <article><h3>I’m exploring credits to buy</h3><p>Understand what buyers review and share your requirements privately.</p>${action('/buyers','Explore buyer engagement')}</article>
       </div>
     </section>
-    <section class="audit-trust"><div class="exp-wrap exp-section audit-trust-grid">
+    ${calculator}<section class="audit-trust"><div class="exp-wrap exp-section audit-trust-grid">
       <div class="exp-section-heading"><h2>Evidence comes <em>before estimates.</em></h2><p>Land area alone can’t tell you how many credits a project might generate. The project needs an applicable method, defensible records and independent review.</p></div>
       <div class="audit-reference-links">
         <a data-link href="/learn">Learn what a carbon credit represents <span aria-hidden="true">↗</span></a>
@@ -179,12 +216,12 @@ export function ExperienceHome(locale = 'en') {
 
 export function AboutExperience() {
   return `<main class="exp-route"><section class="exp-wrap exp-section audit-about">
-    <span class="exp-kicker">About SegueCarbonCredits</span><h1>Carbon project guidance <em>built for India.</em></h1>
-    <p class="audit-lead">Our aim is to make the first decision easier: does a resource or activity merit the cost and effort of a technical assessment?</p>
-    <div class="audit-editorial"><div><h2>Who we help</h2><p>Indian landowners, farmer groups, asset operators and project developers who need to turn scattered information about a resource into a clear case for review.</p></div>
-    <div><h2>What we bring together</h2><p>A consistent intake process, project-specific questions and coordination across owners, technical specialists and potential buyers. This approach can be repeated across India, with local requirements assessed for each project.</p></div>
-    <div><h2>How engagements are scoped</h2><p>Where a paid engagement is proposed, the services, fees, third-party costs and any transaction-based charges should be agreed in writing before work starts. The website does not publish standard pricing or claim that a project or sale is already underway.</p></div>
-    <div><h2>Who makes formal decisions</h2><p>Independent bodies perform validation and verification under the applicable programme. The programme decides registration and issuance. Segue helps coordinate the people and information involved.</p></div></div>
+    <span class="exp-kicker">About SegueCarbonCredits</span><h1>Grouped carbon projects <em>built for India</em></h1>
+    <p class="audit-lead">We bring smaller assets together under applicable methodologies and organise digital measurement, reporting and verification (dMRV) records for independent review.</p>
+    <div class="audit-editorial"><div><h2>What we group</h2><p>We screen CBG and biogas plants, industrial biomass boilers, biochar kilns, commercial EV fleets and other assets. Each group needs compatible activities, documented rights and a monitoring plan.</p></div>
+    <div><h2>Zero-upfront revenue-share aggregation</h2><p>${revenueModel}</p></div>
+    <div><h2>OEM / EPC Partner Track</h2><p>${oemTrack}</p></div>
+    <div><h2>Who verifies and issues credits</h2><p>Independent bodies validate designs and verify results. The applicable programme decides registration and issuance. ${programmeDisclaimer}</p></div></div>
     ${action('/services','See what we can help with')}
   </section></main>`;
 }
@@ -284,13 +321,13 @@ function bindSelection(root, projects) {
   const param = {measurement:'step',buyers:'role'}[root.dataset.expControl];
   const buttons = [...root.querySelectorAll('[data-choice]')];
   const select = (index,writeUrl=false) => {
-    buttons.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)));
+    buttons.forEach(item=>item.setAttribute('aria-pressed',String(Number(item.dataset.choice)===index)));
     root.querySelector('[data-exp-panel]').innerHTML = render(index);
     root.querySelector('[data-exp-status]').textContent = labels[index];
     if (writeUrl) {
       const url=new URL(location.href);
       if (param) url.searchParams.set(param,choiceKey(labels[index]));
-      else url.hash=explorerChoices[index][0];
+      else url.hash=explorerChoices[index][4]||explorerChoices[index][0];
       if (url.href!==location.href) history.pushState(history.state,'',url);
     }
     const board = root.querySelector('.exp-buyer-board');
@@ -301,18 +338,19 @@ function bindSelection(root, projects) {
     const index=labels.findIndex(label=>choiceKey(label)===requested);
     if (index >= 0) select(index);
   }
-  for (const [index,button] of buttons.entries()) button.addEventListener('click',()=>select(index,true));
+  for (const button of buttons) button.addEventListener('click',()=>select(Number(button.dataset.choice),true));
 }
 
 function bindJourney(root, states) {
   let step = 0;
-  const draft = { resource:journeyResources[0], state:'', district:'', area:'' };
+  const draft = { asset:'cbg',stage:'planned',state:'',district:'',capacity:'',telemetry:'unknown' };
   const screen = root.querySelector('[data-demo-screen]');
   const title = root.querySelector('[data-demo-title]');
   const back = root.querySelector('[data-demo-back]');
   const next = root.querySelector('[data-demo-next]');
   const safe = value => String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const option = (value, selected) => `<option${value === selected ? ' selected' : ''}>${safe(value)}</option>`;
+  const demoSelect=(name,label,options)=>`<label>${label}<select name="${name}">${options.map(([key,title])=>`<option value="${safe(key)}"${draft[name]===key?' selected':''}>${safe(title)}</option>`).join('')}</select></label>`;
   const render = focus => {
     const [label,copy] = landownerSteps[step];
     title.textContent = label;
@@ -322,14 +360,14 @@ function bindJourney(root, states) {
       if (i===step) item.setAttribute('aria-current','step'); else item.removeAttribute('aria-current');
     });
     const screens = [
-      () => `<label>Resource<select name="resource">${journeyResources.map(value=>option(value,draft.resource)).join('')}</select></label>`,
+      () => demoSelect('asset','Sample asset',assetTypes)+demoSelect('stage','Operating stage',operatingStages),
       () => `<label>State or union territory<select name="state"><option value="">Choose a state</option>${states.map(value=>option(value,draft.state)).join('')}</select></label>
-        <label>Sample district<input name="district" value="${safe(draft.district)}" maxlength="100"></label><label>Sample area (acres)<input type="number" min="0" step="any" name="area" value="${safe(draft.area)}"></label>`,
-      () => `<div class="exp-preview-summary"><b>${safe(draft.resource)}</b><p>${[draft.district,draft.state].filter(Boolean).map(safe).join(', ') || 'Location to be provided'}${draft.area ? ` · ${safe(draft.area)} acres` : ''}</p><p>Gather rights or authorization, activity history and resource boundaries.</p></div>`,
-      () => `<a class="exp-text-link" data-link href="/opportunities">Compare pathway requirements ↗</a>`,
-      () => `<p>For the real enquiry, have your preferred contact details and relevant project information ready.</p>`,
-      () => `<p>Technical review may require site visits, baseline records, partner coordination and a monitoring plan.</p>`,
-      () => `<div class="exp-preview-summary"><b>Sample workspace</b><p>Preliminary assessment → Information requested → Technical review</p><p>This demonstration stores no application.</p></div>`,
+        <label>Sample district<input name="district" value="${safe(draft.district)}" maxlength="100"></label>`,
+      () => `<label>Sample capacity<input name="capacity" value="${safe(draft.capacity)}" maxlength="100"></label>`+demoSelect('telemetry','Sample measurement records',telemetryOptions),
+      () => `<p>${({priority:'Priority screening for a fast-track group.',review:'Review prior consideration and additionality.',screen:'Review methodology fit and grouped scale.'})[preliminaryFit(draft.asset,draft.stage)]} An independent review is still needed.</p>`,
+      () => '<p>In the assessment, choose an applicant role and a goal such as joining a group or planning an OEM / EPC partnership.</p>',
+      () => '<p>In the assessment, provide your name, number and email, and decide whether to consent to a response.</p>',
+      () => `<div class="exp-preview-summary"><b>Sample review</b><p>${safe(assetTypes.find(([key])=>key===draft.asset)?.[1])} · ${[draft.district,draft.state,draft.capacity].filter(Boolean).map(safe).join(' · ')||'Location and capacity to be provided'}</p><p>This demonstration stores no application.</p></div>`,
     ];
     screen.innerHTML = screens[step]();
     back.disabled = step===0;
