@@ -1,0 +1,84 @@
+/* Field-led visual language, inspired by the clarity and nature focus of
+   leading climate project sites while keeping Segue's own brand and claims. */
+.field-hero {
+  width: min(1380px, calc(100% - 48px));
+  min-height: 650px;
+  margin: 28px auto 0;
+  padding: 54px 58px 72px;
+  color: #f4f5eb;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 6px 58px 6px 58px;
+  background-color: #143b30;
+  background-image:
+    radial-gradient(ellipse at 78% 48%, rgba(132, 161, 96, .24), transparent 37%),
+    radial-gradient(ellipse at 4% 100%, rgba(69, 112, 75, .27), transparent 44%),
+    linear-gradient(118deg, #10362c 0%, #173f32 50%, #244a36 100%);
+  box-shadow: 0 24px 70px rgba(27, 54, 39, .12);
+}
+.field-hero::before,
+.field-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid rgba(226, 237, 199, .12);
+  border-radius: 50%;
+}
+.field-hero::before { width: 670px; height: 670px; right: -185px; top: -360px; box-shadow: 0 0 0 48px rgba(226,237,199,.035), 0 0 0 96px rgba(226,237,199,.025); }
+.field-hero::after { width: 500px; height: 500px; right: 26%; bottom: -425px; box-shadow: 0 0 0 42px rgba(226,237,199,.025); }
+.field-hero .hero-copy { max-width: 540px; padding-top: 6px; }
+.field-hero .eyebrow { color: #d0dac8; }
+.field-hero .eyebrow i { background: #d1df84; }
+.field-hero h1 {
+  max-width: 620px;
+  color: #f7f7ef;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(52px, 5.5vw, 72px);
+  font-weight: 500;
+  letter-spacing: -.065em;
+  line-height: .99;
+}
+.field-hero h1 em { color: #d6e88e; font-family: var(--serif); letter-spacing: -.04em; }
+.field-hero .hero-lede { max-width: 450px; color: #d0d9cd; font-size: 14px; line-height: 1.85; }
+.field-hero .hero-actions { gap: 20px; }
+.field-hero .button-dark { background: #d8e994; color: #173b2f; }
+.field-hero .button-dark:hover { background: #f5f4e9; }
+.field-hero .text-link { color: #f0f2e7; }
+.field-hero .text-link span { color: #d8e994; }
+.field-hero .hero-proof { margin-top: 35px; }
+.field-hero .hero-proof p { color: #c4d0c0; }
+.field-hero .hero-proof b { color: #f5f4e9; }
+.field-hero .avatar-stack i { border-color: #173e32; }
+.field-hero .landscape-wrap { min-height: 435px; }
+.field-hero .landscape { filter: drop-shadow(0 28px 30px rgba(2, 19, 13, .27)); }
+.field-hero .landscape-orbit { border-color: rgba(235, 241, 215, .22); }
+.field-hero .image-note { top: 3%; right: 2%; border: 1px solid rgba(255,255,255,.45); box-shadow: 0 12px 35px rgba(4,24,16,.2); }
+.field-hero .hero-bottomline { left: 58px; right: 58px; border-color: rgba(236, 241, 222, .25); color: #c4d0c0; }
+.field-hero .hero-bottomline span:nth-child(2) { color: #f0f2e7; }
+.field-hero .hero-bottomline b { color: #d8e994; }
+.trust-strip { gap: 40px; }
+.trust-strip>span:first-child { color: #234737; }
+.field-hero + .trust-strip { min-height: 76px; background: #eef1e7; border-color: #e0e6d9; }
+
+@media (max-width: 900px) {
+  .field-hero { min-height: 0; padding: 42px 34px 66px; border-radius: 6px 38px 6px 38px; }
+  .field-hero .hero { gap: 8px; }
+  .field-hero .hero-copy { padding-bottom: 5px; }
+  .field-hero .landscape-wrap { min-height: 320px; }
+  .field-hero .hero-bottomline { left: 34px; right: 34px; }
+}
+@media (max-width: 620px) {
+  .field-hero { width: calc(100% - 20px); margin-top: 10px; padding: 36px 23px 64px; border-radius: 5px 30px 5px 30px; }
+  .field-hero .hero-copy { padding-top: 0; }
+  .field-hero h1 { font-size: clamp(47px, 14vw, 66px); line-height: 1.01; margin-block: 19px 16px; }
+  .field-hero .hero-lede { font-size: 13px; }
+  .field-hero .hero-actions { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .field-hero .hero-proof { margin-top: 27px; }
+  .field-hero .landscape-wrap { min-height: 260px; margin: -4px -12px 0; }
+  .field-hero .image-note { right: 0; top: 0; font-size: 9px; padding: 9px 11px; }
+  .field-hero .hero-bottomline { left: 23px; right: 23px; bottom: 19px; font-size: 8px; letter-spacing: .06em; }
+  .field-hero .hero-bottomline span:nth-child(2) { display: none; }
+  .field-hero + .trust-strip { justify-content: flex-start; overflow-x: auto; padding-inline: 18px; gap: 18px; white-space: nowrap; }
+  .field-hero + .trust-strip .trust-divider { display: none; }
+}
