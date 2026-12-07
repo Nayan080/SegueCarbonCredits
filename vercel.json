@@ -1,0 +1,32 @@
+{
+  "buildCommand": "node scripts/build.mjs",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/learn", "destination": "/learn/index.html" },
+    { "source": "/opportunities", "destination": "/opportunities/index.html" },
+    { "source": "/process", "destination": "/process/index.html" },
+    { "source": "/india-framework", "destination": "/india-framework/index.html" },
+    { "source": "/buyers", "destination": "/buyers/index.html" },
+    { "source": "/services", "destination": "/services/index.html" },
+    { "source": "/calculator", "destination": "/calculator/index.html" },
+    { "source": "/assessment", "destination": "/assessment/index.html" },
+    { "source": "/login", "destination": "/login/index.html" },
+    { "source": "/dashboard", "destination": "/dashboard/index.html" },
+    { "source": "/admin", "destination": "/admin/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/privacy", "destination": "/privacy/index.html" },
+    { "source": "/terms", "destination": "/terms/index.html" },
+    { "source": "/disclaimer", "destination": "/disclaimer/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+      { "key": "X-Frame-Options", "value": "DENY" },
+      { "key": "Strict-Transport-Security", "value": "max-age=31536000" },
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" }
+    ] }
+  ]
+}
