@@ -35,8 +35,10 @@ export const explorerChoices = [
   ['14','Waste management','waste','Organic waste and landfill facilities'],
   ['07','Renewable energy','renewable','Qualifying generation facilities'],
   ['08','Industrial emission reduction','industry','Industrial facilities with a measurable baseline'],
+  ['09','Green hydrogen','renewable','Electrolysis facilities with documented electricity sourcing'],
   ['11','Biochar','char','Sustainably sourced biomass and suitable facilities'],
   ['12','Enhanced rock weathering','rock','Suitable farmland and documented silicate rock sources'],
+  ['10','Other eligible activities','screen','Resources with an identifiable activity, boundary and programme scope'],
 ];
 
 export const measurementSteps = [

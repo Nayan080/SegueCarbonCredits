@@ -28,7 +28,9 @@ npm run build
 - `index.html`, `src/client.js`, `src/styles.css`: accessible, responsive, progressively enhanced multi-page website.
 - `src/scenario.js`: input-only illustrative financial arithmetic; no land-area credit rates or market prices are embedded.
 - `api/assessment.js`, `api/contact.js`: Vercel serverless form endpoints with input validation, same-origin checks, a honeypot, hashed-IP rate limiting and optional Resend notifications.
-- `supabase/migrations/001_initial_schema.sql`: Postgres records, audit/status history, roles, owner/admin RLS policies, private project document bucket and only the two intended anonymous write RPCs.
+- `supabase/migrations/001_initial_schema.sql`: Postgres records, audit and status history, role policies, private document storage and server-side public enquiry RPCs.
+- `supabase/migrations/002_workspace_workflows.sql`: staff assignments, technical reviews, document review decisions, and owner notifications for relevant changes.
+- `src/workspace.js` and `src/workspace-storage.js`: role-aware project queues and individual assessment workspaces.
 - `server.mjs`: local static server and serverless-function adapter.
 - `src/story-motion.tsx`: the desktop story progress animation, built separately and loaded as the story approaches the viewport.
 - `scripts/build.mjs`: copies static assets into `dist/`; Vercel deploys the `/api` functions from the project root.
@@ -41,7 +43,7 @@ Supabase Authentication is used directly through its Auth REST API. Database rea
 ## Supabase setup
 
 1. Create a Supabase project.
-2. Apply `supabase/migrations/001_initial_schema.sql` in the SQL editor (or use the Supabase CLI).
+2. Apply the migrations in order with the SQL editor or Supabase CLI. On an existing installation with migration 001 applied, apply only `002_workspace_workflows.sql`. Apply it before deploying the workspace changes.
 3. Copy the project URL and public anon/publishable key into `public/config.js`. This key is intended to be public; the RLS rules are the security boundary.
 4. Add server-only variables to the Vercel project (and `.env` for local API work):
    - `SUPABASE_URL`
@@ -49,7 +51,7 @@ Supabase Authentication is used directly through its Auth REST API. Database rea
    - `SUPABASE_SERVICE_ROLE_KEY` — server only
    - `RATE_LIMIT_SALT` — a long random secret, kept stable so rate-limit buckets remain consistent
    - `NOTIFICATION_EMAIL`, `RESEND_API_KEY` and `RESEND_FROM_EMAIL` — optional email notifications; verify your sender domain with Resend first.
-5. In Supabase Auth, set the site URL and allowed redirect URLs to your deployed domain. Choose email confirmation and password policy settings for your operating model.
+5. In Supabase Auth, set the site URL and include the deployed site's `/login` URL in the allowed redirect URLs for password recovery. Choose email confirmation and password policy settings for your operating model.
 6. Set the first operations role using a trusted SQL session after the user has registered (replace the email):
 
 ```sql
@@ -68,7 +70,7 @@ The assessment wizard can be submitted without an account. Signed-in users’ ne
 1. Import the repository into Vercel with the project root as the root directory.
 2. Use the included `vercel.json`; there is no client build dependency. Run `npm run build` if you want a static asset copy in `dist/` for review.
 3. Set the Supabase server variables and, if enabled, Resend variables in Vercel’s project settings. Never set a service role key as a `VITE_` variable or in `public/config.js`.
-4. Set `SITE_URL` to the real canonical domain, then replace the `.example` host in `robots.txt` and `sitemap.xml` before publishing.
+4. Set `SITE_URL` to your canonical domain if it differs from Vercel’s production project URL. The build generates canonical links, social previews and the sitemap from that domain.
 5. Configure Supabase Auth redirect URLs and, for email notifications, a verified Resend sender.
 6. Promote a trusted user to `super_admin` through a secure database session; never provide a self-service role selector.
 
@@ -84,7 +86,7 @@ The Vercel functions depend on Node’s native `fetch` and `crypto` APIs. No fak
 
 ## India framework sources
 
-Regulatory content is dated **7 December 2026** and must be rechecked before relying on it. Current information is linked directly to the [Bureau of Energy Efficiency’s Indian Carbon Market page](https://beeindia.gov.in/show_content.php?lang=1&level=1&lid=294&ls_id=189), its [published Offset Mechanism procedures and methodologies](https://www.beeindia.gov.in/show_content.php?lang=1&level=2&lid=640&ls_id=737), and official [Ministry of Power CCTS notification](https://beeindia.gov.in/sites/default/files/CCTS%20Notification.pdf). CCTS and international-programme rules are not interchangeable.
+Regulatory content is dated **7 December 2026** and must be rechecked before relying on it. Current information is linked directly to the [Bureau of Energy Efficiency’s Indian Carbon Market page](https://beeindia.gov.in/show_content.php?lang=1&level=1&lid=294&ls_id=189), its [published Offset Mechanism procedures and methodologies](https://www.beeindia.gov.in/show_content.php?lang=1&level=2&lid=640&ls_id=737), and official [Ministry of Power CCTS notification](https://www.beeindia.gov.in/WriteReadData/L45218/1734693005.pdf#page=6). CCTS and international-programme rules are not interchangeable.
 
 ## Current implementation boundaries
 

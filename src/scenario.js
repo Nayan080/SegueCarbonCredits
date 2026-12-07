@@ -4,5 +4,6 @@ export function scenario(quantity, priceInr, estimatedCostsInr = 0) {
   const q = Number(quantity), p = Number(priceInr), c = Number(estimatedCostsInr);
   if (![q,p,c].every(Number.isFinite) || q < 0 || p < 0 || c < 0) return null;
   const gross = q * p;
+  if (!Number.isFinite(gross)) return null;
   return { gross, net: gross - c, quantity: q, assumedPrice: p, estimatedCosts: c };
 }

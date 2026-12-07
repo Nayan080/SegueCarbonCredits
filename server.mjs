@@ -2,6 +2,8 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { hasPage } from './src/page-meta.js';
+import { renderPageHtml } from './scripts/page-html.mjs';
 
 const root = process.cwd();
 const mime = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.json':'application/json; charset=utf-8' };
@@ -33,14 +35,28 @@ const server = createServer(async (req,res) => {
       res.writeHead(404,{'content-type':'application/json'}); return res.end(JSON.stringify({error:err.message==='Unknown endpoint'?'Not found.':'API function unavailable.'}));
     }
   }
-  const requested = pathname === '/src/story-motion.js' ? resolve(root,'dist/src/story-motion.js')
-    : pathname==='/'?resolve(root,'index.html'):resolve(root,`.${decodeURIComponent(pathname)}`);
-  const safe = requested===root||requested.startsWith(root+sep);
-  let file = safe?requested:resolve(root,'index.html');
-  try { const info=await stat(file);if(info.isDirectory())file=resolve(file,'index.html'); await stat(file); }
-  catch { file=resolve(root,'index.html'); }
-  try { const data=await readFile(file);res.writeHead(200,{'content-type':mime[extname(file)]||'application/octet-stream','cache-control':'no-cache'});res.end(data); }
-  catch { res.writeHead(404);res.end('Not found'); }
+  const knownPage = hasPage(pathname);
+  let assetPath;
+  try { assetPath = decodeURIComponent(pathname); } catch {}
+  const isAsset = assetPath && (/^\/(public|src)\//.test(assetPath) || ['/favicon.svg','/robots.txt'].includes(assetPath));
+  const send = (status,type,data) => {
+    res.writeHead(status,{'content-type':type,'cache-control':'no-cache'});
+    res.end(req.method==='HEAD'?undefined:data);
+  };
+  if (isAsset) {
+    const file = resolve(root,assetPath==='/src/story-motion.js' ? './dist/src/story-motion.js' : `.${assetPath}`);
+    const directory = resolve(root,'.'+assetPath.split('/').slice(0,2).join('/'));
+    if (file===resolve(root,'dist/src/story-motion.js') || file===directory || file.startsWith(directory+sep)) {
+      try {
+        if ((await stat(file)).isFile()) return send(200,mime[extname(file)]||'application/octet-stream',await readFile(file));
+      } catch {}
+    }
+    return send(404,'text/plain; charset=utf-8','Asset not found');
+  }
+  try {
+    const template=await readFile(resolve(root,'index.html'),'utf8');
+    return send(knownPage?200:404,mime['.html'],renderPageHtml(template,pathname,'',!knownPage));
+  } catch { return send(500,'text/plain; charset=utf-8','Page unavailable'); }
 });
 
 const port=Number(process.env.PORT||5173);

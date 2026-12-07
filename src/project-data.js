@@ -1,6 +1,7 @@
 export const BEE_METHODS_URL = 'https://beeindia.gov.in/view_content.php?lang=1&lid=571';
 export const BEE_FRAMEWORK_URL = 'https://beeindia.gov.in/show_content.php?lang=1&level=1&lid=294&ls_id=189';
 export const BEE_PROCEDURE_URL = 'https://www.beeindia.gov.in/show_content.php?lang=1&level=2&lid=640&ls_id=737';
+export const BEE_NOTIFICATION_URL = 'https://www.beeindia.gov.in/WriteReadData/L45218/1734693005.pdf#page=6';
 export const METHOD_REVIEWED = '7 December 2026';
 
 // Orientation only. Programme-specific eligibility is determined by the chosen methodology and its administrator.

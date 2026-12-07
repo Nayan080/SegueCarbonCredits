@@ -5,6 +5,7 @@
   "rewrites": [
     { "source": "/about", "destination": "/about/index.html" },
     { "source": "/learn", "destination": "/learn/index.html" },
+    { "source": "/measurement", "destination": "/measurement/index.html" },
     { "source": "/opportunities", "destination": "/opportunities/index.html" },
     { "source": "/locations", "destination": "/locations/index.html" },
     { "source": "/process", "destination": "/process/index.html" },
@@ -19,8 +20,7 @@
     { "source": "/contact", "destination": "/contact/index.html" },
     { "source": "/privacy", "destination": "/privacy/index.html" },
     { "source": "/terms", "destination": "/terms/index.html" },
-    { "source": "/disclaimer", "destination": "/disclaimer/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/disclaimer", "destination": "/disclaimer/index.html" }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [

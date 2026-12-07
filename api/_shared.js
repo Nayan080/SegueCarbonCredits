@@ -11,13 +11,24 @@ export async function readJson(req) {
   let raw = '';
   for await (const chunk of req) {
     raw += chunk;
-    if (raw.length > 24_000) throw new Error('Request is too large.');
+    if (raw.length > 24_000) throw new RequestError(413,'The enquiry is too large. Shorten your message and try again.');
   }
-  return JSON.parse(raw || '{}');
+  try {
+    const data=JSON.parse(raw||'{}');
+    if (!data || Array.isArray(data) || typeof data!=='object') throw new Error();
+    return data;
+  } catch { throw new RequestError(400,'The enquiry could not be read. Check the form and try again.'); }
+}
+
+export class RequestError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
 }
 
 export function configured() {
-  return process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY;
+  return process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.RATE_LIMIT_SALT;
 }
 
 export async function rpc(name, args) {
@@ -37,13 +48,17 @@ export async function rpc(name, args) {
 
 export async function authenticatedUser(req) {
   const authorization = req.headers.authorization || '';
-  if (!authorization.startsWith('Bearer ')) return null;
+  if (!authorization) return null;
+  if (!authorization.startsWith('Bearer ') || !authorization.slice(7).trim()) throw new RequestError(401,'Sign in again to save this enquiry to your account.');
+  if (!process.env.SUPABASE_ANON_KEY) throw new RequestError(503,'Account-linked enquiries are temporarily unavailable.');
   const response = await fetch(`${process.env.SUPABASE_URL}/auth/v1/user`, {
     headers: { apikey: process.env.SUPABASE_ANON_KEY, Authorization: authorization },
   });
-  if (!response.ok) return null;
+  if (response.status === 401 || response.status === 403) throw new RequestError(401,'Sign in again to save this enquiry to your account.');
+  if (!response.ok) throw new RequestError(503,'We could not confirm your account. Please try again.');
   const user = await response.json();
-  return typeof user.id === 'string' ? user.id : null;
+  if (typeof user.id !== 'string' || !user.id) throw new RequestError(401,'Sign in again to save this enquiry to your account.');
+  return user.id;
 }
 
 export async function maybeNotify(subject, text) {

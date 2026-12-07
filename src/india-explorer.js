@@ -49,48 +49,41 @@ const categories = {
   waste: ['Waste management','14','Review facility boundaries, feedstock or waste records, permits and metering.'],
 };
 
-// An approved public data source can supply records here. Do not use private assessment data.
-/** @type {{name: string, state: string, district: string, category: string, status: string}[]} */
-const publicProjects = [];
-const escapeText = value => String(value).replace(/[&<>]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[char]));
+const stateKey = name => name.toLowerCase().replaceAll(' ','-');
 
-function result(region, category, district) {
+function result(region, category) {
   const possible = region ? region[3].split(' ') : Object.keys(categories);
   const keys = category ? possible.filter(key => key === category) : possible;
-  const projects = publicProjects.filter(project =>
-    (!region || project.state === region[0]) && (!category || project.category === category) &&
-    (!district || project.district.toLowerCase().includes(district.toLowerCase())));
-  return `<h3>${region?.[0] ?? 'All India'}</h3>
+  return `<h2>${region?.[0] ?? 'All India'}</h2>
     <p>Illustrative pathways to investigate. Local conditions and an applicable methodology determine what can be assessed.</p>
-    <ul class="exp-map-opportunities">${keys.map(key => {
+    ${keys.length?`<ul class="exp-map-opportunities">${keys.map(key => {
       const [title, id, description] = categories[key];
-      return `<li><a href="/opportunities#${id}">${title} <span aria-hidden="true">↗</span></a><p>${description}</p></li>`;
-    }).join('') || '<li>No illustrative example for this filter. A technical screen can consider other applicable pathways.</li>'}</ul>
+      return `<li><a data-link href="/opportunities#${id}">${title} <span aria-hidden="true">↗</span></a><p>${description}</p></li>`;
+    }).join('')}</ul>`:'<p>No examples match this state and category.</p><button type="button" class="button button-outline button-small" data-clear-map-category>Show all pathways for this state</button>'}
     <div class="exp-public-list"><strong>Public project directory</strong>
-      ${projects.length ? `<ul>${projects.map(project => `<li><b>${escapeText(project.name)}</b><p>${escapeText([project.district,project.state,project.status].filter(Boolean).join(' · '))}</p></li>`).join('')}</ul>` : `<p>${publicProjects.length ? 'No published projects match this selection.' : 'No reviewed SegueCarbonCredits project locations have been published. District information appears when a public listing is available.'}</p>`}
+      <p>No reviewed project locations have been published.</p><a data-link href="/opportunities">Browse all project pathways</a>
     </div>`;
 }
 
 export function IndiaOpportunityMap() {
   return `<section class="exp-wrap exp-section" id="india-explorer" data-india-map>
-    <div class="exp-section-heading"><span class="exp-kicker">The India explorer</span><h2>Carbon opportunities<br><em>across India.</em></h2>
+    <div class="audit-page-intro"><h1>Explore opportunities <em>across India.</em></h1>
     <p>Select a state or territory to explore the resources and activities that might be considered there.</p></div>
     <div class="exp-map-grid"><figure class="exp-map-figure">
       <div class="exp-map-art">
         <svg viewBox="48 150 686 790" role="img" aria-label="Survey of India state and union territory boundaries">
           <image href="/public/india-states.svg" width="793.76" height="1122.56"/>
         </svg>
-        ${regions.map(([name,x,y],index) => `<button type="button" tabindex="-1" class="exp-map-marker" data-map-region="${index}" aria-label="${name}" title="${name}" aria-pressed="false"
+        ${regions.map(([name,x,y]) => `<button type="button" tabindex="-1" class="exp-map-marker" data-map-region="${stateKey(name)}" aria-label="${name}" title="${name}" aria-pressed="false"
           style="--x:${(Number(x)-48)/6.86}%;--y:${(Number(y)-150)/7.9}%"></button>`).join('')}
       </div>
       <figcaption>State and territory selectors · <a href="https://commons.wikimedia.org/wiki/File:States_of_India_(Survey_of_India).svg" target="_blank" rel="noopener">Survey of India boundary map ↗</a></figcaption>
     </figure><div class="exp-map-panel">
       <div class="exp-map-filters">
-        <label>State or union territory<select data-map-state><option value="">All India</option>${regions.map(([name],i)=>`<option value="${i}">${name}</option>`).join('')}</select></label>
+        <label>State or union territory<select data-map-state><option value="">All India</option>${regions.map(([name])=>`<option value="${stateKey(name)}">${name}</option>`).join('')}</select></label>
         <label>Project category<select data-map-category><option value="">All pathways</option>${Object.entries(categories).map(([key,[title]])=>`<option value="${key}">${title}</option>`).join('')}</select></label>
-        <label>Filter public listings by district<input data-map-district placeholder="District name" autocomplete="off"></label>
       </div>
-      <div data-map-result>${result(null,'','')}</div><p class="exp-sr" data-map-status role="status"></p>
+      <div data-map-result>${result(null,'')}</div><p class="exp-sr" data-map-status role="status"></p>
     </div></div>
   </section>`;
 }
@@ -98,21 +91,41 @@ export function IndiaOpportunityMap() {
 export function bindIndiaMap(root) {
   const state = root.querySelector('[data-map-state]');
   const category = root.querySelector('[data-map-category]');
-  const district = root.querySelector('[data-map-district]');
   const markers = [...root.querySelectorAll('[data-map-region]')];
-  const update = () => {
-    const region = state.value === '' ? null : regions[Number(state.value)];
+  const results = root.querySelector('[data-map-result]');
+  const params = new URLSearchParams(location.search);
+  state.value = params.get('state') || '';
+  category.value = params.get('category') || '';
+  if (state.selectedIndex < 0) state.value = '';
+  if (category.selectedIndex < 0) category.value = '';
+  const update = (writeHistory = false) => {
+    const region = regions.find(([name])=>stateKey(name)===state.value);
+    if (writeHistory) {
+      const url = new URL(location.href);
+      for (const [name,value] of [['state',state.value],['category',category.value]]) {
+        if (value) url.searchParams.set(name,value);
+        else url.searchParams.delete(name);
+      }
+      if (url.href !== location.href) history.pushState(history.state,'',url);
+    }
     for (const marker of markers) {
-      const [, , , tags] = regions[Number(marker.dataset.mapRegion)];
+      const [, , , tags] = regions.find(([name])=>stateKey(name)===marker.dataset.mapRegion);
       marker.classList.toggle('is-muted', !!category.value && !tags.split(' ').includes(category.value));
       marker.setAttribute('aria-pressed', String(marker.dataset.mapRegion === state.value));
     }
-    root.querySelector('[data-map-result]').innerHTML = result(region, category.value, district.value.trim());
+    results.innerHTML = result(region, category.value);
     root.querySelector('[data-map-status]').textContent = `Showing ${category.value ? categories[category.value][0] : 'all pathways'} for ${region?.[0] ?? 'all India'}.`;
   };
-  for (const control of [state, category, district]) control.addEventListener('input', update);
+  for (const control of [state,category]) control.addEventListener('change',()=>update(true));
+  results.addEventListener('click',event=>{
+    if (!event.target.closest('[data-clear-map-category]')) return;
+    category.value='';
+    update(true);
+    category.focus();
+  });
   for (const marker of markers) marker.addEventListener('click', () => {
     state.value = state.value === marker.dataset.mapRegion ? '' : marker.dataset.mapRegion;
-    update();
+    update(true);
   });
+  update();
 }

@@ -1,11 +1,10 @@
 import { businessStages, lifecycle, explorerChoices, measurementSteps, buyerRoles, landownerSteps } from './experience-data.js';
 import { scene, heroOverlay, ecosystemLines } from './experience-visuals.js';
 import { IndiaOpportunityMap, bindIndiaMap } from './india-explorer.js';
-import { pathwayIntelligence } from './project-data.js';
-import { scenario } from './scenario.js';
+import { BEE_METHODS_URL, pathwayIntelligence } from './project-data.js';
+import { socialImageAlt } from './page-meta.js';
 
 const fieldPhoto = '/public/kerala-fields.webp';
-const cash = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 });
 const number = i => String(i + 1).padStart(2, '0');
 const action = (href, label, secondary = false) =>
   `<a class="exp-action${secondary ? ' exp-action-secondary' : ''}" href="${href}" data-link>${label}<span aria-hidden="true">↗</span></a>`;
@@ -13,22 +12,25 @@ const heading = (label, title, copy = '') => `<div class="exp-section-heading">
   <span class="exp-kicker">${label}</span><h2>${title}</h2>${copy ? `<p>${copy}</p>` : ''}</div>`;
 const choices = (rows, groupLabel, label = row => row[0]) => `<div class="exp-choices" role="group" aria-label="${groupLabel}">
   ${rows.map((row,i) => `<button type="button" data-choice="${i}" aria-pressed="${i === 0}">${label(row,i)}</button>`).join('')}</div>`;
+const choiceKey = label => label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
 
-export function CinematicHero() {
+export function CinematicHero(locale = 'en') {
+  const hindi=locale==='hi';
   return `<section class="exp-hero">
-    <div class="exp-hero-copy"><span class="exp-kicker">Carbon projects in India</span>
-      <h1>Your Land Can Be Part of <em>India’s Carbon Future.</em></h1>
-      <p>We help Indian landowners and resource owners explore carbon credit opportunities, navigate project development, and connect with potential buyers.</p>
-      <div class="exp-actions">${action('/assessment','Explore Your Carbon Potential')}${action('/#how-segue-works','Discover How It Works',true)}</div>
+    <div class="exp-hero-copy"><span class="exp-kicker">${hindi?'भारत में कार्बन परियोजनाएँ':'Carbon projects in India'}</span>
+      <h1>${hindi?'अपनी ज़मीन के लिए <em>संभावनाएँ जानें।</em>':'Find a carbon project <em>that fits your land.</em>'}</h1>
+      <p>${hindi?'भारत में अपनी ज़मीन या संसाधन के बारे में बताइए। हम शुरुआती संभावनाएँ समझने, विशेषज्ञों से जुड़ने और उचित स्थिति में संभावित खरीदारों से बातचीत करने में मदद करते हैं।':'Share what you own or manage in India. We help you identify pathways to assess, coordinate technical specialists and, where a project advances, introduce potential buyers.'}</p>
+      <div class="exp-actions">${action('/assessment',hindi?'शुरुआती आकलन शुरू करें':'Start a preliminary assessment')}${action('/process',hindi?'प्रक्रिया देखें':'See how it works',true)}</div>
     </div>
     <figure class="exp-hero-scene">
-      <img src="${fieldPhoto}" srcset="/public/kerala-fields-small.webp 860w, ${fieldPhoto} 1600w"
-        sizes="(max-width: 650px) 100vw, 52vw" alt="Aerial view of cultivated rice fields in Ottappalam, Kerala" width="1600" height="1200" fetchpriority="high">
+      <img data-hero-image src="${fieldPhoto}" srcset="/public/kerala-fields-small.webp 860w, ${fieldPhoto} 1600w"
+        sizes="(max-width: 650px) 100vw, 52vw" alt="${hindi?'केरल के ओट्टापालम में धान के खेतों का हवाई दृश्य':socialImageAlt}" width="1600" height="899" fetchpriority="high">
       <div class="exp-hero-grid" aria-hidden="true"></div>
       ${heroOverlay()}
-      <span class="exp-hero-data exp-hero-boundary-label"><i></i> Field boundary</span>
-      <span class="exp-hero-data exp-hero-sample-label"><i></i> Monitoring points</span>
-      <figcaption><span>Ottappalam · Kerala</span><span>Illustrative field overlay</span></figcaption>
+      <span class="exp-hero-data exp-hero-boundary-label"><i></i> ${hindi?'खेत की सीमा':'Field boundary'}</span>
+      <span class="exp-hero-data exp-hero-sample-label"><i></i> ${hindi?'निगरानी बिंदु':'Monitoring points'}</span>
+      <figcaption><span>${hindi?'ओट्टापालम · केरल':'Ottappalam · Kerala'}</span><span>${hindi?'उदाहरण के लिए':'Illustrative field overlay'}</span></figcaption>
+      <p class="exp-photo-fallback" hidden>${hindi?'खेत की तस्वीर उपलब्ध नहीं है।':'Field photograph unavailable.'}</p>
     </figure>
   </section>`;
 }
@@ -72,37 +74,35 @@ function projectPanel(projects, index) {
   const explanation = title === 'Afforestation' ? 'Explore establishing trees on suitable land with limited tree cover, under the applicable method.'
     : title === 'Reforestation' ? 'Explore re-establishing tree cover on eligible land with a documented history of tree loss.'
     : description;
-  return `${scene(kind)}<div class="exp-panel-copy"><h3>${title}</h3><p>${explanation}</p>
+  return `${scene(kind)}<div class="exp-panel-copy" id="${id}"><h3>${title}</h3><p>${explanation}</p>
     <dl class="exp-detail-list"><div><dt>Indian application</dt><dd>${intel.india}</dd></div><div><dt>Resource</dt><dd>${resource}</dd></div>
     <div><dt>Eligibility to review</dt><dd>${risks}</dd></div><div><dt>Documents to gather</dt><dd>${docs}</dd></div></dl>
-    <a class="exp-text-link" href="/opportunities#${id}">Open pathway details <span aria-hidden="true">↗</span></a></div>`;
+    <details class="audit-method-detail"><summary>Methodology, monitoring and risks</summary>
+      <ul>${intel.methodology.map(method=>`<li><b>${method.code}</b> · ${method.name}<p>${method.scope}</p></li>`).join('')}</ul>
+      <dl class="exp-detail-list">${[['Eligibility',intel.eligibility],['Baseline',intel.baseline],['Additionality',intel.additionality],['Monitoring',intel.monitoring],['Independent review',intel.verification],['Technical evidence',intel.technical],['Duration',intel.duration],['Co-benefits',intel.coBenefits],['Risk factors',intel.risks]].map(([label, text])=>`<div><dt>${label}</dt><dd>${text}</dd></div>`).join('')}</dl>
+      <a class="exp-text-link" href="${BEE_METHODS_URL}" target="_blank" rel="noopener">Browse BEE’s methodology catalogue ↗</a>
+    </details>
+    ${action('/assessment','Share your project details')}</div>`;
 }
 
 export function ProjectExplorer(projects) {
+  const requested = typeof location === 'undefined' ? '' : location.hash.slice(1);
+  const selected = Math.max(0,explorerChoices.findIndex(([id])=>id===requested));
   return `<section class="exp-wrap exp-section" id="project-explorer" data-exp-control="projects">
-    ${heading('Project explorer','What could your <em>resource become?</em>','Explore how different activities work and what you would need to document before a technical review.')}
+    <header class="audit-page-intro"><h1>Explore project <em>pathways.</em></h1><p>Choose an activity to see relevant resources, documents and requirements. Eligibility depends on the applicable methodology and technical review.</p></header>
     <div class="exp-explorer">
-      ${choices(explorerChoices,'Project categories',row=>row[1])}
-      <div class="exp-project-panel exp-panel" data-exp-panel>${projectPanel(projects,0)}</div>
+      <div class="exp-choices" role="group" aria-label="Project categories">${explorerChoices.map((row,index)=>`<button type="button" data-choice="${index}" aria-pressed="${index===selected}">${row[1]}</button>`).join('')}</div>
+      <div class="exp-project-panel exp-panel" data-exp-panel>${projectPanel(projects,selected)}</div>
     </div><p class="exp-sr" role="status" data-exp-status></p>
   </section>`;
 }
 
-function lifecyclePanel(index) {
-  const [title,kind,what,who,docs,challenge,next] = lifecycle[index];
-  return `${scene(kind)}<div class="exp-panel-copy"><span class="exp-kicker">Stage ${number(index)} / 12</span><h3>${title}</h3><p>${what}</p>
-    <dl class="exp-detail-list">${[['Who is involved',who],['Documents or records',docs],['Potential challenge',challenge],['What happens next',next]].map(([label,text])=>`<div><dt>${label}</dt><dd>${text}</dd></div>`).join('')}</dl></div>`;
-}
-
 export function CarbonLifecycle() {
-  return `<section class="exp-band exp-soft"><div class="exp-wrap exp-section" id="carbon-lifecycle" data-exp-control="lifecycle">
-    ${heading('The project lifecycle','From Project Idea <em>to Carbon Credits</em>')}
-    <div class="exp-lifecycle">
-      ${choices(lifecycle,'Lifecycle stages',(row,i)=>`<span>${number(i)}</span>${row[0]}`)}
-      <div class="exp-lifecycle-meter" role="progressbar" aria-label="Selected lifecycle stage" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1"><i></i></div>
-      <div class="exp-lifecycle-panel exp-panel" data-exp-panel>${lifecyclePanel(0)}</div>
-    </div><p class="exp-sr" role="status" data-exp-status></p>
-  </div></section>`;
+  return `<section class="exp-wrap exp-section audit-stage-guide" id="carbon-lifecycle">
+    ${heading('Project reference','What each stage <em>requires</em>','Open a stage for its people, records and decisions. Timelines and requirements vary by programme and methodology.')}
+    <ol>${lifecycle.map(([title,,what,who,docs,challenge,next])=>`<li><details name="stage-guide"><summary>${title}</summary><p>${what}</p>
+      <dl class="exp-detail-list">${[['Who is involved',who],['Records to prepare',docs],['Potential challenge',challenge],['Next step',next]].map(([label,text])=>`<div><dt>${label}</dt><dd>${text}</dd></div>`).join('')}</dl></details></li>`).join('')}</ol>
+  </section>`;
 }
 
 function measurementPanel(index) {
@@ -117,24 +117,6 @@ export function CarbonMeasurementVisual() {
     <div class="exp-measure-panel exp-panel" data-exp-panel>${measurementPanel(0)}</div>
     <p class="exp-sr" role="status" data-exp-status></p>
   </div></section>`;
-}
-
-const amountField = (name,label) => `<label>${label}<input type="number" inputmode="decimal" min="0" step="any" name="${name}" placeholder="0"></label>`;
-export function FinancialFlowDiagram() {
-  return `<section class="exp-wrap exp-section" id="financial-flow" data-financial>
-    ${heading('Illustrative scenario','Understand the Financial Side <em>of Carbon Projects.</em>','Use your own hypothetical quantity, price and costs. No credit volume is derived from land area, and prices are user assumptions.')}
-    <ol class="exp-financial-flow">${['Landowner','Project development','Monitoring & verification','Credit issuance','Buyer connection','Commercial transaction','Owner proceeds'].map(label=>`<li>${label}</li>`).join('')}</ol>
-    <div class="exp-money-grid"><form class="exp-money-form">
-      ${amountField('quantity','Hypothetical credits')}${amountField('price','Assumed price per credit (₹)')}
-      ${amountField('development','Development costs (₹)')}${amountField('monitoring','Monitoring and verification (₹)')}
-      ${amountField('fees','Facilitation or brokerage (₹)')}
-    </form><div class="exp-money-result" role="status" aria-live="polite">
-      <div><span>Gross value</span><b data-gross>—</b></div>
-      <div class="exp-money-bar" aria-hidden="true"><i data-slice="0"></i><i data-slice="1"></i><i data-slice="2"></i><i data-slice="3"></i></div>
-      <ul class="exp-money-legend">${['Development','Monitoring and verification','Facilitation','Illustrative net proceeds'].map((label,i)=>`<li><i></i>${label}<b data-cash="${i}">—</b></li>`).join('')}</ul>
-      <p data-money-note>Enter a quantity and price. Add estimated costs as applicable.</p>
-    </div></div>
-  </section>`;
 }
 
 const journeyResources = ['Agricultural land','Forest or plantation','Coastal land','Waste or manure','Energy or industrial asset','Other'];
@@ -165,21 +147,46 @@ export function BuyerEcosystem() {
   </div></section>`;
 }
 
-export function ExperienceHome(projects) {
-  return `<main class="exp-home">${CinematicHero()}${AnimatedProcessDiagram()}${ProjectExplorer(projects)}
-    ${CarbonLifecycle()}${IndiaOpportunityMap()}${CarbonMeasurementVisual()}${FinancialFlowDiagram()}
-    ${LandownerJourney()}${BuyerEcosystem()}
-    <section class="exp-wrap exp-section exp-close"><div><span class="exp-kicker">Start with your resource</span>
-    <h2>What’s possible <em>on your land?</em></h2><p>A preliminary assessment starts a conversation about evidence, method fit and next steps.</p></div>
-    ${action('/assessment','Explore Your Carbon Potential')}</section></main>`;
+export function ExperienceHome(locale = 'en') {
+  if (locale==='hi') return `<main class="exp-home">${CinematicHero('hi')}
+    <section class="exp-wrap exp-section audit-home-entry"><div class="exp-section-heading"><h2>कहाँ से शुरू करें?</h2></div>
+      <div class="audit-audiences">
+        <article><h3>ज़मीन या संसाधन मालिक</h3><p>खेत, जंगल और अन्य संसाधनों के लिए संभावित गतिविधियाँ समझें।</p>${action('/opportunities','परियोजना के विकल्प')}</article>
+        <article><h3>परियोजना विकासकर्ता</h3><p>तकनीकी अध्ययन, दस्तावेज़ और समन्वय की भूमिका समझें।</p>${action('/services','हमारी सेवाएँ')}</article>
+        <article><h3>संभावित खरीदार</h3><p>जानें कि खरीदार किन दस्तावेज़ों और मानदंडों को देखते हैं।</p>${action('/buyers','खरीदारों के लिए')}</article>
+      </div>
+    </section></main>`;
+  return `<main class="exp-home">${CinematicHero()}
+    <section class="exp-wrap exp-section audit-home-entry">
+      <div class="exp-section-heading"><h2>Where are you <em>starting from?</em></h2></div>
+      <div class="audit-audiences">
+        <article><h3>I own or manage a resource</h3><p>Compare possible activities for farms, forests, coastal land, and waste or energy assets.</p>${action('/opportunities','Explore project categories')}</article>
+        <article><h3>I develop projects</h3><p>See where screening, technical studies, documentation and coordination fit into a project.</p>${action('/services','See project services')}</article>
+        <article><h3>I’m exploring credits to buy</h3><p>Understand what buyers review and share your requirements privately.</p>${action('/buyers','Explore buyer engagement')}</article>
+      </div>
+    </section>
+    <section class="audit-trust"><div class="exp-wrap exp-section audit-trust-grid">
+      <div class="exp-section-heading"><h2>Evidence comes <em>before estimates.</em></h2><p>Land area alone can’t tell you how many credits a project might generate. The project needs an applicable method, defensible records and independent review.</p></div>
+      <div class="audit-reference-links">
+        <a data-link href="/learn">Learn what a carbon credit represents <span aria-hidden="true">↗</span></a>
+        <a data-link href="/locations">Explore opportunities by state <span aria-hidden="true">↗</span></a>
+        <a data-link href="/measurement">See how outcomes are measured <span aria-hidden="true">↗</span></a>
+        <a data-link href="/calculator">Calculate a scenario with your own assumptions <span aria-hidden="true">↗</span></a>
+      </div>
+    </div></section>
+  </main>`;
 }
 
 export function AboutExperience() {
-  return `<main class="exp-route"><section class="exp-wrap exp-section exp-about">
-    <div><span class="exp-kicker">About SegueCarbonCredits</span><h1>Carbon project guidance <em>built for India.</em></h1>
-    <p>SegueCarbonCredits helps landowners and resource owners work out whether an activity merits technical review. We bring people and evidence together, from the first assessment through project development and potential buyer discussions.</p>
-    ${action('/contact','Talk to our team')}</div><figure><img src="${fieldPhoto}" alt="Rice fields in Ottappalam, Kerala" width="1600" height="1200"><figcaption>Ottappalam, Kerala · <a href="https://unsplash.com/photos/SX0jeTOlieo">Jeswin Thomas / Unsplash</a></figcaption></figure>
-    </section>${AnimatedProcessDiagram()}${BuyerEcosystem()}</main>`;
+  return `<main class="exp-route"><section class="exp-wrap exp-section audit-about">
+    <span class="exp-kicker">About SegueCarbonCredits</span><h1>Carbon project guidance <em>built for India.</em></h1>
+    <p class="audit-lead">Our aim is to make the first decision easier: does a resource or activity merit the cost and effort of a technical assessment?</p>
+    <div class="audit-editorial"><div><h2>Who we help</h2><p>Indian landowners, farmer groups, asset operators and project developers who need to turn scattered information about a resource into a clear case for review.</p></div>
+    <div><h2>What we bring together</h2><p>A consistent intake process, project-specific questions and coordination across owners, technical specialists and potential buyers. This approach can be repeated across India, with local requirements assessed for each project.</p></div>
+    <div><h2>How engagements are scoped</h2><p>Where a paid engagement is proposed, the services, fees, third-party costs and any transaction-based charges should be agreed in writing before work starts. The website does not publish standard pricing or claim that a project or sale is already underway.</p></div>
+    <div><h2>Who makes formal decisions</h2><p>Independent bodies perform validation and verification under the applicable programme. The programme decides registration and issuance. Segue helps coordinate the people and information involved.</p></div></div>
+    ${action('/services','See what we can help with')}
+  </section></main>`;
 }
 
 export { IndiaOpportunityMap };
@@ -270,48 +277,31 @@ function bindStory(root, signal) {
 function bindSelection(root, projects) {
   const panels = {
     projects: [index => projectPanel(projects,index), explorerChoices.map(row=>row[1])],
-    lifecycle: [lifecyclePanel, lifecycle.map(row=>row[0])],
     measurement: [measurementPanel, measurementSteps.map(row=>row[0])],
     buyers: [index => `<div class="exp-panel-copy"><h3>${buyerRoles[index][0]}</h3><p>${buyerRoles[index][1]}</p></div>`,buyerRoles.map(row=>row[0])],
   };
   const [render, labels] = panels[root.dataset.expControl];
+  const param = {measurement:'step',buyers:'role'}[root.dataset.expControl];
   const buttons = [...root.querySelectorAll('[data-choice]')];
-  for (const [index,button] of buttons.entries()) button.addEventListener('click',()=>{
+  const select = (index,writeUrl=false) => {
     buttons.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)));
     root.querySelector('[data-exp-panel]').innerHTML = render(index);
     root.querySelector('[data-exp-status]').textContent = labels[index];
-    const meter = root.querySelector('.exp-lifecycle-meter');
-    if (meter) {
-      meter.style.setProperty('--progress', String((index+1)/buttons.length));
-      meter.setAttribute('aria-valuenow',String(index+1));
+    if (writeUrl) {
+      const url=new URL(location.href);
+      if (param) url.searchParams.set(param,choiceKey(labels[index]));
+      else url.hash=explorerChoices[index][0];
+      if (url.href!==location.href) history.pushState(history.state,'',url);
     }
     const board = root.querySelector('.exp-buyer-board');
     if (board) board.dataset.active = String(index);
-  });
-}
-
-function bindFinance(root) {
-  const form = root.querySelector('form');
-  const gross = root.querySelector('[data-gross]');
-  const note = root.querySelector('[data-money-note]');
-  const outputs = [...root.querySelectorAll('[data-cash]')];
-  const slices = [...root.querySelectorAll('[data-slice]')];
-  const read = name => form.elements.namedItem(name).value;
-  const update = () => {
-    const costs = ['development','monitoring','fees'].map(name=>Number(read(name)));
-    const amount = form.checkValidity() && scenario(read('quantity'),read('price'),costs.reduce((a,b)=>a+b,0));
-    const ready = amount && Number.isFinite(amount.gross) && Number.isFinite(amount.net);
-    const values = ready ? [...costs,amount.net] : [];
-    const scale = ready ? Math.max(amount.gross,amount.estimatedCosts,1) : 1;
-    gross.textContent = ready ? cash.format(amount.gross) : '—';
-    outputs.forEach((output,i)=>{ output.textContent = ready ? cash.format(values[i]) : '—'; });
-    slices.forEach((slice,i)=>{ slice.style.flexBasis = ready ? `${Math.max(0,values[i])/scale*100}%` : '0%'; });
-    note.textContent = !ready ? 'Enter a non-negative quantity and price. Add estimated costs as applicable.'
-      : amount.net < 0 ? 'Assumed costs exceed gross value in this scenario.'
-      : 'Net proceeds equal gross value less the costs you entered. Actual terms and outcomes vary.';
   };
-  form.addEventListener('submit',event=>event.preventDefault());
-  form.addEventListener('input',update);
+  if (param) {
+    const requested = new URLSearchParams(location.search).get(param);
+    const index=labels.findIndex(label=>choiceKey(label)===requested);
+    if (index >= 0) select(index);
+  }
+  for (const [index,button] of buttons.entries()) button.addEventListener('click',()=>select(index,true));
 }
 
 function bindJourney(root, states) {
@@ -336,7 +326,7 @@ function bindJourney(root, states) {
       () => `<label>State or union territory<select name="state"><option value="">Choose a state</option>${states.map(value=>option(value,draft.state)).join('')}</select></label>
         <label>Sample district<input name="district" value="${safe(draft.district)}" maxlength="100"></label><label>Sample area (acres)<input type="number" min="0" step="any" name="area" value="${safe(draft.area)}"></label>`,
       () => `<div class="exp-preview-summary"><b>${safe(draft.resource)}</b><p>${[draft.district,draft.state].filter(Boolean).map(safe).join(', ') || 'Location to be provided'}${draft.area ? ` · ${safe(draft.area)} acres` : ''}</p><p>Gather rights or authorization, activity history and resource boundaries.</p></div>`,
-      () => `<a class="exp-text-link" href="/opportunities">Compare pathway requirements ↗</a>`,
+      () => `<a class="exp-text-link" data-link href="/opportunities">Compare pathway requirements ↗</a>`,
       () => `<p>For the real enquiry, have your preferred contact details and relevant project information ready.</p>`,
       () => `<p>Technical review may require site visits, baseline records, partner coordination and a monitoring plan.</p>`,
       () => `<div class="exp-preview-summary"><b>Sample workspace</b><p>Preliminary assessment → Information requested → Technical review</p><p>This demonstration stores no application.</p></div>`,
@@ -356,10 +346,18 @@ function bindJourney(root, states) {
 }
 
 export function bindExperience(root, projects, states, signal) {
+  const image=root.querySelector('[data-hero-image]');
+  if (image) {
+    const fallback=()=>{
+      image.closest('figure').classList.add('exp-photo-unavailable');
+      image.closest('figure').querySelector('.exp-photo-fallback').hidden=false;
+    };
+    image.addEventListener('error',fallback,{signal});
+    if (image.complete&&!image.naturalWidth) fallback();
+  }
   root.querySelectorAll('[data-scroll-story]').forEach(element=>bindStory(element,signal));
   root.querySelectorAll('[data-exp-control]').forEach(element=>bindSelection(element,projects));
   root.querySelectorAll('[data-india-map]').forEach(bindIndiaMap);
-  root.querySelectorAll('[data-financial]').forEach(bindFinance);
   root.querySelectorAll('[data-journey]').forEach(element=>bindJourney(element,states));
   if (typeof IntersectionObserver === 'undefined') return;
   root.classList.add('exp-observing');
