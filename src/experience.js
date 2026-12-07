@@ -71,7 +71,7 @@ export function AnimatedProcessDiagram() {
 }
 
 function projectPanel(projects, index) {
-  const [id, title, kind, resource,anchor = id] = explorerChoices[index];
+  const {id,title,resource,image,alt,anchor} = explorerChoices[index];
   const [, , description, risks, docs] = projects.find(project => project[0] === id);
   const intel = pathwayIntelligence[id];
   const priority=fastTrack.find(item=>item.id===id);
@@ -81,7 +81,11 @@ function projectPanel(projects, index) {
   const methodLinks=id==='11'?`${verifiedSource(PURO_BIOCHAR_URL,'Puro biochar')} · ${verifiedSource(VERRA_BIOCHAR_URL,'Verra biochar')} · ${verifiedSource(GOLD_BIOCHAR_URL,'Gold Standard PARC')}`
     : id==='12'?verifiedSource(PURO_ERW_URL,'Puro enhanced rock weathering')
     : verifiedSource(BEE_METHODS_URL,'Browse BEE’s methodology catalogue');
-  return `${scene(kind)}<div class="exp-panel-copy" id="${anchor}"><h3>${priority?.title||title}</h3><p>${explanation}</p>
+  return `<figure class="exp-pathway-photo" id="${anchor}">
+      <img src="/public/pathways/${image}.jpg" width="960" height="640" decoding="async" alt="${alt}">
+      <p data-pathway-photo-fallback hidden>Image unavailable. ${alt}.</p>
+      <figcaption>Illustrative image</figcaption>
+    </figure><div class="exp-panel-copy"><h3>${priority?.title||title}</h3><p>${explanation}</p>
     <dl class="exp-detail-list"><div><dt>Indian application</dt><dd>${intel.india}</dd></div><div><dt>Resource</dt><dd>${resource}</dd></div>
     <div><dt>Eligibility to review</dt><dd>${risks}</dd></div><div><dt>Documents to gather</dt><dd>${docs}</dd></div></dl>
     <details class="audit-method-detail"><summary>Methodology, monitoring and risks</summary>
@@ -94,8 +98,8 @@ function projectPanel(projects, index) {
 
 export function ProjectExplorer(projects) {
   const requested = typeof location === 'undefined' ? '' : location.hash.slice(1);
-  const selectedIndex=explorerChoices.findIndex(([id,,,,anchor])=>(anchor||id)===requested);
-  const selected = selectedIndex===-1?explorerChoices.findIndex(([id])=>id===fastTrack[0].id):selectedIndex;
+  const selectedIndex=explorerChoices.findIndex(({anchor})=>anchor===requested);
+  const selected = selectedIndex===-1?explorerChoices.findIndex(({id})=>id===fastTrack[0].id):selectedIndex;
   const choice=(index,label)=>`<button type="button" data-choice="${index}" aria-pressed="${index===selected}">${label}</button>`;
   return `<section class="exp-wrap exp-section" id="project-explorer" data-exp-control="projects">
     <header class="audit-page-intro"><h1>Explore project <em>pathways.</em></h1><p>Choose an activity to see relevant resources, documents and requirements. Eligibility depends on the applicable methodology and technical review.</p></header>
@@ -105,11 +109,11 @@ export function ProjectExplorer(projects) {
         <section aria-labelledby="priority-pathways"><h2 id="priority-pathways">Fast-Track Green Assets</h2>
           <p>${fastTrackTarget}</p>
           <div class="exp-choices market-priority-choices" role="group" aria-label="Fast-track pathways">${fastTrack.map(item=>`
-            <div>${choice(explorerChoices.findIndex(([id])=>id===item.id),item.title)}<small>${item.method}</small></div>`).join('')}</div>
+            <div>${choice(explorerChoices.findIndex(({id})=>id===item.id),item.title)}<small>${item.method}</small></div>`).join('')}</div>
         </section>
         <section aria-labelledby="other-pathways"><h2 id="other-pathways">All Other Pathways (Longer Horizon / Specialized)</h2>
           <p>Longer-horizon or specialized projects. Eligibility depends on the applicable programme and methodology.</p>
-          <div class="exp-choices" role="group" aria-label="Longer-horizon or specialized pathways">${explorerChoices.map(([id,title],index)=>fastTrack.some(item=>item.id===id)?'':choice(index,title)).join('')}</div>
+          <div class="exp-choices" role="group" aria-label="Longer-horizon or specialized pathways">${explorerChoices.map(({id,title},index)=>fastTrack.some(item=>item.id===id)?'':choice(index,title)).join('')}</div>
         </section>
       </div>
       <div class="exp-project-panel exp-panel" data-exp-panel>${projectPanel(projects,selected)}</div>
@@ -311,23 +315,37 @@ function bindStory(root, signal) {
   queue();
 }
 
+function bindPathwayPhoto(panel) {
+  const photo=panel.querySelector('.exp-pathway-photo img');
+  if (!photo) return;
+  const fallback=()=>{
+    photo.hidden=true;
+    panel.querySelector('[data-pathway-photo-fallback]').hidden=false;
+  };
+  photo.addEventListener('error',fallback,{once:true});
+  if (photo.complete&&!photo.naturalWidth) fallback();
+}
+
 function bindSelection(root, projects) {
   const panels = {
-    projects: [index => projectPanel(projects,index), explorerChoices.map(row=>row[1])],
+    projects: [index => projectPanel(projects,index), explorerChoices.map(({id,title})=>fastTrack.find(item=>item.id===id)?.title||title)],
     measurement: [measurementPanel, measurementSteps.map(row=>row[0])],
     buyers: [index => `<div class="exp-panel-copy"><h3>${buyerRoles[index][0]}</h3><p>${buyerRoles[index][1]}</p></div>`,buyerRoles.map(row=>row[0])],
   };
   const [render, labels] = panels[root.dataset.expControl];
   const param = {measurement:'step',buyers:'role'}[root.dataset.expControl];
   const buttons = [...root.querySelectorAll('[data-choice]')];
+  const panel = root.querySelector('[data-exp-panel]');
+  bindPathwayPhoto(panel);
   const select = (index,writeUrl=false) => {
     buttons.forEach(item=>item.setAttribute('aria-pressed',String(Number(item.dataset.choice)===index)));
-    root.querySelector('[data-exp-panel]').innerHTML = render(index);
+    panel.innerHTML = render(index);
+    bindPathwayPhoto(panel);
     root.querySelector('[data-exp-status]').textContent = labels[index];
     if (writeUrl) {
       const url=new URL(location.href);
       if (param) url.searchParams.set(param,choiceKey(labels[index]));
-      else url.hash=explorerChoices[index][4]||explorerChoices[index][0];
+      else url.hash=explorerChoices[index].anchor;
       if (url.href!==location.href) history.pushState(history.state,'',url);
     }
     const board = root.querySelector('.exp-buyer-board');

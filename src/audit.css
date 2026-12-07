@@ -6,6 +6,8 @@
   --ui-line: #d7dfd2;
   --ui-accent: #315b43;
   --ui-radius: 10px;
+  --text-small: .875rem;
+  --text-label: .9375rem;
 }
 
 .audit-page-intro, .audit-standalone, .audit-process-intro { padding-block: clamp(38px, 6vw, 82px) 28px; }
@@ -53,7 +55,21 @@
 .audit-faq { margin-block: 0 30px; max-width: 800px; }
 .audit-learning .audit-editorial { max-width: 1000px; margin-block: 30px; }
 .exp-project-panel { align-items: start; }
-.exp-project-panel .exp-scene { position: sticky; top: 85px; aspect-ratio: 6 / 4; }
+.exp-pathway-photo { position: sticky; top: 85px; min-width: 0; margin: 0; }
+.exp-pathway-photo img, [data-pathway-photo-fallback] {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--ui-paper);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+}
+.exp-pathway-photo [hidden] { display: none; }
+.exp-pathway-photo figcaption { margin-top: 6px; color: var(--ui-muted); font-size: var(--text-small); }
+.exp-pathway-photo:has(img[hidden]) figcaption { display: none; }
+[data-pathway-photo-fallback] { padding: 16px; }
 #project-explorer [data-exp-panel] > [id] { scroll-margin-top: 108px; }
 .audit-stage-guide > ol { margin: 0; padding-left: 25px; max-width: 840px; }
 .audit-stage-guide > ol > li { padding: 5px 0 5px 7px; border-bottom: 1px solid var(--ui-line); }
@@ -176,7 +192,7 @@
 
 @media (max-width: 1000px) {
   .ws-index-grid, .ws-detail-grid { grid-template-columns: 1fr; }
-  .exp-project-panel .exp-scene { position: static; }
+  .exp-pathway-photo { position: static; }
 }
 @media (max-width: 700px) {
   .audit-audiences, .audit-trust-grid, .audit-editorial { grid-template-columns: 1fr; gap: 0; }
@@ -360,4 +376,78 @@ main [id] { scroll-margin-block-start: 86px; }
 .intake-precheck p:last-child { margin-bottom: 0; }
 @media (min-width: 820px) {
   .market-eligibility ol, .market-clusters { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 26px; }
+}
+
+.site-header { column-gap: 12px; }
+.site-header .nav-links { gap: clamp(12px,1.35vw,22px); }
+.site-header :is(.nav-links a,.nav-login), .site-header .nav-actions .button {
+  font-size: var(--text-label);
+  font-weight: 650;
+  line-height: 1.3;
+}
+.site-header :is(.nav-links a,.nav-login) { white-space: nowrap; color: var(--ui-muted); }
+.site-header .nav-actions .button { min-height: 44px; }
+.site-header .nav-assessment :is(.nav-assessment-full,.nav-assessment-compact) { font-size: inherit; }
+.nav-assessment-compact { display: none; }
+.mobile-navigation nav a { font-size: 1rem; line-height: 1.45; }
+
+@media (max-width: 1080px) {
+  .site-header .nav-links, .site-header .nav-actions .nav-login { display: none; }
+  .site-header .menu-toggle { display: block; order: 3; flex: none; min-width: 44px; min-height: 44px; }
+  .site-header .nav-actions { min-width: 0; margin-left: auto; margin-right: 0; }
+  .site-header .nav-actions .button { white-space: normal; text-align: center; }
+}
+@media (max-width: 450px) {
+  .site-header { column-gap: 6px; }
+  .site-header .nav-actions .button { padding: 6px 8px; font-size: var(--text-small); }
+  .nav-assessment :is(.nav-assessment-full,.nav-assessment-arrow) { display: none; }
+  .nav-assessment-compact { display: inline; }
+}
+
+.footer-col h2, .footer-brand p { font-size: var(--text-label); line-height: 1.5; }
+.footer-col > a, .footer-bottom { font-size: var(--text-small); line-height: 1.5; overflow-wrap: anywhere; }
+.footer .footer-socials { gap: 8px; margin-top: 14px; }
+.footer .footer-socials a {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #829488;
+  border-radius: 8px;
+  color: #e0e9da;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+.footer .footer-socials a:hover {
+  border-color: #e6edda;
+  background: #e6edda;
+  color: #173126;
+}
+
+.button, .exp-action, .exp-choices button, .auth-tabs button { font-size: var(--text-label); line-height: 1.4; }
+.button-small, .ws-page .button-small, .exp-preview-actions button { font-size: var(--text-small); }
+.exp-story-rail .exp-choices button, .exp-buyer-roles button { font-size: var(--text-small); line-height: 1.35; }
+.exp-detail-list :is(dt,dd), .exp-map-panel label, .exp-preview label,
+.form-grid > label, .field-full > label, .calculator-form label, main .contact-form > label:not(.consent),
+#auth-form > label, #password-reset-form > label, .ws-form label {
+  font-size: var(--text-label);
+  line-height: 1.5;
+}
+main .consent, .wizard-fields .field-hint, .market-presets .field-hint, .calculator-form .field-hint,
+.exp-map-figure figcaption, .exp-map-opportunities p, .official-links small, .source-note,
+.market-priority-choices small, .market-fast-track article > strong, .scenario-disclaimer,
+.audit-results .scenario-output small, .audit-wizard-steps b, .ws-table td small, .ws-list small {
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+main .consent a { font-size: inherit; }
+.calculator-form .field-hint, .wizard-fields .field-hint { color: var(--ui-muted); }
+.calculator-form :is(input,select,textarea), .wizard-fields :is(input:not([type=checkbox],[type=radio]),select,textarea) {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.buyer-terms p, .section-heading > p, .framework-cards .text-link, .official-links > a {
+  font-size: var(--text-label);
+  line-height: 1.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer .footer-socials a { transition: none; }
 }

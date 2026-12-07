@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { explorerChoices } from '../src/experience-data.js';
 import { areaToSquareMetres, indiaUnitConfig, pathwayIntelligence } from '../src/project-data.js';
 
 test('converts fixed Indian project area units without deriving carbon volume', () => {
@@ -22,4 +25,16 @@ test('rejects invalid areas and exposes a methodology status for all pathways', 
   assert.match(pathwayIntelligence['13'].methodology[0].scope, /not a generic regenerative agriculture/);
   assert.match(pathwayIntelligence['11'].methodology[0].code, /Puro Biochar.*Verra VM0044.*Gold Standard PARC/);
   assert.match(pathwayIntelligence['11'].methodology[0].scope, /No direct BEE biochar/);
+});
+
+test('every pathway has its own linked image, description and deep link', async () => {
+  assert.equal(explorerChoices.length,15);
+  assert.equal(new Set(explorerChoices.map(({anchor})=>anchor)).size,15);
+  const hashes = await Promise.all(explorerChoices.map(async ({image,alt})=>{
+    assert.ok(alt.trim(),image);
+    const file = await readFile(new URL(`../public/pathways/${image}.jpg`,import.meta.url));
+    assert.equal(file.readUInt16BE(0),0xffd8,image);
+    return createHash('sha256').update(file).digest('hex');
+  }));
+  assert.equal(new Set(hashes).size,15);
 });

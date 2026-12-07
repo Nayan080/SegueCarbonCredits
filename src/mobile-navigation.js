@@ -1,6 +1,6 @@
 export function bindMobileNavigation(toggle, dialog, signal) {
   if (!toggle || !dialog) return;
-  const narrow = matchMedia('(max-width: 820px)');
+  const narrow = matchMedia('(max-width: 1080px)');
   const close = () => {
     if (dialog.open) dialog.close();
     document.documentElement.classList.remove('menu-open');

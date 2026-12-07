@@ -7,6 +7,7 @@ import { eligibilityRules, oemTrack, programmeDisclaimer, revenueModel, tradingR
 import { pageMetadata, pagePath, socialImage, socialImageAlt } from './page-meta.js';
 import { enableInlineValidation, isPending, loadingState, retryButton, showFeedback, validateFields, withPending } from './ui-state.js';
 import { bindMobileNavigation } from './mobile-navigation.js';
+import { socialIcon } from './social-icons.js';
 import { areaToSquareMetres, areaUnits, BEE_METHODS_URL, BEE_FRAMEWORK_URL, BEE_PROCEDURE_URL, BEE_NOTIFICATION_URL, METHOD_REVIEWED, pathwayIntelligence } from './project-data.js';
 import { ExperienceHome, AboutExperience, AnimatedProcessDiagram, CarbonLifecycle, ProjectExplorer, IndiaOpportunityMap, CarbonMeasurementVisual, LandownerJourney, BuyerEcosystem, bindExperience } from './experience.js';
 const config = window.SCC_CONFIG || {};
@@ -121,7 +122,13 @@ function header() {
     <header class="site-header"><a href="/" data-link class="brand" aria-label="SegueCarbonCredits homepage"><span class="brand-mark" aria-hidden="true">S</span><span>segue<span class="brand-light">carboncredits</span></span></a>
       <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation" aria-haspopup="dialog">☰</button>
       <nav class="nav-links" aria-label="Main navigation">${navigation}</nav>
-      <div class="nav-actions">${account} ${btn('/assessment','Check your potential','button button-dark button-small')}</div>
+      <div class="nav-actions">${account}
+        <a href="/assessment" data-link class="button button-dark button-small nav-assessment">
+          <span class="nav-assessment-full">${tr('Check your potential')}</span>
+          <span class="nav-assessment-compact">${locale==='hi'?'आकलन':'Assess'}</span>
+          <span class="nav-assessment-arrow" aria-hidden="true">${icon('arrow')}</span>
+        </a>
+      </div>
     </header>
     <dialog class="mobile-navigation" id="mobile-navigation" aria-labelledby="mobile-navigation-title">
       <div class="mobile-navigation-panel"><div class="mobile-navigation-title"><h2 id="mobile-navigation-title">Menu</h2><button type="button" class="text-button" data-menu-close autofocus aria-label="Close navigation">×</button></div>
@@ -132,13 +139,23 @@ function contactEmailLink(className = '') {
   return emailTo ? link(`mailto:${esc(emailTo)}`,esc(emailTo),className) : '';
 }
 
-function socialContactLinks() {
+function socialContactLinks(showIcons = false) {
   if (!socialLinks.length) return '';
-  return `<nav class="contact-socials" aria-label="SegueIT social media">${socialLinks.map(({name,url})=>
-    `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="SegueIT on ${esc(name)}">${esc(name)}</a>`).join('')}</nav>`;
+  return `<nav class="contact-socials${showIcons?' footer-socials':''}" aria-label="SegueIT social media">${socialLinks.map(({name,url})=>
+    `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="SegueIT on ${esc(name)}">${(showIcons&&socialIcon(name))||esc(name)}</a>`).join('')}</nav>`;
 }
 
-function footer(){return `<footer class="footer"><div class="footer-top"><div class="footer-brand"><a href="/" data-link class="brand brand-inverse" aria-label="SegueCarbonCredits homepage"><span class="brand-mark" aria-hidden="true">S</span><span>segue<span class="brand-light">carboncredits</span></span></a><p>Carbon project guidance for India.</p>${socialContactLinks()}</div><div class="footer-col"><h2>Explore</h2>${link('/about','About Segue')}${link('/opportunities','Project pathways')}${link('/locations','Explore by location')}${link('/learn','Learn the basics')}${link('/measurement','How carbon is measured')}${link('/process','The project journey')}${link('/india-framework','India’s framework')}${link('/calculator','Scenario calculator')}</div><div class="footer-col"><h2>Work with us</h2>${link('/services','Our services')}${link('/buyers','For credit buyers')}${link('/assessment','Project assessment')}${link('/contact','Contact our team')}${link(auth?.access_token?'/dashboard':'/login','Project workspace')}${contactEmailLink()}</div><div class="footer-col"><h2>Policies</h2>${link('/disclaimer','Service & estimate disclaimer')}${link('/privacy','Privacy policy')}${link('/terms','Terms of use')}</div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} SegueCarbonCredits</span><span>Digital MRV and grouped-project aggregation. Programme authorities issue credits.</span></div></footer>`;}
+function footer() {
+  return `<footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand"><a href="/" data-link class="brand brand-inverse" aria-label="SegueCarbonCredits homepage"><span class="brand-mark" aria-hidden="true">S</span><span>segue<span class="brand-light">carboncredits</span></span></a><p>Carbon project guidance for India.</p>${socialContactLinks(true)}</div>
+      <div class="footer-col"><h2>Explore</h2>${link('/about','About Segue')}${link('/opportunities','Project pathways')}${link('/locations','Explore by location')}${link('/learn','Learn the basics')}${link('/measurement','How carbon is measured')}${link('/process','The project journey')}${link('/india-framework','India’s framework')}${link('/calculator','Scenario calculator')}</div>
+      <div class="footer-col"><h2>Work with us</h2>${link('/services','Our services')}${link('/buyers','For credit buyers')}${link('/assessment','Project assessment')}${link('/contact','Contact Us')}${contactEmailLink()}</div>
+      <div class="footer-col"><h2>Policies</h2>${link('/disclaimer','Service & estimate disclaimer')}${link('/privacy','Privacy policy')}${link('/terms','Terms of use')}</div>
+    </div>
+    <div class="footer-bottom"><span>© ${new Date().getFullYear()} SegueCarbonCredits</span><span>Digital MRV and grouped-project aggregation. Programme authorities issue credits.</span></div>
+  </footer>`;
+}
 function home() { return ExperienceHome(locale,calculatorSection(true)); }
 function learnPage() {
   return `<main class="exp-route"><article class="shell audit-learning">

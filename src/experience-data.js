@@ -26,22 +26,22 @@ export const lifecycle = [
 ];
 
 export const explorerChoices = [
-  ['04','Soil carbon','soil','Working farmland'],
-  ['13','Regenerative agriculture','crop','Working farms and rice systems'],
-  ['02','Agroforestry','trees','Farms, orchards and field boundaries'],
-  ['01','Afforestation','forest','Suitable non-wetland land with limited tree cover'],
-  ['01','Reforestation','restore','Previously forested or degraded eligible land','reforestation'],
-  ['03','Mangrove restoration','coast','Suitable degraded mangrove habitat'],
-  ['05','Biogas','energy','Manure and suitable organic feedstock'],
-  ['06','Methane reduction','gas','Eligible landfill or managed waste sources'],
-  ['14','Waste management','waste','Organic waste and landfill facilities'],
-  ['07','Renewable energy','renewable','Qualifying generation facilities'],
-  ['08','Industrial emission reduction','industry','Industrial facilities with a measurable baseline'],
-  ['09','Green hydrogen','renewable','Electrolysis facilities with documented electricity sourcing'],
-  ['11','Biochar','char','Sustainably sourced biomass and suitable facilities'],
-  ['12','Enhanced rock weathering','rock','Suitable farmland and documented silicate rock sources'],
-  ['10','Other eligible activities','screen','Resources with an identifiable activity, boundary and programme scope'],
-];
+  ['04','Soil carbon','Working farmland','soil-carbon','Gloved hands taking a dark soil core with a field sampling tube'],
+  ['13','Regenerative agriculture','Working farms and rice systems','regenerative-agriculture','Mixed green cover crops and mulch between crop rows'],
+  ['02','Agroforestry','Farms, orchards and field boundaries','agroforestry','Mature trees growing within rows of farm crops'],
+  ['01','Afforestation','Suitable non-wetland land with limited tree cover','afforestation','New saplings in planting basins across open, sparsely vegetated land'],
+  ['01','Reforestation','Previously forested or degraded eligible land','reforestation','Workers tending young trees in a gap beside an existing forest','reforestation'],
+  ['03','Mangrove restoration','Suitable degraded mangrove habitat','mangrove-restoration','Exposed mangrove roots and young seedlings along a tidal creek'],
+  ['05','Biogas','Manure and suitable organic feedstock','biogas','Green biogas digester domes next to gas-processing equipment'],
+  ['06','Methane reduction','Eligible landfill or managed waste sources','landfill-methane','Gas collection wellheads and black pipes on a capped landfill'],
+  ['14','Waste management','Organic waste and landfill facilities','waste-management','Separated organic waste and a conveyor inside a treatment facility'],
+  ['07','Renewable energy','Qualifying generation facilities','renewable-energy','Rows of photovoltaic panels at a utility-scale solar farm'],
+  ['08','Industrial emission reduction','Industrial facilities with a measurable baseline','biomass-boiler','Industrial biomass boiler with steam pipes, gauges and a fuel feeder'],
+  ['09','Green hydrogen','Electrolysis facilities with documented electricity sourcing','green-hydrogen','Rows of electrolyzer equipment, valves and pipework in a hydrogen plant'],
+  ['11','Biochar','Sustainably sourced biomass and suitable facilities','biochar','Gloved hand holding porous black biochar beside a crop-residue kiln'],
+  ['12','Enhanced rock weathering','Suitable farmland and documented silicate rock sources','enhanced-rock-weathering','Farm spreader applying gray crushed rock across a tilled field'],
+  ['10','Other eligible activities','Resources with an identifiable activity, boundary and programme scope','other-activities','Field engineer checking a process meter with a clipboard'],
+].map(([id,title,resource,image,alt,anchor=id])=>({id,title,resource,image,alt,anchor}));
 
 export const measurementSteps = [
   ['Survey the site','field','Locate field boundaries and compare current and historical land use. Satellite imagery can support the survey where the method allows.'],
