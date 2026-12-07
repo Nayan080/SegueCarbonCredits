@@ -240,6 +240,29 @@ form :is(input,select,textarea)[aria-invalid="true"] { border-color: #922526; }
 }
 .auth-card > p a { color: var(--ui-accent); text-decoration: underline; }
 .button-outline { border-color: #6b7f70; }
+.account-contact-links, .contact-numbers, .contact-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+.account-contact-links { margin-top: 18px; }
+.contact-aside > h2 { margin-top: 0; }
+.contact-region { border-top: 1px solid var(--ui-line); padding-top: 12px; margin-top: 12px; }
+.contact-region h3 { font-size: 1rem; margin: 0; }
+.contact-region address { font-style: normal; }
+.contact-region p { margin: 0 0 8px; }
+.contact-socials a, .contact-channel, .account-contact-links .exp-text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contact-aside :is(.contact-channel,.contact-socials a) { color: var(--ui-accent); }
+.contact-aside .contact-socials { border-top: 1px solid var(--ui-line); margin-top: 12px; padding-top: 6px; }
+.footer .contact-socials a { color: #c7d5c7; font-size: .85rem; }
 :is(button,a,input,select,textarea,summary,[tabindex="0"]):focus-visible {
   outline: 3px solid #2c613a;
   outline-offset: 3px;

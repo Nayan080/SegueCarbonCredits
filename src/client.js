@@ -16,6 +16,8 @@ const tr=(value)=>locale==='hi'?(hindi[value]||value):value;
 const supaUrl = config.supabaseUrl || '';
 const supaKey = config.supabaseAnonKey || '';
 const emailTo = config.contactEmail || '';
+const contactRegions = config.contactRegions || [];
+const socialLinks = config.socialLinks || [];
 const whatsappNumber = config.whatsappNumber || '';
 const states = ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];
 const projects = [
@@ -124,7 +126,17 @@ function header() {
       <nav aria-label="Main navigation">${navigation}${account}</nav></div>
     </dialog>`;
 }
-function footer(){return `<footer class="footer"><div class="footer-top"><div class="footer-brand"><a href="/" data-link class="brand brand-inverse" aria-label="SegueCarbonCredits homepage"><span class="brand-mark" aria-hidden="true">S</span><span>segue<span class="brand-light">carboncredits</span></span></a><p>Carbon project guidance for India.</p></div><div class="footer-col"><h2>Explore</h2>${link('/about','About Segue')}${link('/opportunities','Project pathways')}${link('/locations','Explore by location')}${link('/learn','Learn the basics')}${link('/measurement','How carbon is measured')}${link('/process','The project journey')}${link('/india-framework','India’s framework')}${link('/calculator','Scenario calculator')}</div><div class="footer-col"><h2>Work with us</h2>${link('/services','Our services')}${link('/buyers','For credit buyers')}${link('/assessment','Project assessment')}${link('/contact','Contact our team')}${link(auth?.access_token?'/dashboard':'/login','Project workspace')}${emailTo?`<a href="mailto:${esc(emailTo)}">${esc(emailTo)}</a>`:''}</div><div class="footer-col"><h2>Policies</h2>${link('/disclaimer','Service & estimate disclaimer')}${link('/privacy','Privacy policy')}${link('/terms','Terms of use')}</div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} SegueCarbonCredits</span><span>We facilitate conversations. Programme authorities issue credits.</span></div></footer>`;}
+function contactEmailLink(className = '') {
+  return emailTo ? link(`mailto:${esc(emailTo)}`,esc(emailTo),className) : '';
+}
+
+function socialContactLinks() {
+  if (!socialLinks.length) return '';
+  return `<nav class="contact-socials" aria-label="SegueIT social media">${socialLinks.map(({name,url})=>
+    `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="SegueIT on ${esc(name)}">${esc(name)}</a>`).join('')}</nav>`;
+}
+
+function footer(){return `<footer class="footer"><div class="footer-top"><div class="footer-brand"><a href="/" data-link class="brand brand-inverse" aria-label="SegueCarbonCredits homepage"><span class="brand-mark" aria-hidden="true">S</span><span>segue<span class="brand-light">carboncredits</span></span></a><p>Carbon project guidance for India.</p>${socialContactLinks()}</div><div class="footer-col"><h2>Explore</h2>${link('/about','About Segue')}${link('/opportunities','Project pathways')}${link('/locations','Explore by location')}${link('/learn','Learn the basics')}${link('/measurement','How carbon is measured')}${link('/process','The project journey')}${link('/india-framework','India’s framework')}${link('/calculator','Scenario calculator')}</div><div class="footer-col"><h2>Work with us</h2>${link('/services','Our services')}${link('/buyers','For credit buyers')}${link('/assessment','Project assessment')}${link('/contact','Contact our team')}${link(auth?.access_token?'/dashboard':'/login','Project workspace')}${contactEmailLink()}</div><div class="footer-col"><h2>Policies</h2>${link('/disclaimer','Service & estimate disclaimer')}${link('/privacy','Privacy policy')}${link('/terms','Terms of use')}</div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} SegueCarbonCredits</span><span>We facilitate conversations. Programme authorities issue credits.</span></div></footer>`;}
 function home() { return ExperienceHome(locale); }
 function learnPage() {
   return `<main class="exp-route"><article class="shell audit-learning">
@@ -267,7 +279,8 @@ function renderWizardStep() {
 function loginPage() {
   const available=supaUrl&&supaKey;
   let contents;
-  if(!available) contents=`<p>Online accounts are unavailable on this site. If you already have an enquiry, keep your reference number and ${link('/contact','contact the project team')} for help.</p>`;
+  if(!available) contents=`<p>Online accounts are currently unavailable. Contact the project team for help with your assessment, updates or document requests.</p>
+    <div class="account-contact-links">${contactEmailLink('button button-dark')}${link('/contact','View all contact options','exp-text-link')}</div>`;
   else if(recoveryToken) contents=`<p>Choose a new password for your account.</p><form id="password-reset-form">
     ${field('password','New password','password',true,'minlength="8" autocomplete="new-password"')}
     ${field('confirm','Confirm new password','password',true,'minlength="8" autocomplete="new-password"')}
@@ -277,13 +290,50 @@ function loginPage() {
     <div class="auth-tabs" role="group" aria-label="Account option"><button type="button" data-auth-tab="signin" aria-pressed="false">Sign in</button><button type="button" data-auth-tab="signup" aria-pressed="false">Create account</button></div>
     <form id="auth-form">${field('email','Email address','email',true,`autocomplete="email" value="${esc(loginEmail)}"`)}${field('password','Password','password',true,'minlength="8" autocomplete="current-password"')}
     <button class="button button-dark auth-submit" type="submit">Sign in</button><button type="button" class="text-button" data-reset>Forgot your password?</button><p id="auth-feedback" role="status">${esc(loginNotice)}</p></form>`;
+  const accountHelp=available
+    ? '<h2>What you can do here</h2><ul><li>Track your application’s current status</li><li>Read updates and document requests</li><li>Upload files privately</li></ul><p>To attach a new assessment to your account, sign in before you send it.</p>'
+    : '<h2>What to include</h2><ul><li>Your assessment reference, if you have one</li><li>The email address you used for the enquiry</li><li>A short summary of what you need help with</li></ul>';
   return `<main><section class="auth-shell shell audit-auth"><div class="auth-card"><h1>${recoveryToken?'Reset your password':'Your project account'}</h1>${contents}</div>
-    <aside class="auth-aside"><h2>What you can do here</h2><ul><li>Track your application’s current status</li><li>Read updates and document requests</li><li>Upload files privately</li></ul><p>To attach a new assessment to your account, sign in before you send it.</p></aside></section></main>`;
+    <aside class="auth-aside">${accountHelp}</aside></section></main>`;
 }
 function dashboardPage(admin = false) {
   return workspacePage({admin,auth,configured:Boolean(supaUrl&&supaKey)});
 }
-function contactPage(){const ref=new URLSearchParams(location.search).get('reference');const context=/^SCC-[A-Z0-9-]{4,30}$/.test(ref||'')?esc(ref):'';return `<main><section class="page-hero shell">${badge('Let’s start a conversation')}<h1>We’re here for<br><em>your questions.</em></h1><p>Ask about project assessments, buyer enquiries, our services or how we handle your information.</p></section><section class="section shell contact-layout"><form id="contact-form" class="contact-form">${field('name','Your name','text',true,'autocomplete="name" maxlength="180"')}${field('email','Email address','email',true,'autocomplete="email" maxlength="240"')}${selectField('topic','What is this about?',['My land or project','Buyer enquiry','Partnership','General question','Privacy request'],true)}${context?`<p class="audit-contact-reference">Enquiry reference <strong>${context}</strong></p><input type="hidden" name="reference" value="${context}">`:''}${areaField('message','How can we help?',true,'maxlength="2500"')}<div class="honeypot" aria-hidden="true">${field('website','Leave blank','text',false,'tabindex="-1" autocomplete="off"')}</div><label class="consent"><input name="consent" type="checkbox" required><span>I consent to my information being used to respond, as described in the <a data-link href="/privacy">Privacy Policy.</a></span></label><button class="button button-dark" type="submit">Send enquiry <span>↗</span></button><p id="contact-feedback" role="status"></p></form><aside class="contact-aside"><span class="eyebrow"><i></i>GET IN TOUCH</span><h2>A first message<br>is enough.</h2><p>You do not need to know your methodology, project size or carbon potential before reaching out.</p>${emailTo?`<a class="text-link" href="mailto:${esc(emailTo)}">${esc(emailTo)} ↗</a>`:''}${whatsappNumber?`<a class="button button-outline" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(whatsappNumber)}">Message us on WhatsApp ↗</a>`:''}</aside></section></main>`;}
+function directContact() {
+  return `<aside class="contact-aside">
+    <h2>Contact SegueIT</h2>
+    ${contactEmailLink('contact-channel')}
+    ${contactRegions.map(({name,phones,offices}) => `<section class="contact-region">
+      <h3>${esc(name)}</h3>
+      <div class="contact-numbers">${phones.map(({number,label})=>`<a class="contact-channel" href="tel:${esc(number)}">${esc(label)}</a>`).join('')}</div>
+      <address>${offices.map(office=>`<p>${esc(office)}</p>`).join('')}</address>
+    </section>`).join('')}
+    ${socialContactLinks()}
+    ${whatsappNumber?`<a class="button button-outline" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(whatsappNumber)}">Message us on WhatsApp ↗</a>`:''}
+  </aside>`;
+}
+
+function contactPage() {
+  const ref=new URLSearchParams(location.search).get('reference');
+  const context=/^SCC-[A-Z0-9-]{4,30}$/.test(ref||'')?esc(ref):'';
+  return `<main>
+    <section class="page-hero shell"><h1>Contact us</h1><p>Ask about project assessments, buyer enquiries, our services or how we handle your information.</p></section>
+    <section class="section shell contact-layout">
+      <form id="contact-form" class="contact-form">
+        ${field('name','Your name','text',true,'autocomplete="name" maxlength="180"')}
+        ${field('email','Email address','email',true,'autocomplete="email" maxlength="240"')}
+        ${selectField('topic','What is this about?',['My land or project','Buyer enquiry','Partnership','General question','Privacy request'],true)}
+        ${context?`<p class="audit-contact-reference">Enquiry reference <strong>${context}</strong></p><input type="hidden" name="reference" value="${context}">`:''}
+        ${areaField('message','How can we help?',true,'maxlength="2500"')}
+        <div class="honeypot" aria-hidden="true">${field('website','Leave blank','text',false,'tabindex="-1" autocomplete="off"')}</div>
+        <label class="consent"><input name="consent" type="checkbox" required><span>I consent to my information being used to respond, as described in the <a data-link href="/privacy">Privacy Policy</a>.</span></label>
+        <button class="button button-dark" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
+        <p id="contact-feedback" role="status"></p>
+      </form>
+      ${directContact()}
+    </section>
+  </main>`;
+}
 const legal=(kind)=>({privacy:`<h2>Information we collect</h2><p>When you submit an assessment or enquiry, we collect the contact, location and project information you choose to share, plus a reference number and operational timestamps. Please do not submit government ID numbers, bank details or sensitive personal data in free-text fields.</p><h2>Why we use it</h2><p>We use your information to respond to your request, conduct a preliminary screening, coordinate project discussions you ask for and maintain security and audit records. We do not sell your personal data or publish your documents.</p><h2>Who may receive it</h2><p>We may share relevant project details with a technical partner only for a purpose we explain and with your permission. We do not share private buyer contacts or project documents publicly.</p><h2>Storage and choices</h2><p>When configured, assessment records are stored in a private Supabase database. Account documents use private storage with access controls. You can ask to access, correct or delete information by contacting us. Legal and record-retention requirements may apply.</p><h2>Security and contact</h2><p>We use access controls and secure connections. No online system can promise absolute security. For a privacy request, contact <a href="mailto:${esc(emailTo)}">${esc(emailTo)}</a>.</p><p>This draft describes intended platform practices and should be reviewed by Indian privacy counsel before public launch. Data protection obligations depend on applicable law and processing context.</p>`,terms:`<h2>What the platform does</h2><p>SegueCarbonCredits provides information, preliminary screening and facilitation. It is not a carbon credit issuer, government authority, registry, legal adviser or independent validator.</p><h2>No eligibility or earnings promise</h2><p>Submitting an enquiry or using the calculator does not confirm that a project qualifies, will be registered, will generate credits, attract a buyer or produce revenue.</p><h2>Partners and agreements</h2><p>Technical studies, project development, validation, verification, registry and buyer transactions may involve separate providers and contracts. Scope, responsibilities, data sharing, fees and commissions must be agreed in writing before work begins.</p><h2>Your responsibilities</h2><p>Provide information you are authorized to share. Confirm land, asset and stakeholder rights before project work. Do not rely on website content as legal, financial, tax or investment advice.</p><h2>Updates and contact</h2><p>We may update educational content as sources change. If you have a question about these terms, contact <a href="mailto:${esc(emailTo)}">${esc(emailTo)}</a>.</p><p>These draft terms are not a substitute for review by qualified Indian counsel before launch.</p>`,disclaimer:`<h2>Independent facilitator</h2><p>SegueCarbonCredits is an independent intermediary and facilitation partner. We are not operated by, endorsed by or affiliated with the Government of India, BEE, a registry or a carbon-credit programme.</p><h2>Preliminary information only</h2><p>Educational pages describe general concepts. The calculator requires your own credit-volume, price and cost assumptions. Its arithmetic is not an eligibility decision, verified inventory, market quotation, offer or financial forecast.</p><h2>Costs and commissions</h2><p>Technical studies, project development, validation, verification, registry, monitoring and transaction charges may apply. Brokerage fees or commissions will be disclosed in a separate written engagement. Third-party rates and market prices can change.</p><h2>Project outcomes</h2><p>Only the applicable programme can determine project eligibility and issue credits, after its procedures and verification requirements. A project may be delayed, rejected, produce fewer credits than expected or fail to find a buyer. Rights, benefit sharing and environmental and social safeguards require project-specific review.</p><h2>Dynamic regulatory information</h2><p>The India framework page links to official sources and shows a review date. Always confirm the latest government procedures and approved methodology before making decisions.</p><h2>Professional advice</h2><p>Obtain independent legal, financial, tax, technical and environmental advice for your circumstances. Website content is not a substitute.</p>`})[kind];
 function legalPage(type){const title={privacy:'Privacy policy',terms:'Terms of use',disclaimer:'Service and estimate disclaimer'}[type];return `<main><section class="page-hero shell"><h1>${title}</h1><p>This information is pending legal review.</p></section><article class="legal-body shell">${legal(type)}</article></main>`;}
 function notFound(){return `<main><section class="empty-workspace shell"><h1>Page not found</h1><p>The address may have changed. Return to the homepage or contact the team for help finding it.</p><div class="audit-receipt-actions">${btn('/','Return to the homepage')}${link('/contact','Contact our team','exp-text-link')}</div></section></main>`;}
