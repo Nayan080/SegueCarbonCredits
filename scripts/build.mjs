@@ -8,6 +8,7 @@ const descriptions={
  '/':'Explore whether Indian farmland, natural resources or sustainable infrastructure could support a carbon credit project.',
  '/learn':'Learn how carbon credits work, what CO2e means and how project eligibility, verification and issuance differ.',
  '/opportunities':'Explore potential afforestation, agroforestry, methane, renewable energy and other carbon project pathways.',
+ '/locations':'Explore India by location and understand the current public project directory.',
  '/process':'Understand the project journey from initial screening to methodology, independent verification and potential issuance.',
  '/india-framework':'Read an India-first overview of the Carbon Credit Trading Scheme and current official BEE methodologies.',
  '/buyers':'Understand carbon credit buyers, due diligence, vintage, co-benefits, pricing factors and buyer enquiries.',
@@ -22,7 +23,7 @@ const descriptions={
  '/terms':'Review the terms for SegueCarbonCredits education, preliminary screening and facilitation services.',
  '/disclaimer':'Understand the boundaries of carbon estimates, market assumptions and facilitation services.'
 };
-const titles={'/':'Discover your carbon potential','/learn':'Carbon credits, made clear','/opportunities':'Explore project pathways','/process':'Understand the carbon project lifecycle','/india-framework':'India’s CCTS and carbon methodologies','/buyers':'Carbon credit buyers and due diligence','/services':'Carbon project facilitation services','/calculator':'Illustrative carbon value scenario calculator','/assessment':'Preliminary carbon project assessment','/login':'Sign in to your project workspace','/dashboard':'Your private project dashboard','/admin':'Authorized project operations','/contact':'Contact SegueCarbonCredits','/privacy':'Privacy policy','/terms':'Terms of use','/disclaimer':'Carbon estimate and services disclaimer'};
+const titles={'/':'Discover your carbon potential','/learn':'Carbon credits, made clear','/opportunities':'Explore project pathways','/locations':'Indian project locations','/process':'Understand the carbon project lifecycle','/india-framework':'India’s CCTS and carbon methodologies','/buyers':'Carbon credit buyers and due diligence','/services':'Carbon project facilitation services','/calculator':'Illustrative carbon value scenario calculator','/assessment':'Preliminary carbon project assessment','/login':'Sign in to your project workspace','/dashboard':'Your private project dashboard','/admin':'Authorized project operations','/contact':'Contact SegueCarbonCredits','/privacy':'Privacy policy','/terms':'Terms of use','/disclaimer':'Carbon estimate and services disclaimer'};
 let html=await readFile(resolve(dist,'index.html'),'utf8');
 const esc=s=>s.replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 for(const [path,title] of Object.entries(titles)){
