@@ -3,5 +3,23 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "scripts": { "dev": "node server.mjs", "start": "node server.mjs", "build": "node scripts/build.mjs", "test": "node --test" }
+  "scripts": {
+    "predev": "node scripts/build-story.mjs",
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit --strict --skipLibCheck --target ES2022 --module Node16 --jsx react-jsx src/story-motion.tsx"
+  },
+  "dependencies": {
+    "motion": "15.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
 }

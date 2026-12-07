@@ -3,8 +3,10 @@
   "buildCommand": "node scripts/build.mjs",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/about", "destination": "/about/index.html" },
     { "source": "/learn", "destination": "/learn/index.html" },
     { "source": "/opportunities", "destination": "/opportunities/index.html" },
+    { "source": "/locations", "destination": "/locations/index.html" },
     { "source": "/process", "destination": "/process/index.html" },
     { "source": "/india-framework", "destination": "/india-framework/index.html" },
     { "source": "/buyers", "destination": "/buyers/index.html" },

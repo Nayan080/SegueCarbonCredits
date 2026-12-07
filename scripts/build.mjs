@@ -1,8 +1,10 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { buildStoryMotion } from './build-story.mjs';
 const root=process.cwd();const dist=resolve(root,'dist');
 await rm(dist,{recursive:true,force:true});await mkdir(dist,{recursive:true});
-for(const path of ['index.html','favicon.svg','robots.txt','sitemap.xml','src','public'])await cp(resolve(root,path),resolve(dist,path),{recursive:true});
+for(const path of ['index.html','favicon.svg','robots.txt','sitemap.xml','src','public'])await cp(resolve(root,path),resolve(dist,path),{recursive:true,filter:source=>!source.endsWith('.tsx')});
+await buildStoryMotion(dist);
 const site=(process.env.SITE_URL||'https://your-domain.example').replace(/\/$/,'');
 const descriptions={
  '/':'Explore whether Indian farmland, natural resources or sustainable infrastructure could support a carbon credit project.',
@@ -23,7 +25,8 @@ const descriptions={
  '/terms':'Review the terms for SegueCarbonCredits education, preliminary screening and facilitation services.',
  '/disclaimer':'Understand the boundaries of carbon estimates, market assumptions and facilitation services.'
 };
-const titles={'/':'Discover your carbon potential','/learn':'Carbon credits, made clear','/opportunities':'Explore project pathways','/locations':'Indian project locations','/process':'Understand the carbon project lifecycle','/india-framework':'India’s CCTS and carbon methodologies','/buyers':'Carbon credit buyers and due diligence','/services':'Carbon project facilitation services','/calculator':'Illustrative carbon value scenario calculator','/assessment':'Preliminary carbon project assessment','/login':'Sign in to your project workspace','/dashboard':'Your private project dashboard','/admin':'Authorized project operations','/contact':'Contact SegueCarbonCredits','/privacy':'Privacy policy','/terms':'Terms of use','/disclaimer':'Carbon estimate and services disclaimer'};
+descriptions['/about'] = 'How SegueCarbonCredits helps Indian resource owners explore, develop and connect potential carbon projects with buyers.';
+const titles={'/':'Discover your carbon potential','/about':'About SegueCarbonCredits','/learn':'Carbon credits, made clear','/opportunities':'Explore project pathways','/locations':'Indian project locations','/process':'Understand the carbon project lifecycle','/india-framework':'India’s CCTS and carbon methodologies','/buyers':'Carbon credit buyers and due diligence','/services':'Carbon project facilitation services','/calculator':'Illustrative carbon value scenario calculator','/assessment':'Preliminary carbon project assessment','/login':'Sign in to your project workspace','/dashboard':'Your private project dashboard','/admin':'Authorized project operations','/contact':'Contact SegueCarbonCredits','/privacy':'Privacy policy','/terms':'Terms of use','/disclaimer':'Carbon estimate and services disclaimer'};
 let html=await readFile(resolve(dist,'index.html'),'utf8');
 const esc=s=>s.replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 for(const [path,title] of Object.entries(titles)){

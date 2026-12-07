@@ -6,9 +6,10 @@ SegueCarbonCredits is presented as an independent facilitator. It is not a gover
 
 ## Start locally
 
-Requirements: Node.js 20+ (the app uses only Node built-ins; no package install is required).
+Requirements: Node.js 20+ and npm. Install the locked dependencies before building or running development mode.
 
 ```powershell
+npm ci
 npm run dev
 ```
 
@@ -18,6 +19,7 @@ Run the checks:
 
 ```powershell
 npm test
+npm run typecheck
 npm run build
 ```
 
@@ -27,8 +29,12 @@ npm run build
 - `src/scenario.js`: input-only illustrative financial arithmetic; no land-area credit rates or market prices are embedded.
 - `api/assessment.js`, `api/contact.js`: Vercel serverless form endpoints with input validation, same-origin checks, a honeypot, hashed-IP rate limiting and optional Resend notifications.
 - `supabase/migrations/001_initial_schema.sql`: Postgres records, audit/status history, roles, owner/admin RLS policies, private project document bucket and only the two intended anonymous write RPCs.
-- `server.mjs`: dependency-free local static server and serverless-function adapter.
+- `server.mjs`: local static server and serverless-function adapter.
+- `src/story-motion.tsx`: the desktop story progress animation, built separately and loaded as the story approaches the viewport.
 - `scripts/build.mjs`: copies static assets into `dist/`; Vercel deploys the `/api` functions from the project root.
+- `src/experience.js` and `src/experience-visuals.js`: interactive public diagrams, guided previews and motion.
+- `public/kerala-fields.webp`: [Kerala aerial photograph by Jeswin Thomas](https://unsplash.com/photos/an-aerial-view-of-a-rice-field-in-the-countryside-SX0jeTOlieo), used under the Unsplash License.
+- `public/india-states.svg`: [Survey of India map artwork via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:States_of_India_(Survey_of_India).svg), released into the public domain.
 
 Supabase Authentication is used directly through its Auth REST API. Database reads and authenticated updates use the Supabase REST API with the signed-in user’s access token and database RLS. The service-role key is read only by server-side functions and must never be placed in `public/config.js`.
 
