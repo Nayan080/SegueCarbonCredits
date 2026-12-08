@@ -1,19 +1,23 @@
+import publicConfig from '../public/config.js';
+import { calculatorSection, costFields } from './calculator-view.js';
+import { areaField, esc, field, link, selectField } from './markup.js';
+import { contactEmailLink, siteFooter, siteHeader, socialContactLinks } from './site-layout.js';
 import { loadWorkspace, workspacePage } from './workspace.js';
 import { workspaceStorage } from './workspace-storage.js';
-import { calculatorPresets, pooledAuditExample, scenario, scenarioDisclaimer } from './scenario.js';
+import { calculatorPresets, scenario } from './scenario.js';
 import { applicantRoles, assetTypes, optionLabel } from './intake.js';
 import { assessmentFields, assessmentSteps } from './assessment-view.js';
 import { eligibilityRules, oemTrack, programmeDisclaimer, revenueModel, tradingRules } from './market.js';
 import { pageMetadata, pagePath, socialImage, socialImageAlt } from './page-meta.js';
 import { enableInlineValidation, isPending, loadingState, retryButton, showFeedback, validateFields, withPending } from './ui-state.js';
 import { bindMobileNavigation } from './mobile-navigation.js';
-import { socialIcon } from './social-icons.js';
 import { htmlText, locale, observeView, savedLanguage, setLanguage, t } from './i18n.js';
-import { bindLanguagePicker, languagePicker } from './language-picker.js';
+import { bindLanguagePicker } from './language-picker.js';
 import { bindFieldInfo } from './field-info.js';
 import { areaToSquareMetres, areaUnits, BEE_METHODS_URL, BEE_FRAMEWORK_URL, BEE_PROCEDURE_URL, BEE_NOTIFICATION_URL, METHOD_REVIEWED, pathwayIntelligence } from './project-data.js';
 import { ExperienceHome, AboutExperience, AnimatedProcessDiagram, CarbonLifecycle, ProjectExplorer, IndiaOpportunityMap, CarbonMeasurementVisual, LandownerJourney, BuyerEcosystem, bindExperience } from './experience.js';
-const config = window.SCC_CONFIG || {};
+window.SCC_CONFIG ??= publicConfig;
+const config = window.SCC_CONFIG;
 const supaUrl = config.supabaseUrl || '';
 const supaKey = config.supabaseAnonKey || '';
 const emailTo = config.contactEmail || '';
@@ -62,7 +66,6 @@ const newAssessment=()=>({step:0,data:{country:'India',unit:'Acre'}});
 let assessment=newAssessment();
 let assessmentReceipt;
 const $ = (selector, root=document) => root.querySelector(selector);
-const esc = (s='') => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon = (name) => ({leaf:'✳',arrow:'↗',spark:'✳',check:'✓',globe:'◎',sun:'☼',land:'⌁',menu:'☰',close:'×',lock:'◈'}[name]||'•');
 function scrollToRouteTarget(focus = false) {
   let id = location.hash.slice(1);
@@ -103,61 +106,10 @@ function relocateLegacySection() {
   const destination=links[location.hash];
   if(destination)history.replaceState(history.state,'',destination);
 }
-const link = (to,label,cls='')=>`<a class="${cls}" href="${to}" data-link>${label}</a>`;
 const btn = (to,label,cls='button button-dark')=>link(to,`${htmlText(label)}<span aria-hidden="true">${icon('arrow')}</span>`,cls);
 const badge=(text)=>`<span class="eyebrow"><i></i>${text}</span>`;
-const label=(name,caption='')=>`<label>${htmlText(name)}${caption?`<span class="field-hint">${htmlText(caption)}</span>`:''}`;
-const field=(name,title,type='text',required=false,extra='')=>`${label(title)}<input name="${name}" type="${type}" ${required?'required':''} ${extra}></label>`;
-const areaField=(name,title,required=false,extra='')=>`${label(title)}<textarea name="${name}" rows="4" ${required?'required':''} ${extra}></textarea></label>`;
-const selectField=(name,title,options,required=false)=>`${label(title)}<select name="${name}" ${required?'required':''}><option value="">${htmlText('Choose one')}</option>${options.map(x=>`<option value="${esc(x)}">${htmlText(x)}</option>`).join('')}</select></label>`;
 const arrow='↗';
-function header() {
-  const navigation = [['/opportunities','Explore pathways'],['/learn','Carbon credits 101'],['/process','How it works'],['/about','About'],['/buyers','For buyers']]
-    .map(([path,name])=>`<a data-link href="${path}"${pagePath(location.pathname)===path?' aria-current="page"':''}>${htmlText(name)}</a>`).join('');
-  const contactCurrent = pagePath(location.pathname)==='/contact' ? ' aria-current="page"' : '';
-  const navAction = auth?.access_token
-    ? link('/dashboard',htmlText('My workspace'),'nav-login')
-    : `<a class="nav-login" href="/contact" data-link${contactCurrent}>${htmlText('Contact Us')}</a>`;
-  return `<a class="skip-main" href="#main-content">${htmlText("Skip to main content")}</a>
-    <div class="announcement"><span>${htmlText('Carbon project guidance for India')}</span>${languagePicker()}</div>
-    <header class="site-header"><a href="/" data-link class="brand" aria-label="${htmlText("SegueCarbonCredits homepage")}"><span class="brand-mark" aria-hidden="true">S</span><span translate="no">segue<span class="brand-light">carboncredits</span></span></a>
-      <button type="button" class="menu-toggle" aria-label="${htmlText("Open navigation")}" aria-expanded="false" aria-controls="mobile-navigation" aria-haspopup="dialog">☰</button>
-      <nav class="nav-links" aria-label="${htmlText("Main navigation")}">${navigation}</nav>
-      <div class="nav-actions">${navAction}
-        <a href="/assessment" data-link class="button button-dark button-small nav-assessment">
-          <span class="nav-assessment-full">${htmlText('Check your potential')}</span>
-          <span class="nav-assessment-compact">${htmlText('Assess')}</span>
-          <span class="nav-assessment-arrow" aria-hidden="true">${icon('arrow')}</span>
-        </a>
-      </div>
-    </header>
-    <dialog class="mobile-navigation" id="mobile-navigation" aria-labelledby="mobile-navigation-title">
-      <div class="mobile-navigation-panel"><div class="mobile-navigation-title"><h2 id="mobile-navigation-title">${htmlText("Menu")}</h2><button type="button" class="text-button" data-menu-close autofocus aria-label="${htmlText("Close navigation")}">×</button></div>
-      <nav aria-label="${htmlText("Main navigation")}">${navigation}${navAction}</nav></div>
-    </dialog>`;
-}
-function contactEmailLink(className = '') {
-  return emailTo ? link(`mailto:${esc(emailTo)}`,esc(emailTo),className) : '';
-}
-
-function socialContactLinks(showIcons = false) {
-  if (!socialLinks.length) return '';
-  return `<nav class="contact-socials${showIcons?' footer-socials':''}" aria-label="${htmlText("SegueIT social media")}">${socialLinks.map(({name,url})=>
-    `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${htmlText('SegueIT on {network}',{network:name})}">${(showIcons&&socialIcon(name))||`<span translate="no">${esc(name)}</span>`}</a>`).join('')}</nav>`;
-}
-
-function footer() {
-  return `<footer class="footer">
-    <div class="footer-top">
-      <div class="footer-brand"><a href="/" data-link class="brand brand-inverse" aria-label="${htmlText("SegueCarbonCredits homepage")}"><span class="brand-mark" aria-hidden="true">S</span><span translate="no">segue<span class="brand-light">carboncredits</span></span></a><p>${htmlText("Carbon project guidance for India.")}</p>${socialContactLinks(true)}</div>
-      <div class="footer-col"><h2>${htmlText("Explore")}</h2>${link('/about','About Segue')}${link('/opportunities','Project pathways')}${link('/locations','Explore by location')}${link('/learn','Learn the basics')}${link('/measurement','How carbon is measured')}${link('/process','The project journey')}${link('/india-framework','India’s framework')}${link('/calculator','Scenario calculator')}</div>
-      <div class="footer-col"><h2>${htmlText("Work with us")}</h2>${link('/services','Our services')}${link('/buyers','For credit buyers')}${link('/assessment','Project assessment')}${link('/contact','Contact Us')}${contactEmailLink()}</div>
-      <div class="footer-col"><h2>${htmlText("Policies")}</h2>${link('/disclaimer','Service & estimate disclaimer')}${link('/privacy','Privacy policy')}${link('/terms','Terms of use')}</div>
-    </div>
-    <div class="footer-bottom"><span translate="no">© ${new Date().getFullYear()} ${htmlText("SegueCarbonCredits")}</span><span>${htmlText("Digital MRV and grouped-project aggregation. Programme authorities issue credits.")}</span></div>
-  </footer>`;
-}
-function home() { return ExperienceHome(calculatorSection(true)); }
+function home() { return ExperienceHome(calculatorSection({landing:true})); }
 function learnPage() {
   return `<main class="exp-route"><article class="shell audit-learning">
     <header class="audit-page-intro audit-standalone"><h1>${htmlText("Carbon credits,")} <em>${htmlText("in plain language.")}</em></h1>
@@ -236,30 +188,8 @@ function servicesPage() {
   </main>`;
 }
 const currency = amount => new Intl.NumberFormat(`${locale}-IN`,{style:'currency',currency:'INR',maximumFractionDigits:2}).format(amount);
-const costFields = [
-  ['development','Project development'],
-  ['monitoring','Monitoring and verification'],
-  ['facilitation','Aggregation & dMRV platform fee (₹)'],
-  ['costs','Other project or transaction costs'],
-];
 function calculatorPage() {
-  return `<main class="exp-route"><section class="shell audit-page-intro audit-standalone"><h1>${htmlText("Estimate proceeds for")} <em>${htmlText("a grouped project.")}</em></h1>
-    <p>${htmlText("Compare annual credit, price, development, monitoring and platform-fee assumptions in Indian rupees. Change any value to model your own scenario.")}</p></section>
-    ${calculatorSection()}<div class="shell audit-route-links">${link('/opportunities','Compare project pathways ↗','exp-text-link')}${btn('/assessment','Request an assessment')}</div></main>`;
-}
-
-function calculatorSection(landing = false) {
-  const amount = (name,title) => field(name,title,'number',false,'min="0" step="any" inputmode="decimal" value="0"');
-  return `<section class="shell calculator-layout audit-calculator${landing?' market-landing-calculator':''}" id="${landing?'landing-calculator':'financial-flow'}">
-      <form id="calc-form" class="calculator-form">
-        <h2>${landing?'Grouped-project calculator':'Scenario assumptions'}</h2>
-        <fieldset class="market-presets"><legend>${htmlText("Illustrative asset presets")}</legend>
-          <div class="exp-choices">${calculatorPresets.map(({id,label})=>`<button type="button" data-calculator-preset="${id}" aria-pressed="false">${label}</button>`).join('')}</div>
-          <p class="field-hint">${htmlText("Each preset uses editable annual planning assumptions and a fixed fee based on its example sale value.")}</p>
-        </fieldset>
-        <div class="audit-field-pair">${amount('quantity','Estimated credits per year')}${amount('price','Assumed price per credit (₹)')}</div>
-        <fieldset><legend>${htmlText("Estimated costs (₹)")}</legend><div class="audit-field-pair">${costFields.map(([name,title])=>amount(name,title)).join('')}</div></fieldset>
-        ${landing?'':`<details class="audit-calculator-profile">
+  const details = `<details class="audit-calculator-profile">
           <summary>${htmlText("Add optional project and location context")}</summary>
           <div class="audit-field-pair">${selectField('project','Project category',projects.map(p=>p[1]),false)}${selectField('state','State or union territory',states,false)}
           ${field('district','District')}${field('area','Measured area','number',false,'min="0" step="any"')}${selectField('unit','Area unit',areaUnits,false)}
@@ -267,19 +197,12 @@ function calculatorSection(landing = false) {
           ${field('duration','Proposed monitoring period (years)','number',false,'min="1" max="100"')}</div>
           <p id="area-normalization" class="field-hint" role="status">${htmlText("Area is optional. It is only used for unit conversion.")}</p>
           <div id="methodology-summary" role="status"></div>
-        </details>`}
-      </form>
-      <div class="scenario-card audit-results" aria-live="polite">
-        <h2>${htmlText("Illustrative proceeds")}</h2><div class="scenario-output"><small>${htmlText("GROSS VALUE")}</small><strong id="gross-value">—</strong></div>
-        <div class="scenario-output"><small>${htmlText("ESTIMATED COSTS")}</small><strong id="cost-value">—</strong></div>
-        <div class="scenario-output scenario-net"><small>${htmlText("NET PROCEEDS")}</small><strong id="net-value">—</strong></div>
-        <div class="audit-money-bar" aria-hidden="true"><i id="cost-bar"></i><i id="proceeds-bar"></i></div>
-        <p class="scenario-equation">${htmlText("Enter an estimated quantity and assumed price to begin.")}</p>
-        <small class="scenario-disclaimer">${htmlText(scenarioDisclaimer)} ${htmlText('Land area does not determine credit quantity.')}</small>
-        <p class="scenario-equation market-savings"><strong>${htmlText("Pooled audit savings")}</strong><br>${pooledAuditExample}</p>
-      </div>
-    </section>`;
+        </details>`;
+  return `<main class="exp-route"><section class="shell audit-page-intro audit-standalone"><h1>${htmlText("Estimate proceeds for")} <em>${htmlText("a grouped project.")}</em></h1>
+    <p>${htmlText("Compare annual credit, price, development, monitoring and platform-fee assumptions in Indian rupees. Change any value to model your own scenario.")}</p></section>
+    ${calculatorSection({details})}<div class="shell audit-route-links">${link('/opportunities','Compare project pathways ↗','exp-text-link')}${btn('/assessment','Request an assessment')}</div></main>`;
 }
+
 function assessmentPage() {
   if (assessmentReceipt) return assessmentReceiptPage(assessmentReceipt);
   const step=assessment.step;
@@ -342,13 +265,13 @@ function dashboardPage(admin = false) {
 function directContact() {
   return `<aside class="contact-aside">
     <h2>${htmlText("Contact SegueIT")}</h2>
-    ${contactEmailLink('contact-channel')}
+    ${contactEmailLink(emailTo,'contact-channel')}
     ${contactRegions.map(({name,phones,offices}) => `<section class="contact-region">
       <h3>${htmlText(name)}</h3>
       <div class="contact-numbers">${phones.map(({number,label})=>`<a class="contact-channel" href="tel:${esc(number)}">${esc(label)}</a>`).join('')}</div>
       <address translate="no">${offices.map(office=>`<p>${esc(office)}</p>`).join('')}</address>
     </section>`).join('')}
-    ${socialContactLinks()}
+    ${socialContactLinks(socialLinks)}
     ${whatsappNumber?`<a class="button button-outline" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(whatsappNumber)}">${htmlText("Message us on WhatsApp ↗")}</a>`:''}
   </aside>`;
 }
@@ -369,7 +292,7 @@ function contactPage() {
         <label class="consent"><input name="consent" type="checkbox" required><span>${htmlText("I consent to my information being used to respond, as described in the")} <a data-link href="/privacy">${htmlText("Privacy Policy")}</a>.</span></label>
         <button class="button button-dark" type="submit">${htmlText("Send enquiry")} <span aria-hidden="true">↗</span></button>
         <p id="contact-feedback" role="status"></p>
-        ${emailTo?`<p class="contact-email-fallback">${htmlText("You can also email")} ${contactEmailLink()} ${htmlText("directly.")}</p>`:''}
+        ${emailTo?`<p class="contact-email-fallback">${htmlText("You can also email")} ${contactEmailLink(emailTo)} ${htmlText("directly.")}</p>`:''}
       </form>
       ${directContact()}
     </section>
@@ -442,6 +365,7 @@ function syncPageMetadata(path) {
 }
 
 function render() {
+  const initialRender = !routeEvents;
   routeEvents?.abort();
   routeEvents = new AbortController();
   let path = pagePath(location.pathname);
@@ -453,7 +377,9 @@ function render() {
   const view = Object.hasOwn(routes,path) ? routes[path] : notFound;
   syncPageMetadata(path);
   const app = $('#app');
-  app.innerHTML = header() + view() + footer();
+  const reuseHome = initialRender && path === '/' && app.dataset.prerenderedHome === locale && !auth && config === publicConfig;
+  if (!reuseHome) app.innerHTML = siteHeader(path,Boolean(auth?.access_token)) + view() + siteFooter(config);
+  delete app.dataset.prerenderedHome;
   observeView(app,routeEvents.signal);
   $('main').id='main-content';
   $('main').tabIndex=-1;

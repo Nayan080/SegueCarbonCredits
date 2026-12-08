@@ -92,7 +92,7 @@
 .audit-calculator-profile > p, .audit-calculator-profile div p { color: var(--ui-muted); font-size: .87rem; }
 .audit-results { border-radius: var(--ui-radius); padding: clamp(20px,3vw,34px); }
 .audit-money-bar { display: flex; height: 10px; margin-top: 13px; background: #ffffff22; border-radius: 4px; overflow: hidden; }
-.audit-money-bar i { width: 0; transition: width .24s ease; background: #d2b47e; }
+.audit-money-bar i { width: 0; background: #d2b47e; }
 .audit-money-bar #proceeds-bar { background: #c6e296; }
 .audit-results .scenario-output { margin: 0; padding: 9px 0; }
 .audit-results .scenario-equation { font-size: .88rem; }
@@ -225,7 +225,6 @@
   .ws-table .ws-status { justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .audit-money-bar i { transition: none; }
 }
 
 .ui-loading, button[data-pending] { display: inline-flex; align-items: center; gap: 8px; }
@@ -390,6 +389,7 @@ main [id] { scroll-margin-block-start: 86px; }
 }
 
 .site-header { column-gap: 12px; }
+.site-header .brand-light { color: #55685a; }
 .site-header .nav-links { gap: clamp(12px,1.35vw,22px); }
 .site-header :is(.nav-links a,.nav-login), .site-header .nav-actions .button {
   font-size: var(--text-label);

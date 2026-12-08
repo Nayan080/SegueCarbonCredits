@@ -1,5 +1,5 @@
 // Only public, browser-safe settings belong here. Never put service-role keys in this file.
-window.SCC_CONFIG = {
+const config = {
   supabaseUrl: '', // e.g. https://project-ref.supabase.co
   supabaseAnonKey: '', // Supabase publishable/anon key; protected by database RLS
   contactEmail: 'info@segueit.com',
@@ -28,3 +28,5 @@ window.SCC_CONFIG = {
   ],
   whatsappNumber: '',
 };
+
+export default config;

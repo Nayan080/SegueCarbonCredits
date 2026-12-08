@@ -6,6 +6,7 @@ import { socialImageAlt } from './page-meta.js';
 import { eligibilityRules, fastTrack, GOLD_BIOCHAR_URL, oemTrack, programmeDisclaimer, PURO_BIOCHAR_URL, PURO_ERW_URL, revenueModel, verifiedSource, VERRA_BIOCHAR_URL } from './market.js';
 import { assetTypes, operatingStages, preliminaryFit, telemetryOptions } from './intake.js';
 import { htmlText, t } from './i18n.js';
+import { heroAvif, heroSizes, heroWebp } from './hero-image.js';
 
 const fieldPhoto = '/public/kerala-fields.webp';
 const number = i => String(i + 1).padStart(2, '0');
@@ -26,8 +27,11 @@ export function CinematicHero() {
       <div class="exp-actions">${action('/assessment','Start a preliminary assessment')}${action('/process','See how it works',true)}</div>
     </div>
     <figure class="exp-hero-scene">
-      <img data-hero-image src="${fieldPhoto}" srcset="/public/kerala-fields-small.webp 860w, ${fieldPhoto} 1600w"
-        sizes="(max-width: 650px) 100vw, 52vw" alt="${socialImageAlt}" width="1600" height="899" fetchpriority="high">
+      <picture>
+        <source type="image/avif" srcset="${heroAvif}" sizes="${heroSizes}">
+        <img data-hero-image src="${fieldPhoto}" srcset="${heroWebp}" sizes="${heroSizes}"
+          alt="${htmlText(socialImageAlt)}" width="1600" height="899" fetchpriority="high">
+      </picture>
       <div class="exp-hero-grid" aria-hidden="true"></div>
       ${heroOverlay()}
       <span class="exp-hero-data exp-hero-boundary-label"><i></i> ${htmlText('Field boundary')}</span>
@@ -174,7 +178,7 @@ const fastTrackTarget = '6–12 month issuance target for qualifying, audit-read
 function fastTrackHighlights() {
   return `<section class="exp-wrap exp-section audit-home-entry market-fast-track">
     <h2>${htmlText('Fast-Track Green Assets')}</h2>
-    <p>${fastTrackTarget}</p>
+    <p>${htmlText(fastTrackTarget)}</p>
     <div class="audit-audiences">${fastTrack.map(item=>`<article>
       <h3>${htmlText(item.title)}</h3><strong translate="no">${item.method}</strong><p>${htmlText(item.detail)}</p>
       ${action(`/opportunities#${item.id}`,'Review requirements')}
@@ -183,7 +187,7 @@ function fastTrackHighlights() {
 }
 
 export function ExperienceHome(calculator = '') {
-  return `<main class="exp-home">${CinematicHero()}
+  return `<main id="main-content" tabindex="-1" class="exp-home">${CinematicHero()}
     ${fastTrackHighlights()}
     <section class="exp-wrap exp-section audit-home-entry">
       <div class="exp-section-heading"><h2>${htmlText("Where are you")} <em>${htmlText("starting from?")}</em></h2></div>

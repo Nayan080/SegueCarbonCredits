@@ -2,11 +2,12 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { hasPage } from './src/page-meta.js';
+import { hasPage, pagePath } from './src/page-meta.js';
 import { renderPageHtml } from './scripts/page-html.mjs';
+import { readSiteCss } from './scripts/site-css.mjs';
 
 const root = process.cwd();
-const mime = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.json':'application/json; charset=utf-8' };
+const mime = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.avif':'image/avif','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.json':'application/json; charset=utf-8' };
 
 async function loadEnv() {
   try {
@@ -43,6 +44,10 @@ const server = createServer(async (req,res) => {
     res.writeHead(status,{'content-type':type,'cache-control':'no-cache'});
     res.end(req.method==='HEAD'?undefined:data);
   };
+  if (assetPath === '/src/site.css') {
+    try { return send(200,mime['.css'],await readSiteCss()); }
+    catch { return send(500,'text/plain; charset=utf-8','Styles unavailable'); }
+  }
   if (isAsset) {
     const file = resolve(root,assetPath==='/src/story-motion.js' ? './dist/src/story-motion.js' : `.${assetPath}`);
     const directory = resolve(root,'.'+assetPath.split('/').slice(0,2).join('/'));
@@ -55,7 +60,8 @@ const server = createServer(async (req,res) => {
   }
   try {
     const template=await readFile(resolve(root,'index.html'),'utf8');
-    return send(knownPage?200:404,mime['.html'],renderPageHtml(template,pathname,'',!knownPage));
+    const homepageCss = pagePath(pathname)==='/' ? await readSiteCss() : '';
+    return send(knownPage?200:404,mime['.html'],renderPageHtml(template,pathname,'',!knownPage,homepageCss));
   } catch { return send(500,'text/plain; charset=utf-8','Page unavailable'); }
 });
 

@@ -1,18 +1,30 @@
 import { pageMetadata, pagePath, socialImage, socialImageAlt } from '../src/page-meta.js';
+import config from '../public/config.js';
+import { calculatorSection } from '../src/calculator-view.js';
+import { ExperienceHome } from '../src/experience.js';
+import { heroAvif, heroSizes } from '../src/hero-image.js';
+import { setLanguage, t } from '../src/i18n.js';
+import { siteFooter, siteHeader } from '../src/site-layout.js';
+
+await setLanguage('hi',{persist:false});
+
+const homepage = siteHeader('/',false) + ExperienceHome(calculatorSection({landing:true})) + siteFooter(config);
 
 const escape = value => value.replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
 }[char]));
 
-export function renderPageHtml(template, path, site = '', missing = false) {
-  const { title,description,noindex } = pageMetadata(path);
-  const canonical = site && !noindex ? new URL(pagePath(path),site).href : '';
+export function renderPageHtml(template, path, site = '', missing = false, homepageCss = '') {
+  const pathname = pagePath(path);
+  const isHome = !missing && pathname === '/';
+  const { title,description,noindex } = pageMetadata(path,isHome?t:undefined);
+  const canonical = site && !noindex ? new URL(pathname,site).href : '';
   const metadata = noindex ? '<meta name="robots" content="noindex">'
     : canonical ? [
         `<link rel="canonical" href="${escape(canonical)}">`,
         `<meta property="og:url" content="${escape(canonical)}">`,
         `<meta property="og:image" content="${escape(new URL(socialImage,site).href)}">`,
-        `<meta property="og:image:alt" content="${escape(socialImageAlt)}">`,
+        `<meta property="og:image:alt" content="${escape(isHome?t(socialImageAlt):socialImageAlt)}">`,
         '<meta property="og:image:width" content="1600">',
         '<meta property="og:image:height" content="899">',
       ].join('\n  ') : '';
@@ -22,9 +34,14 @@ export function renderPageHtml(template, path, site = '', missing = false) {
     .replace(/(<meta property="og:description" content=")[^"]*(" *\/?>)/, (_,start,end) => start+escape(description)+end)
     .replace('<!-- page-metadata -->', [
       site ? `<meta name="scc-site-origin" content="${escape(new URL(site).origin)}">` : '',
-      pagePath(path)==='/locations' ? '<link rel="preload" as="image" href="/public/india-states.svg" fetchpriority="high">' : '',
+      isHome ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${heroAvif}" imagesizes="${heroSizes}" fetchpriority="high">` : '',
+      pathname==='/locations' ? '<link rel="preload" as="image" href="/public/india-states.svg" fetchpriority="high">' : '',
       metadata,
     ].filter(Boolean).join('\n  '));
+  if (isHome) {
+    const styled = homepageCss ? html.replace('<link rel="stylesheet" href="/src/site.css" />', () => `<style>${homepageCss}</style>`) : html;
+    return styled.replace('<div id="app"></div>', () => `<div id="app" data-prerendered-home="hi">${homepage}</div>`);
+  }
   if (!missing) return html;
   return html.replace('<div id="app"></div>', '<div id="app"><main id="main-content" class="empty-workspace shell"><h1>Page not found</h1><p>The address may have changed. Choose where to go next.</p><a class="button button-dark" href="/">Return to the homepage</a></main></div>');
 }

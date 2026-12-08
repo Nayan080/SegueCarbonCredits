@@ -48,19 +48,19 @@
 .exp-hero-copy p { max-width: 42ch; margin: 0 0 28px; color: var(--exp-muted); font-size: clamp(.98rem, 1.2vw, 1.13rem); line-height: 1.66; }
 .exp-hero-scene { position: relative; isolation: isolate; min-height: 420px; overflow: hidden; margin: 0; background: #40593a; }
 .exp-hero-scene img, .exp-hero-grid { position: absolute; width: 100%; height: 100%; inset: 0; }
-.exp-hero-scene img { object-fit: cover; object-position: 50% 56%; filter: brightness(.85) saturate(.82); animation: exp-image-in 1.1s ease-out both; }
+.exp-hero-scene img { object-fit: cover; object-position: 50% 56%; filter: brightness(.85) saturate(.82); }
 .exp-photo-unavailable :is(img,.exp-hero-grid,svg,.exp-hero-data,figcaption) { display: none; }
 .exp-photo-fallback { position: absolute; inset: auto 6% 7%; margin: 0; color: #f4f6e8; }
 @supports (animation-timeline: view()) {
   @keyframes exp-hero-parallax { from { transform: scale(1.03); } to { transform: scale(1.1) translateY(3%); } }
   @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-    .exp-hero-scene img { animation: exp-image-in 1.1s ease-out both, exp-hero-parallax linear both; animation-timeline: auto, view(); animation-range: normal, exit 0% exit 100%; }
+    .exp-hero-scene img { animation: exp-hero-parallax linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
   }
 }
 .exp-hero-grid { background: linear-gradient(to top,#10291ee0, transparent 38%,#0a1d1455), repeating-linear-gradient(90deg,#f1f9dd28 0px,transparent 1px 54px), repeating-linear-gradient(0deg,#f1f9dd28 0px,transparent 1px 54px); }
-.exp-hero-overlay { position: absolute; inset: 6% 0 0; width: 100%; height: 86%; }
-.exp-hero-boundary { fill: #d7f39726; stroke: #e2fdab; stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 1; animation: exp-draw 1.8s .28s cubic-bezier(.27,.7,.28,1) both; filter: drop-shadow(0 0 5px #142b0a); }
-.exp-hero-inner { fill: none; stroke-width: 1.25; animation-delay: .85s; }
+.exp-hero-overlay { position: absolute; inset: 6% 0 0; width: 100%; height: 86%; animation: exp-image-in .65s .25s both; }
+.exp-hero-boundary { fill: #d7f39726; stroke: #e2fdab; stroke-width: 2; stroke-linejoin: round; filter: drop-shadow(0 0 5px #142b0a); }
+.exp-hero-inner { fill: none; stroke-width: 1.25; }
 .exp-hero-overlay .exp-canopy { fill: #b7db81; stroke: #385a31; }
 .exp-hero-overlay .exp-grow { animation-delay: 1.25s; }
 .exp-hero-overlay .exp-signal { --delay: 1.7s !important; }

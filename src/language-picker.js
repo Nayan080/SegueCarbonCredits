@@ -13,11 +13,7 @@ export function languagePicker() {
     <section id="language-menu" class="language-menu" hidden aria-label="${htmlText('Languages')}">
       <label for="language-search">${htmlText('Search languages')}</label>
       <input id="language-search" type="search" autocomplete="off" dir="auto">
-      <ul class="language-options">${languages.map(language => {
-        const [code] = language;
-        return `<li><button type="button" dir="auto" data-locale="${code}"
-          aria-pressed="${code === locale}">${label(language)}</button></li>`;
-      }).join('')}</ul>
+      <ul class="language-options"></ul>
       <p data-language-empty role="status" hidden>${htmlText('No matching languages.')}</p>
       <p data-language-status role="status"></p>
     </section>
@@ -28,7 +24,8 @@ export function bindLanguagePicker(root, changeLanguage, signal) {
   const toggle = root.querySelector('[data-language-toggle]');
   const menu = root.querySelector('#language-menu');
   const search = menu.querySelector('#language-search');
-  const choices = [...menu.querySelectorAll('[data-locale]')];
+  const options = menu.querySelector('.language-options');
+  let choices = [];
   const status = menu.querySelector('[data-language-status]');
   const close = (restoreFocus = false) => {
     menu.hidden = true;
@@ -47,6 +44,14 @@ export function bindLanguagePicker(root, changeLanguage, signal) {
   };
   toggle.addEventListener('click', () => {
     if (!menu.hidden) return close(true);
+    if (!choices.length) {
+      options.innerHTML = languages.map(language => {
+        const [code] = language;
+        return `<li><button type="button" dir="auto" data-locale="${code}"
+          aria-pressed="${code === locale}">${label(language)}</button></li>`;
+      }).join('');
+      choices = [...options.querySelectorAll('[data-locale]')];
+    }
     search.value = '';
     status.textContent = '';
     filter();

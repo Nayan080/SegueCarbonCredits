@@ -24,3 +24,21 @@ test('private routes and missing pages are excluded from search indexing', () =>
   assert.doesNotMatch(missing,/rel="canonical"/);
   assert.doesNotMatch(renderPageHtml(template,'/'),/rel="canonical"|example/);
 });
+
+test('the initial homepage HTML includes localized content and crawlable links', () => {
+  const html = renderPageHtml(template,'/','https://carbon.test',false,'.exp-hero{display:grid}');
+  assert.match(html,/<html lang="hi" dir="ltr">/);
+  assert.match(html,/<div id="app" data-prerendered-home="hi">/);
+  const main = html.match(/<main id="main-content"[^>]*>([\s\S]+?)<\/main>/)?.[1];
+  assert.ok(main);
+  assert.equal((main.match(/<h1>/g) ?? []).length,1);
+  assert.match(main,/<h1>[^<]*[\u0900-\u097f]/);
+  assert.match(main,/<h2>[^<]*[\u0900-\u097f]/);
+  assert.match(main,/<a [^>]*href="\/opportunities"/);
+  assert.match(main,/<source type="image\/avif" srcset="[^"]+"/);
+  assert.match(main,/<img [^>]*srcset="[^"]+"[^>]*fetchpriority="high"/);
+  assert.match(html,/<link rel="preload" as="image" type="image\/avif"/);
+  assert.match(html,/<style>\.exp-hero\{display:grid\}<\/style>/);
+  assert.doesNotMatch(html,/<link rel="stylesheet"/);
+  assert.match(renderPageHtml(template,'/about'),/<link rel="stylesheet" href="\/src\/site\.css"/);
+});
