@@ -8,6 +8,7 @@
     "dev": "node server.mjs",
     "start": "node server.mjs",
     "build": "node scripts/build.mjs",
+    "check:locales": "node --input-type=module -e \"import { checkLocales } from './scripts/check-locales.mjs'; await checkLocales()\"",
     "test": "node --test",
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target ES2022 --module Node16 --jsx react-jsx src/story-motion.tsx"
   },

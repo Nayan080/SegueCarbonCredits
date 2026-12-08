@@ -26,8 +26,8 @@ export const hasPage = path => Object.hasOwn(metadata, pagePath(path));
 export const socialImage = '/public/kerala-fields.webp';
 export const socialImageAlt = 'Aerial view of cultivated rice fields in Ottappalam, Kerala';
 
-export function pageMetadata(path) {
+export function pageMetadata(path, translate = value => value) {
   const [name,description,noindex = false] = hasPage(path) ? metadata[pagePath(path)]
     : ['Page not found','The requested page could not be found. Return to the SegueCarbonCredits homepage.',true];
-  return { title: `${name} · SegueCarbonCredits`, description, noindex };
+  return { title: `${translate(name)} · SegueCarbonCredits`, description:translate(description), noindex };
 }

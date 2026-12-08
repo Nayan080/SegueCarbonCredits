@@ -1,3 +1,4 @@
+import { htmlText, locale, t } from './i18n.js';
 import { enableInlineValidation, isPending, loadingState, retryButton, showFeedback, validateFields, withPending } from './ui-state.js';
 import { operatingStages, optionLabel, telemetryOptions } from './intake.js';
 
@@ -17,16 +18,16 @@ const attention = ['Submitted','Under Initial Review','Information Required'];
 const escape = value => String(value ?? '').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const date = value => value && Number.isFinite(Date.parse(value))
-  ? new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeZone:'Asia/Kolkata'}).format(new Date(value)) : '—';
-const cta = (href,title) => `<a class="button button-dark button-small" data-link href="${escape(href)}">${escape(title)} <span aria-hidden="true">↗</span></a>`;
-const option = (value,title,chosen) => `<option value="${escape(value)}"${value===chosen?' selected':''}>${escape(title)}</option>`;
-const errorBox = (heading,detail) => `<div class="ws-message"><h2>${escape(heading)}</h2><p>${escape(detail)}</p></div>`;
-const failed = (message,label) => `<p role="status">${escape(message)}</p>${retryButton(label)}`;
-const empty = (message,action = '') => `<div class="ws-empty"><p>${escape(message)}</p>${action}</div>`;
-const statusPill = status => `<span class="ws-status${attention.includes(status)||status==='Replacement requested'?' ws-status-attention':''}">${escape(status || 'Submitted')}</span>`;
+  ? new Intl.DateTimeFormat(`${locale}-IN`,{dateStyle:'medium',timeZone:'Asia/Kolkata'}).format(new Date(value)) : '—';
+const cta = (href,title) => `<a class="button button-dark button-small" data-link href="${escape(href)}">${htmlText(title)} <span aria-hidden="true">↗</span></a>`;
+const option = (value,title,chosen) => `<option value="${escape(value)}"${value===chosen?' selected':''}>${htmlText(title)}</option>`;
+const errorBox = (heading,detail) => `<div class="ws-message"><h2>${htmlText(heading)}</h2><p>${htmlText(detail)}</p></div>`;
+const failed = (message,label) => `<p role="status">${htmlText(message)}</p>${retryButton(label)}`;
+const empty = (message,action = '') => `<div class="ws-empty"><p>${htmlText(message)}</p>${action}</div>`;
+const statusPill = status => `<span class="ws-status${attention.includes(status)||status==='Replacement requested'?' ws-status-attention':''}">${htmlText(status || 'Submitted')}</span>`;
 
 function contactLink(reference = '') {
-  return `<a data-link href="/contact${reference?`?reference=${encodeURIComponent(reference)}`:''}">Ask the project team</a>`;
+  return `<a data-link href="/contact${reference?`?reference=${encodeURIComponent(reference)}`:''}">${htmlText("Ask the project team")}</a>`;
 }
 
 export function nextProjectAction(status, documents = []) {
@@ -41,13 +42,13 @@ export function nextProjectAction(status, documents = []) {
 export function workspacePage({admin,auth,configured}) {
   const title = admin ? 'Project operations' : 'Your project workspace';
   const back = encodeURIComponent(location.pathname + location.search);
-  const message = !configured ? `<div class="ws-message"><h2>Online workspace unavailable</h2><p>Contact the team for help with an existing enquiry.</p>${contactLink()}</div>`
+  const message = !configured ? `<div class="ws-message"><h2>${htmlText("Online workspace unavailable")}</h2><p>${htmlText("Contact the team for help with an existing enquiry.")}</p>${contactLink()}</div>`
     : !auth?.access_token ? `<div class="ws-message"><h2>${admin?'Staff sign-in required':'Sign in to view your assessments'}</h2>
       <p>${admin?'This workspace is for staff with an assigned role.':'See your assessment status, team updates and private files.'}</p>${cta(`/login?return=${back}`,'Sign in')}</div>`
     : loadingState('Loading your workspace…');
   return `<main class="ws-page"><div class="shell ws-shell"><header class="ws-head">
     <div><h1>${title}</h1>${auth?.user?.email?`<p>${escape(auth.user.email)}</p>`:''}</div>
-    ${auth?.access_token?'<button data-logout type="button" class="text-button">Sign out</button>':''}
+    ${auth?.access_token?`<button data-logout type="button" class="text-button">${htmlText("Sign out")}</button>`:''}
   </header><div data-workspace>${message}</div></div></main>`;
 }
 
@@ -78,7 +79,7 @@ function queueFilters(params) {
 function tabs(base, active, role) {
   const available = role==='content_editor' ? [['content','Knowledge content']]
     : [['projects','Project queue'],['buyer-inquiries','Buyer enquiries'],...(adminRoles.includes(role)?[['buyers','Buyer directory'],['content','Knowledge content']]:[])];
-  return `<nav class="ws-tabs" aria-label="Operations views">${available.map(([key,label])=>`<a data-link href="${pageLink(base,key==='projects'?{}:{tab:key})}"${key===active?' aria-current="page"':''}>${label}</a>`).join('')}</nav>`;
+  return `<nav class="ws-tabs" aria-label="${htmlText("Operations views")}">${available.map(([key,label])=>`<a data-link href="${pageLink(base,key==='projects'?{}:{tab:key})}"${key===active?' aria-current="page"':''}>${label}</a>`).join('')}</nav>`;
 }
 
 function staffName(id,staff) {
@@ -93,22 +94,22 @@ function recordsView(rows, {base,admin,staff,filters,total}) {
     ${filters.page>1||filters.status?cta(base,'Reset filters and return to the first page'):admin?retryButton('Refresh applications'):cta('/assessment','Start an assessment')}</div>`;
   const maxPage=Number.isInteger(total)?Math.max(1,Math.ceil(total/pageSize)):null;
   return `<div class="ws-table-region"><table class="ws-table" role="table"><caption class="exp-sr">${admin?'Project queue':'Your assessments'}</caption>
-    <thead role="rowgroup"><tr role="row"><th scope="col">Assessment</th><th scope="col">Status</th><th scope="col">${admin?'Assignee':'Next action'}</th><th scope="col">Updated</th></tr></thead>
+    <thead role="rowgroup"><tr role="row"><th scope="col">${htmlText("Assessment")}</th><th scope="col">${htmlText("Status")}</th><th scope="col">${admin?'Assignee':'Next action'}</th><th scope="col">${htmlText("Updated")}</th></tr></thead>
     <tbody role="rowgroup">${rows.map(row=>`<tr role="row">
-      <td role="cell" data-label="Assessment"><a data-link href="${escape(recordLink(base,row.id,filters))}"><strong>${escape(row.reference_number)}</strong></a>
-        <small>${escape([admin?row.applicant?.full_name:null,row.applicant?.resource,row.applicant?.state].filter(Boolean).join(' · '))}</small></td>
-      <td role="cell" data-label="Status">${statusPill(row.status)}</td>
-      <td role="cell" data-label="${admin?'Assignee':'Next action'}">${escape(admin?staffName(row.assigned_to,staff):nextProjectAction(row.status))}</td>
-      <td role="cell" data-label="Updated">${date(row.updated_at||row.created_at)}</td></tr>`).join('')}</tbody></table></div>
-    ${filters.page>1 || rows.length===pageSize && (maxPage===null || filters.page<maxPage)?`<nav class="ws-pagination" aria-label="Assessment pages">
-      ${filters.page>1?`<a data-link href="${pageLink(base,{...filters,page:filters.page-1})}">← Previous page</a>`:''}
-      <span>Page ${filters.page}${maxPage===null?'':` of ${maxPage}`}</span>
-      ${rows.length===pageSize&&(maxPage===null||filters.page<maxPage)?`<a data-link href="${pageLink(base,{...filters,page:filters.page+1})}">Next page →</a>`:''}</nav>`:''}`;
+      <td role="cell" data-label="${htmlText('Assessment')}"><a data-link href="${escape(recordLink(base,row.id,filters))}"><strong>${escape(row.reference_number)}</strong></a>
+        <small translate="no">${escape([admin?row.applicant?.full_name:null,t(row.applicant?.resource),t(row.applicant?.state)].filter(Boolean).join(' · '))}</small></td>
+      <td role="cell" data-label="${htmlText('Status')}">${statusPill(row.status)}</td>
+      <td role="cell" data-label="${htmlText(admin?'Assignee':'Next action')}">${htmlText(admin?staffName(row.assigned_to,staff):nextProjectAction(row.status))}</td>
+      <td role="cell" data-label="${htmlText('Updated')}">${date(row.updated_at||row.created_at)}</td></tr>`).join('')}</tbody></table></div>
+    ${filters.page>1 || rows.length===pageSize && (maxPage===null || filters.page<maxPage)?`<nav class="ws-pagination" aria-label="${htmlText("Assessment pages")}">
+      ${filters.page>1?`<a data-link href="${pageLink(base,{...filters,page:filters.page-1})}">${htmlText("← Previous page")}</a>`:''}
+      <span>${htmlText("Page")} ${filters.page}${maxPage===null?'':` of ${maxPage}`}</span>
+      ${rows.length===pageSize&&(maxPage===null||filters.page<maxPage)?`<a data-link href="${pageLink(base,{...filters,page:filters.page+1})}">${htmlText("Next page →")}</a>`:''}</nav>`:''}`;
 }
 
 const factSection = (title, pairs) => {
   const visible = pairs.filter(pair=>pair[1]!==null&&pair[1]!==undefined&&String(pair[1]).trim());
-  return `<section class="ws-block"><h2>${title}</h2>${visible.length?`<dl class="ws-facts">${visible.map(([name,value])=>`<div><dt>${escape(name)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>`:'<p>No details were supplied.</p>'}</section>`;
+  return `<section class="ws-block"><h2>${title}</h2>${visible.length?`<dl class="ws-facts">${visible.map(([name,value])=>`<div><dt>${escape(name)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>`:`<p>${htmlText("No details were supplied.")}</p>`}</section>`;
 };
 
 function assessmentFacts(row) {
@@ -122,42 +123,42 @@ function assessmentFacts(row) {
 
 function reviewFields(row,staff,technical,staffFailed) {
   const review=technical?.rows[0];
-  return `<section class="ws-block"><h2>Review and assignment</h2>
+  return `<section class="ws-block"><h2>${htmlText("Review and assignment")}</h2>
     <form data-project-status class="ws-form"><div class="ws-form-pair">
-      <label>Status<select name="status">${projectStatuses.map(status=>option(status,status,row.status)).join('')}</select></label>
-      <label>Assign to<select name="assigned_to"${staffFailed?' disabled':''}>${option('','Unassigned',row.assigned_to??'')}
+      <label>${htmlText("Status")}<select name="status">${projectStatuses.map(status=>option(status,status,row.status)).join('')}</select></label>
+      <label>${htmlText("Assign to")}<select name="assigned_to"${staffFailed?' disabled':''}>${option('','Unassigned',row.assigned_to??'')}
       ${row.assigned_to&&!staff.some(person=>person.id===row.assigned_to)?option(row.assigned_to,'Current assignee',row.assigned_to):''}
       ${staff.map(person=>option(person.id,[staffName(person.id,staff),person.role.replaceAll('_',' ')].join(' · '),row.assigned_to)).join('')}</select></label></div>
       ${staffFailed?failed('The staff list is unavailable. You can still save the project status.','Retry staff list'):''}
-      <label data-evidence-wrap${row.status==='Credits Issued'?'':' hidden'}>Programme or registry issuance reference<input name="evidence" maxlength="500" value="${escape(row.credit_evidence_reference)}"${row.status==='Credits Issued'?' required':' disabled'}></label>
-      <div class="ws-form-actions"><button class="button button-dark button-small">Save review status</button><span role="status"></span></div>
+      <label data-evidence-wrap${row.status==='Credits Issued'?'':' hidden'}>${htmlText("Programme or registry issuance reference")}<input name="evidence" maxlength="500" value="${escape(row.credit_evidence_reference)}"${row.status==='Credits Issued'?' required':' disabled'}></label>
+      <div class="ws-form-actions"><button class="button button-dark button-small">${htmlText("Save review status")}</button><span role="status"></span></div>
     </form>
-    ${technical?.failed?`<div class="ws-form-sub"><h3>Technical assessment</h3>${failed('The technical assessment could not be loaded.','Retry technical assessment')}</div>`:
-    `<form data-technical-review class="ws-form ws-form-sub"><h3>Technical assessment</h3>
-      <label>Programme or methodology under review<input name="methodology" maxlength="240" value="${escape(review?.methodology)}"></label>
-      <label>Internal assessment<textarea name="assessment_summary" rows="4" maxlength="4000">${escape(review?.assessment_summary)}</textarea></label>
-      <p>Internal to the operations team. Share a separate update if the project owner needs to respond.</p>
-      <div class="ws-form-actions"><button class="button button-outline button-small">Save technical assessment</button><span role="status"></span></div>
+    ${technical?.failed?`<div class="ws-form-sub"><h3>${htmlText("Technical assessment")}</h3>${failed('The technical assessment could not be loaded.','Retry technical assessment')}</div>`:
+    `<form data-technical-review class="ws-form ws-form-sub"><h3>${htmlText("Technical assessment")}</h3>
+      <label>${htmlText("Programme or methodology under review")}<input name="methodology" maxlength="240" value="${escape(review?.methodology)}"></label>
+      <label>${htmlText("Internal assessment")}<textarea name="assessment_summary" rows="4" maxlength="4000">${escape(review?.assessment_summary)}</textarea></label>
+      <p>${htmlText("Internal to the operations team. Share a separate update if the project owner needs to respond.")}</p>
+      <div class="ws-form-actions"><button class="button button-outline button-small">${htmlText("Save technical assessment")}</button><span role="status"></span></div>
     </form>`}</section>`;
 }
 
 function documentsView(row,result,admin) {
   const files=result.rows;
-  return `<section class="ws-block" id="project-documents"><h2>Documents</h2>
+  return `<section class="ws-block" id="project-documents"><h2>${htmlText("Documents")}</h2>
     ${result.failed?failed('Files could not be loaded.','Retry documents'):files.length?`<ul class="ws-list">${files.map(file=>`<li><div><button class="text-button ws-file" type="button" data-open-document="${escape(file.id)}">${escape(file.original_name)}</button>
-      <small>Uploaded ${date(file.created_at)}${file.reviewed_at?` · Reviewed ${date(file.reviewed_at)}`:''}</small></div>
-      ${admin&&file.review_status?`<form data-document-review="${escape(file.id)}" class="ws-document-review"><label><span class="exp-sr">Review of ${escape(file.original_name)}</span><select name="status">${docsStates.map(value=>option(value,value,file.review_status)).join('')}</select></label>
-        <button type="submit" class="button button-outline button-small">Save</button><span role="status"></span></form>`:statusPill(file.review_status||'Review not recorded')}</li>`).join('')}</ul>`:empty(admin?'No files have been uploaded. Request any missing evidence in a project update.':'No files have been uploaded. Add a file below if the team asks for evidence.',admin?'<a href="#project-updates">Write a project update</a>':'')}
-    ${admin?'':`<label class="ws-upload">Add a PDF, JPEG or PNG (up to 10 MB)<input data-project-upload="${escape(row.id)}" type="file" accept="application/pdf,image/jpeg,image/png" aria-describedby="project-document-feedback"></label>`}
+      <small>${htmlText("Uploaded")} ${date(file.created_at)}${file.reviewed_at?` · Reviewed ${date(file.reviewed_at)}`:''}</small></div>
+      ${admin&&file.review_status?`<form data-document-review="${escape(file.id)}" class="ws-document-review"><label><span class="exp-sr">${htmlText("Review of")} ${escape(file.original_name)}</span><select name="status">${docsStates.map(value=>option(value,value,file.review_status)).join('')}</select></label>
+        <button type="submit" class="button button-outline button-small">${htmlText("Save")}</button><span role="status"></span></form>`:statusPill(file.review_status||'Review not recorded')}</li>`).join('')}</ul>`:empty(admin?'No files have been uploaded. Request any missing evidence in a project update.':'No files have been uploaded. Add a file below if the team asks for evidence.',admin?`<a href="#project-updates">${htmlText("Write a project update")}</a>`:'')}
+    ${admin?'':`<label class="ws-upload">${htmlText("Add a PDF, JPEG or PNG (up to 10 MB)")}<input data-project-upload="${escape(row.id)}" type="file" accept="application/pdf,image/jpeg,image/png" aria-describedby="project-document-feedback"></label>`}
     <p id="project-document-feedback" data-document-feedback role="status"></p>
   </section>`;
 }
 
 function updatesView(result,admin) {
-  return `<section class="ws-block" id="project-updates"><h2>Project team updates</h2>
-    ${result.failed?failed('Updates could not be loaded.','Retry updates'):result.rows.length?`<ol class="ws-list ws-history">${result.rows.map(note=>`<li><div><p>${escape(note.note)}</p><small>${date(note.created_at)}${admin?note.owner_visible?' · Shared with owner':' · Internal':''}</small></div></li>`).join('')}</ol>`:empty(admin?'No team updates yet. Use the form below to record one.':'No team updates yet. Shared updates will appear here.',admin?'':contactLink())}
-    ${admin?`<form data-project-note class="ws-form"><label>Project update<textarea name="note" rows="3" maxlength="4000" required></textarea></label><label class="consent"><input type="checkbox" name="owner_visible"><span>Share this update with the project owner</span></label>
-      <div class="ws-form-actions"><button class="button button-outline button-small">Save update</button><span role="status"></span></div></form>`:''}
+  return `<section class="ws-block" id="project-updates"><h2>${htmlText("Project team updates")}</h2>
+    ${result.failed?failed('Updates could not be loaded.','Retry updates'):result.rows.length?`<ol class="ws-list ws-history">${result.rows.map(note=>`<li><div><p translate="no">${escape(note.note)}</p><small>${date(note.created_at)}${admin?htmlText(note.owner_visible?' · Shared with owner':' · Internal'):''}</small></div></li>`).join('')}</ol>`:empty(admin?'No team updates yet. Use the form below to record one.':'No team updates yet. Shared updates will appear here.',admin?'':contactLink())}
+    ${admin?`<form data-project-note class="ws-form"><label>${htmlText("Project update")}<textarea name="note" rows="3" maxlength="4000" required></textarea></label><label class="consent"><input type="checkbox" name="owner_visible"><span>${htmlText("Share this update with the project owner")}</span></label>
+      <div class="ws-form-actions"><button class="button button-outline button-small">${htmlText("Save update")}</button><span role="status"></span></div></form>`:''}
   </section>`;
 }
 
@@ -165,18 +166,18 @@ function historyView(result,audit) {
   const labels = {status_changed:'Status changed',assignment_changed:'Assignee changed',document_reviewed:'Document reviewed',technical_review_saved:'Technical assessment saved'};
   const history = result.failed ? failed('Milestone history could not be loaded.','Retry milestones') : result.rows.length
     ? `<ol class="ws-list ws-history">${result.rows.map(event=>`<li><div><strong>${escape(event.new_status)}</strong><small>${date(event.created_at)}</small>${event.note?`<p>${escape(event.note)}</p>`:''}</div></li>`).join('')}</ol>`
-    : empty('Milestones will appear as the project moves through review.','<a href="#project-updates">View project updates</a>');
-  return `<section class="ws-block"><h2>Milestones</h2>${history}
-    ${audit?`<details class="ws-audit"><summary>Staff audit history</summary>${audit.failed?failed('The audit log could not be loaded.','Retry audit history'):audit.rows.length?`<ol class="ws-list">${audit.rows.map(item=>`<li><div><strong>${escape(labels[item.action]||item.action)}</strong><small>${date(item.created_at)}</small></div></li>`).join('')}</ol>`:empty('No staff actions have been recorded for this project yet.')}</details>`:''}
+    : empty('Milestones will appear as the project moves through review.',`<a href="#project-updates">${htmlText("View project updates")}</a>`);
+  return `<section class="ws-block"><h2>${htmlText("Milestones")}</h2>${history}
+    ${audit?`<details class="ws-audit"><summary>${htmlText("Staff audit history")}</summary>${audit.failed?failed('The audit log could not be loaded.','Retry audit history'):audit.rows.length?`<ol class="ws-list">${audit.rows.map(item=>`<li><div><strong>${escape(labels[item.action]||item.action)}</strong><small>${date(item.created_at)}</small></div></li>`).join('')}</ol>`:empty('No staff actions have been recorded for this project yet.')}</details>`:''}
   </section>`;
 }
 
 function notificationsView(result) {
   const unread=result.rows.filter(item=>!item.read_at).length;
-  return `<aside class="ws-block ws-alerts"><h2>Notifications${unread?` <span class="ws-count">${unread}</span>`:''}</h2>
+  return `<aside class="ws-block ws-alerts"><h2>${htmlText("Notifications")}${unread?` <span class="ws-count">${unread}</span>`:''}</h2>
     ${result.failed?failed('Notifications could not be loaded.','Retry notifications'):result.rows.length?`<ul class="ws-list">${result.rows.map(item=>`<li><div>
       ${item.assessment_id?`<a data-link href="${recordLink('/dashboard',item.assessment_id)}"><strong>${escape(item.title)}</strong></a>`:`<strong>${escape(item.title)}</strong>`}
-      <p>${escape(item.message)}</p><small>${date(item.created_at)}</small></div>${item.read_at?'':`<button type="button" class="text-button" data-read-notification="${escape(item.id)}">Mark read</button>`}</li>`).join('')}</ul>`:empty('Project updates and document requests will appear here.','<a href="#workspace-applications">View your assessments</a>')}
+      <p>${escape(item.message)}</p><small>${date(item.created_at)}</small></div>${item.read_at?'':`<button type="button" class="text-button" data-read-notification="${escape(item.id)}">${htmlText("Mark read")}</button>`}</li>`).join('')}</ul>`:empty('Project updates and document requests will appear here.',`<a href="#workspace-applications">${htmlText("View your assessments")}</a>`)}
     <p data-notification-feedback role="status"></p></aside>`;
 }
 
@@ -211,7 +212,7 @@ export async function loadWorkspace(root, context) {
     catch { return {rows:[],failed:true}; }
   };
   const filterByAssessment=table=>makeUrl(table,{select:'*',assessment_id:`eq.${id}`,order:'created_at.desc',limit:50});
-  const linkFailure=()=>`<div class="ws-message"><h2>Assessment unavailable</h2><p>Check the link or return to your assessments. Projects are visible to accounts with permission to view them.</p>${cta(returnUrl,'Return to assessments')}</div>`;
+  const linkFailure=()=>`<div class="ws-message"><h2>${htmlText("Assessment unavailable")}</h2><p>${htmlText("Check the link or return to your assessments. Projects are visible to accounts with permission to view them.")}</p>${cta(returnUrl,'Return to assessments')}</div>`;
   let role='project_owner', staff=[];
   if(admin) {
     try {
@@ -263,7 +264,7 @@ export async function loadWorkspace(root, context) {
           <header class="ws-project-head"><div><p>${escape(row.reference_number)}</p><h2>${escape(row.applicant?.resource||'Project enquiry')}</h2></div>${statusPill(row.status)}</header>
           <p class="ws-feedback" role="status" data-workspace-message${message?' tabindex="-1"':''}>${escape(message)}</p>
           <div class="ws-detail-grid"><div>
-            ${admin?'':`<section class="ws-next"><h2>Next action</h2><p>${escape(nextProjectAction(row.status,documents.rows))}</p>${contactLink(row.reference_number)}</section>`}
+            ${admin?'':`<section class="ws-next"><h2>${htmlText("Next action")}</h2><p>${escape(nextProjectAction(row.status,documents.rows))}</p>${contactLink(row.reference_number)}</section>`}
             ${admin?reviewFields(row,staff,technical,staffFailed):''}
             ${documentsView(row,documents,admin)}${updatesView(updates,admin)}${historyView(history,audit)}
           </div><aside>${factSection('Overview',[['Submitted',date(row.created_at)],['Last updated',date(row.updated_at)],...(admin?[['Assignee',staffName(row.assigned_to,staff)]]:[]),['Issuance reference',row.credit_evidence_reference]])}${assessmentFacts(row)}</aside></div>`;
@@ -366,7 +367,7 @@ export async function loadWorkspace(root, context) {
       ${staffFailed?`<div class="ws-message">${failed('Assignee names are unavailable.','Retry staff list')}</div>`:''}
       <div class="ws-index-grid${admin?' ws-index-admin':''}">
       <section class="ws-block" id="workspace-applications"><div class="ws-toolbar"><h2>${admin?'Applications':'Your assessments'}</h2>${admin?'':cta('/assessment','New assessment')}</div>
-      ${admin||rows.length||status?`<label class="ws-filter">Filter by status<select data-workspace-filter>${option('','All statuses',status)}${projectStatuses.map(item=>option(item,item,status)).join('')}</select></label>`:''}
+      ${admin||rows.length||status?`<label class="ws-filter">${htmlText("Filter by status")}<select data-workspace-filter>${option('','All statuses',status)}${projectStatuses.map(item=>option(item,item,status)).join('')}</select></label>`:''}
       ${recordsView(rows,{base,admin,staff,filters:{status,page},total})}</section>
       ${admin?queuesView(extra,base):notificationsView(extra)}
     </div>`;
@@ -421,7 +422,7 @@ async function count(request,path) {
 }
 
 function metricsView([pending,unassigned,documents,buyers],base) {
-  return `<section class="ws-metrics" aria-label="Operations overview">${[
+  return `<section class="ws-metrics" aria-label="${htmlText("Operations overview")}">${[
     ['Intake and follow-up',pending,'Includes new, under review and information required'],
     ['Unassigned open projects',unassigned,'Applications without an operations assignee'],
     ['Documents to review',documents,'Files awaiting a decision'],
@@ -433,6 +434,6 @@ function metricsView([pending,unassigned,documents,buyers],base) {
 function queuesView([,,,,activity,documents],base) {
   const list=(result,title,value,emptyMessage)=>`<section class="ws-block"><h2>${title}</h2>${result.failed?failed('This queue is unavailable.','Retry '+title.toLowerCase()):result.rows.length
     ? `<ul class="ws-list">${result.rows.map(item=>`<li><div><a data-link href="${recordLink(base,item.assessment_id)}">${escape(value(item))}</a><small>${date(item.created_at)}</small></div></li>`).join('')}</ul>`
-    : empty(emptyMessage,'<a href="#workspace-applications">View the project queue</a>')}</section>`;
+    : empty(emptyMessage,`<a href="#workspace-applications">${htmlText("View the project queue")}</a>`)}</section>`;
   return `<aside>${list(documents,'Awaiting document review',item=>item.original_name,'No documents are waiting for review.')}${list(activity,'Recent status activity',item=>item.new_status,'No status changes have been recorded.')}</aside>`;
 }

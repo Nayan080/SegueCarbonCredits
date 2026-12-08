@@ -1,19 +1,21 @@
+import { t } from './i18n.js';
+
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
 }[char]));
 
-export const loadingState = label => `<p class="ui-loading" role="status">${escape(label)}</p>`;
-export const retryButton = label => `<button type="button" class="button button-outline button-small" data-retry>${escape(label)}</button>`;
+export const loadingState = label => `<p class="ui-loading" role="status">${escape(t(label))}</p>`;
+export const retryButton = label => `<button type="button" class="button button-outline button-small" data-retry>${escape(t(label))}</button>`;
 
 export function showFeedback(host, message, { error = false, retry, label = 'Try again' } = {}) {
   if (!host?.isConnected) return;
   host.classList.toggle('error', error);
-  host.textContent = message;
+  host.textContent = t(message);
   if (!retry) return;
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'button button-outline button-small ui-feedback-retry';
-  button.textContent = label;
+  button.textContent = t(label);
   button.addEventListener('click', retry);
   host.append(' ', button);
 }
@@ -27,7 +29,7 @@ export async function withPending(control, label, operation, scope = control) {
   const disabled = control.disabled;
   control.disabled = true;
   control.dataset.pending = '';
-  control.textContent = label;
+  control.textContent = t(label);
   try {
     return await operation();
   } finally {
@@ -88,8 +90,8 @@ export function validateFields(fields, rules = {}) {
   for (const input of fields) {
     if (!input.willValidate || (input.type === 'radio' && first?.name === input.name)) continue;
     const blank = input.required && ['text','tel','password','textarea','search'].includes(input.type) && !input.value.trim();
-    const message = (blank && !input.validity.valueMissing ? 'Complete this field.' : input.validationMessage)
-      || rules[input.name]?.(input.value);
+    const message = (blank ? t('Complete this field.') : validationError(input))
+      || t(rules[input.name]?.(input.value));
     if (message) {
       setFieldError(input, message);
       first ??= input;
@@ -97,4 +99,22 @@ export function validateFields(fields, rules = {}) {
   }
   first?.focus();
   return !first;
+}
+
+function validationError(input) {
+  const validity = input.validity;
+  if (validity.valid) return '';
+  if (validity.valueMissing) {
+    if (input.type === 'checkbox') return t('Check this box to continue.');
+    if (input.type === 'radio' || input.tagName === 'SELECT') return t('Choose an option.');
+    return t('Complete this field.');
+  }
+  if (validity.typeMismatch && input.type === 'email') return t('Enter a valid email address.');
+  if (validity.badInput && input.type === 'number') return t('Enter a number.');
+  if (validity.tooShort) return t('Use at least {min} characters.',{ min:input.minLength });
+  if (validity.tooLong) return t('Use at most {max} characters.',{ max:input.maxLength });
+  if (validity.rangeUnderflow) return t('Enter a value of at least {min}.',{ min:input.min });
+  if (validity.rangeOverflow) return t('Enter a value of at most {max}.',{ max:input.max });
+  if (validity.stepMismatch) return t('Choose an amount that matches the allowed step.');
+  return t('Enter a valid value.');
 }

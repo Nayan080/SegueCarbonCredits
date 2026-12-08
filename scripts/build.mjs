@@ -1,11 +1,13 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { buildStoryMotion } from './build-story.mjs';
+import { checkLocales } from './check-locales.mjs';
 import { renderPageHtml } from './page-html.mjs';
 import { pagePaths } from '../src/page-meta.js';
 
 const root = process.cwd();
 const dist = resolve(root,'dist');
+await checkLocales();
 await rm(dist,{recursive:true,force:true});
 await mkdir(dist,{recursive:true});
 for (const path of ['favicon.svg','src','public']) {

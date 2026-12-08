@@ -1,3 +1,4 @@
+import { htmlText } from './i18n.js';
 const svg = (className, content, viewBox = '0 0 600 360') =>
   `<svg class="${className}" viewBox="${viewBox}" aria-hidden="true" focusable="false">${content}</svg>`;
 
@@ -45,7 +46,7 @@ function soil(rock) {
   <path class="exp-sample" d="M378 87v166m-8 0h16m-16-76h16m-16-44h16"/>
   ${[[105,224],[172,185],[222,230],[300,273],[330,204],[480,248],[431,205],[208,263]].map(([x,y],i)=>dot(x,y,i)).join('')}
   ${trace('M378 91q12-32 56-32h20')}
-  ${panel(448,33,94,54)}<text class="exp-svg-muted" x="460" y="54">SAMPLE LOG</text><path class="exp-record" d="M461 71h15m6 0h18m7 0h23"/>
+  ${panel(448,33,94,54)}<text class="exp-svg-muted" x="460" y="54">${htmlText("SAMPLE LOG")}</text><path class="exp-record" d="M461 71h15m6 0h18m7 0h23"/>
   <text class="exp-svg-small" x="399" y="112">${rock ? 'MINERAL SAMPLE' : 'SOIL CORE'}</text>`;
 }
 
@@ -54,20 +55,20 @@ function records(kind) {
     return [0,1,2].map(i=>`<g class="exp-credit" style="--delay:${i * 190}ms" transform="translate(${100+i*79} ${118-i*27})">
       <rect class="exp-substrate" width="240" height="145" rx="19" y="10"/>
       <rect class="exp-screen" width="240" height="145" rx="19"/>
-      <circle class="exp-orb" cx="40" cy="42" r="23"/><text class="exp-svg-ink" x="26" y="47">CO₂</text>
-      <text class="exp-svg-ink" x="75" y="40">CREDIT RECORD</text>
-      <text class="exp-svg-muted" x="75" y="62">ISSUANCE · VINTAGE</text>
+      <circle class="exp-orb" cx="40" cy="42" r="23"/><text class="exp-svg-ink" x="26" y="47">${htmlText("CO₂")}</text>
+      <text class="exp-svg-ink" x="75" y="40">${htmlText("CREDIT RECORD")}</text>
+      <text class="exp-svg-muted" x="75" y="62">${htmlText("ISSUANCE · VINTAGE")}</text>
       ${lineSet(28,96,158)}</g>`).join('');
   }
-  if (kind === 'review') return `${panel(105,57,286,235)}<text class="exp-svg-ink" x="133" y="93">EVIDENCE FILE</text>
+  if (kind === 'review') return `${panel(105,57,286,235)}<text class="exp-svg-ink" x="133" y="93">${htmlText("EVIDENCE FILE")}</text>
     ${[126,183,240].map((y,i)=>`<g class="exp-mark" style="--delay:${i*190}ms">${tick(147,y)}${lineSet(175,y-4,145)}</g>`).join('')}
-    ${trace('M390 175h37q17 0 17-17v-17h28')}${panel(436,100,106,80)}${tick(490,128)}<text class="exp-svg-muted" x="461" y="158">REVIEW</text>`;
+    ${trace('M390 175h37q17 0 17-17v-17h28')}${panel(436,100,106,80)}${tick(490,128)}<text class="exp-svg-muted" x="461" y="158">${htmlText("REVIEW")}</text>`;
   if (kind === 'value') return `${panel(55,92,148,165)}${panel(226,57,148,235)}${panel(397,92,148,165)}
     ${trace('M117 198h47q50 0 72-43l32-42m1 2 28 24 35-29m-64 3 32 56 39-18m-39 18 45 39 55-10h84')}
-    <text class="exp-svg-ink" x="84" y="127">SALE</text><text class="exp-svg-ink" x="254" y="93">COSTS</text><text class="exp-svg-ink" x="424" y="127">PROCEEDS</text>
+    <text class="exp-svg-ink" x="84" y="127">${htmlText("SALE")}</text><text class="exp-svg-ink" x="254" y="93">${htmlText("COSTS")}</text><text class="exp-svg-ink" x="424" y="127">${htmlText("PROCEEDS")}</text>
     ${dot(116,198)}${dot(268,113,1)}${dot(340,150,2)}${dot(483,198,3)}`;
   return `${panel(57,56,486,249)}<path class="exp-record" d="M57 105h486m-329 0v200"/>
-    <text class="exp-svg-ink" x="84" y="88">PROJECT SCREEN</text>
+    <text class="exp-svg-ink" x="84" y="88">${htmlText("PROJECT SCREEN")}</text>
     ${[132,181,230].map((y,i)=>`<g class="exp-mark" style="--delay:${i*190}ms">${tick(92,y+6)}${lineSet(112,y+1,64)}</g>`).join('')}
     <path class="exp-ground" d="M254 176l110-43 140 56-105 65-145-38z"/>
     ${trace('M280 184l81-29 112 42-76 39-117-29Z')}${dot(360,155)}${dot(473,197,2)}${dot(397,236,4)}`;

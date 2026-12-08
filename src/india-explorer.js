@@ -1,3 +1,5 @@
+import { htmlText, t } from './i18n.js';
+
 // Selection anchors on the Survey of India artwork, in its original SVG coordinates.
 // Anchors indicate states and territories, never individual project locations.
 const regions = [
@@ -59,38 +61,38 @@ const pilotClusters = [
 function result(region, category) {
   const possible = region ? region[3].split(' ') : Object.keys(categories);
   const keys = category ? possible.filter(key => key === category) : possible;
-  return `<h2>${region?.[0] ?? 'All India'}</h2>
-    <p>Illustrative pathways to investigate. Local conditions and an applicable methodology determine what can be assessed.</p>
+  return `<h2>${htmlText(region?.[0] ?? 'All India')}</h2>
+    <p>${htmlText("Illustrative pathways to investigate. Local conditions and an applicable methodology determine what can be assessed.")}</p>
     ${keys.length?`<ul class="exp-map-opportunities">${keys.map(key => {
       const [title, id, description] = categories[key];
-      return `<li><a data-link href="/opportunities#${id}">${title} <span aria-hidden="true">↗</span></a><p>${description}</p></li>`;
-    }).join('')}</ul>`:'<p>No examples match this state and category.</p><button type="button" class="button button-outline button-small" data-clear-map-category>Show all pathways for this state</button>'}
-    <p class="exp-public-list"><a data-link href="/opportunities">Browse all project pathways</a></p>`;
+      return `<li><a data-link href="/opportunities#${id}">${htmlText(title)} <span aria-hidden="true">↗</span></a><p>${htmlText(description)}</p></li>`;
+    }).join('')}</ul>`:`<p>${htmlText("No examples match this state and category.")}</p><button type="button" class="button button-outline button-small" data-clear-map-category>${htmlText("Show all pathways for this state")}</button>`}
+    <p class="exp-public-list"><a data-link href="/opportunities">${htmlText("Browse all project pathways")}</a></p>`;
 }
 
 export function IndiaOpportunityMap() {
   return `<section class="exp-wrap exp-section" id="india-explorer" data-india-map>
-    <div class="audit-page-intro"><h1>Explore opportunities <em>across India.</em></h1>
-    <p>Select a state or territory to explore the resources and activities that might be considered there.</p></div>
+    <div class="audit-page-intro"><h1>${htmlText("Explore opportunities")} <em>${htmlText("across India.")}</em></h1>
+    <p>${htmlText("Select a state or territory to explore the resources and activities that might be considered there.")}</p></div>
     <div class="exp-map-grid"><figure class="exp-map-figure">
       <div class="exp-map-art">
-        <img data-india-map-image src="/public/india-states.svg" width="794" height="1123" loading="eager" fetchpriority="high" alt="Survey of India state and union territory boundaries">
-        <p data-india-map-fallback hidden>Map unavailable. Use the state or territory selector.</p>
-        ${regions.map(([name,x,y]) => `<button type="button" tabindex="-1" class="exp-map-marker" data-map-region="${stateKey(name)}" aria-label="${name}" title="${name}" aria-pressed="false"
+        <img data-india-map-image src="/public/india-states.svg" width="794" height="1123" loading="eager" fetchpriority="high" alt="${htmlText("Survey of India state and union territory boundaries")}">
+        <p data-india-map-fallback hidden>${htmlText("Map unavailable. Use the state or territory selector.")}</p>
+        ${regions.map(([name,x,y]) => `<button type="button" tabindex="-1" class="exp-map-marker" data-map-region="${stateKey(name)}" aria-label="${htmlText(name)}" title="${htmlText(name)}" aria-pressed="false"
           style="--x:${(Number(x)-48)/6.86}%;--y:${(Number(y)-150)/7.9}%"></button>`).join('')}
       </div>
-      <figcaption>State and territory selectors · <a href="https://commons.wikimedia.org/wiki/File:States_of_India_(Survey_of_India).svg" target="_blank" rel="noopener">Survey of India boundary map ↗</a></figcaption>
+      <figcaption>${htmlText("State and territory selectors ·")} <a href="https://commons.wikimedia.org/wiki/File:States_of_India_(Survey_of_India).svg" target="_blank" rel="noopener">${htmlText("Survey of India boundary map ↗")}</a></figcaption>
     </figure><div class="exp-map-panel">
       <div class="exp-map-filters">
-        <label>State or union territory<select data-map-state><option value="">All India</option>${regions.map(([name])=>`<option value="${stateKey(name)}">${name}</option>`).join('')}</select></label>
-        <label>Project category<select data-map-category><option value="">All pathways</option>${Object.entries(categories).map(([key,[title]])=>`<option value="${key}">${title}</option>`).join('')}</select></label>
+        <label>${htmlText("State or union territory")}<select data-map-state><option value="">${htmlText("All India")}</option>${regions.map(([name])=>`<option value="${stateKey(name)}">${htmlText(name)}</option>`).join('')}</select></label>
+        <label>${htmlText("Project category")}<select data-map-category><option value="">${htmlText("All pathways")}</option>${Object.entries(categories).map(([key,[title]])=>`<option value="${key}">${htmlText(title)}</option>`).join('')}</select></label>
       </div>
       <div data-map-result>${result(null,'')}</div><p class="exp-sr" data-map-status role="status"></p>
     </div></div>
     <section class="market-section market-callout">
-      <h2>Target Pilot Aggregation Clusters (2026–2027 — Illustrative, Not Issued Projects)</h2>
-      <p>These are target regions for outreach and screening. They do not represent active, verified, registered or issued projects.</p>
-      <ul class="market-clusters">${pilotClusters.map(([region,focus])=>`<li><strong>${region}</strong><p>${focus}</p></li>`).join('')}</ul>
+      <h2>${htmlText("Target Pilot Aggregation Clusters (2026–2027 — Illustrative, Not Issued Projects)")}</h2>
+      <p>${htmlText("These are target regions for outreach and screening. They do not represent active, verified, registered or issued projects.")}</p>
+      <ul class="market-clusters">${pilotClusters.map(([region,focus])=>`<li><strong>${htmlText(region)}</strong><p>${htmlText(focus)}</p></li>`).join('')}</ul>
     </section>
   </section>`;
 }
@@ -131,7 +133,10 @@ export function bindIndiaMap(root) {
       marker.setAttribute('aria-pressed', String(marker.dataset.mapRegion === state.value));
     }
     results.innerHTML = result(region, category.value);
-    root.querySelector('[data-map-status]').textContent = `Showing ${category.value ? categories[category.value][0] : 'all pathways'} for ${region?.[0] ?? 'all India'}.`;
+    root.querySelector('[data-map-status]').textContent = t('Showing {pathways} for {region}.',{
+      pathways:t(category.value ? categories[category.value][0] : 'all pathways'),
+      region:t(region?.[0] ?? 'all India'),
+    });
   };
   for (const control of [state,category]) control.addEventListener('change',()=>update(true));
   results.addEventListener('click',event=>{

@@ -8,15 +8,12 @@ import { pageMetadata, pagePath, socialImage, socialImageAlt } from './page-meta
 import { enableInlineValidation, isPending, loadingState, retryButton, showFeedback, validateFields, withPending } from './ui-state.js';
 import { bindMobileNavigation } from './mobile-navigation.js';
 import { socialIcon } from './social-icons.js';
+import { htmlText, locale, observeView, savedLanguage, setLanguage, t } from './i18n.js';
+import { bindLanguagePicker, languagePicker } from './language-picker.js';
+import { bindFieldInfo } from './field-info.js';
 import { areaToSquareMetres, areaUnits, BEE_METHODS_URL, BEE_FRAMEWORK_URL, BEE_PROCEDURE_URL, BEE_NOTIFICATION_URL, METHOD_REVIEWED, pathwayIntelligence } from './project-data.js';
 import { ExperienceHome, AboutExperience, AnimatedProcessDiagram, CarbonLifecycle, ProjectExplorer, IndiaOpportunityMap, CarbonMeasurementVisual, LandownerJourney, BuyerEcosystem, bindExperience } from './experience.js';
 const config = window.SCC_CONFIG || {};
-let locale=localStorage.getItem('scc_locale')==='hi'?'hi':'en';
-const hindi={
- 'Contact Us':'संपर्क करें',
- 'Explore pathways':'अवसर देखें','Carbon credits 101':'कार्बन क्रेडिट समझें','How it works':'प्रक्रिया','India framework':'भारत का ढाँचा','For buyers':'खरीदारों के लिए','Sign in':'साइन इन','My workspace':'मेरा कार्यक्षेत्र','Check your potential':'अपनी संभावना जानें','Check your potential today':'आज ही अपनी संभावना जानें','Discover your carbon potential':'अपनी कार्बन संभावना जानें','Your land can be part of the carbon revolution.':'आपकी ज़मीन जलवायु के बेहतर भविष्य का हिस्सा बन सकती है।','Explore your potential':'अपनी संभावना जानें','Understand carbon credits':'कार्बन क्रेडिट समझें','NATURE, CLIMATE & COMMUNITIES':'जलवायु परियोजनाओं के लिए स्पष्ट मार्ग','Carbon Potential Assessment':'कार्बन संभावना का आकलन','Project Development Assistance':'परियोजना विकास में सहायता','Carbon Credit Buyer Connections':'कार्बन क्रेडिट खरीदारों से संपर्क','Start with what you know.':'जो जानकारी आपके पास है, वहीं से शुरू करें।','About you':'आपके बारे में','Where it is':'यह कहाँ है','What you own or manage':'आपके संसाधन','Land or asset details':'ज़मीन या संपत्ति की जानकारी','What you want to explore':'आप क्या जानना चाहते हैं','Additional information':'कुछ और जानकारी','Review & send':'देखें और भेजें','Your full name':'आपका पूरा नाम','Mobile number':'मोबाइल नंबर','Email address':'ईमेल पता','You are applying as':'आप किस रूप में आवेदन कर रहे हैं','Country':'देश','State or union territory':'राज्य या केंद्र शासित प्रदेश','District':'ज़िला','Village or city':'गाँव या शहर','Approximate location (optional)':'लगभग स्थान (वैकल्पिक)','Select a resource':'अपना संसाधन चुनें','Agricultural land':'खेती की ज़मीन','Unused land':'अनुपयोगी ज़मीन','Forest or plantation':'जंगल या वृक्षारोपण','Mangrove or coastal area':'मैंग्रोव या तटीय क्षेत्र','Renewable energy installation':'नवीकरणीय ऊर्जा संयंत्र','Biogas plant':'बायोगैस संयंत्र','Waste management facility':'कचरा प्रबंधन सुविधा','Industrial facility':'औद्योगिक सुविधा','Other resource':'अन्य संसाधन','How do you have rights to it?':'आपके पास इसका कौन सा अधिकार है?','Approximate land area':'ज़मीन का अनुमानित क्षेत्रफल','Unit':'इकाई','Acre':'एकड़','Hectare':'हेक्टेयर','Bigha':'बीघा','Square metre':'वर्ग मीटर','Current land use':'ज़मीन का मौजूदा उपयोग','Land or asset documents available?':'क्या ज़मीन या संपत्ति के कागज़ उपलब्ध हैं?','Already in another carbon project?':'क्या यह किसी दूसरी कार्बन परियोजना में है?','What would you like to explore?':'आप किस बारे में जानना चाहते हैं?','Tree planting / restoration':'पेड़ लगाना / पुनर्स्थापन','Agroforestry':'कृषि-वानिकी','Soil carbon':'मृदा कार्बन','Biogas / methane recovery':'बायोगैस / मीथेन पुनर्प्राप्ति','Renewable energy':'नवीकरणीय ऊर्जा','Waste management':'कचरा प्रबंधन','Industrial emission reduction':'औद्योगिक उत्सर्जन में कमी','Green hydrogen':'हरित हाइड्रोजन','Not sure — help me identify an opportunity':'पता नहीं — अवसर पहचानने में मदद करें','Anything else we should know?':'क्या आप कुछ और बताना चाहेंगे?','Send my enquiry':'अपनी जानकारी भेजें','Continue':'आगे बढ़ें','Back':'पीछे','Project pathways':'परियोजना के रास्ते','Start a preliminary assessment':'शुरुआती आकलन शुरू करें','Explore project pathways':'परियोजना के रास्ते देखें','Open the scenario calculator':'अनुमान कैलकुलेटर खोलें','Request a project assessment':'परियोजना का आकलन माँगें','YOUR JOURNEY':'आपकी प्रक्रिया','STEP':'चरण','Choose one':'चुनें','full name':'पूरा नाम','phone':'फ़ोन','email':'ईमेल','applicant type':'आवेदक का प्रकार','country':'देश','state':'राज्य','district':'ज़िला','village':'गाँव या शहर','resource':'संसाधन','ownership':'स्वामित्व','area':'क्षेत्रफल','unit':'इकाई','land use':'ज़मीन का उपयोग','interest':'रुचि','capacity':'क्षमता','notes':'अन्य जानकारी','Individual':'व्यक्ति','Farmer':'किसान','Business':'व्यवसाय','Cooperative':'सहकारी संस्था','Organization':'संस्था','Owner':'मालिक','Leaseholder':'पट्टेदार','Community or collective rights':'सामुदायिक या सामूहिक अधिकार','Authorized representative':'अधिकृत प्रतिनिधि','Yes':'हाँ','No':'नहीं','Not sure':'पता नहीं','Partly':'कुछ हद तक','Not currently':'अभी नहीं','Agriculture':'खेती','Unused or fallow':'अनुपयोगी या परती','Forest or plantation':'जंगल या बाग़ान','Coastal or mangrove':'तटीय या मैंग्रोव','Energy or industrial use':'ऊर्जा या औद्योगिक उपयोग','Other':'अन्य'
-};
-const tr=(value)=>locale==='hi'?(hindi[value]||value):value;
 const supaUrl = config.supabaseUrl || '';
 const supaKey = config.supabaseAnonKey || '';
 const emailTo = config.contactEmail || '';
@@ -63,6 +60,7 @@ let loginNotice='';
 let loginEmail='';
 const newAssessment=()=>({step:0,data:{country:'India',unit:'Acre'}});
 let assessment=newAssessment();
+let assessmentReceipt;
 const $ = (selector, root=document) => root.querySelector(selector);
 const esc = (s='') => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon = (name) => ({leaf:'✳',arrow:'↗',spark:'✳',check:'✓',globe:'◎',sun:'☼',land:'⌁',menu:'☰',close:'×',lock:'◈'}[name]||'•');
@@ -106,37 +104,36 @@ function relocateLegacySection() {
   if(destination)history.replaceState(history.state,'',destination);
 }
 const link = (to,label,cls='')=>`<a class="${cls}" href="${to}" data-link>${label}</a>`;
-const btn = (to,label,cls='button button-dark')=>link(to,`${tr(label)}<span aria-hidden="true">${icon('arrow')}</span>`,cls);
+const btn = (to,label,cls='button button-dark')=>link(to,`${htmlText(label)}<span aria-hidden="true">${icon('arrow')}</span>`,cls);
 const badge=(text)=>`<span class="eyebrow"><i></i>${text}</span>`;
-const label=(name,caption='')=>`<label>${tr(name)}${caption?`<span class="field-hint">${tr(caption)}</span>`:''}`;
+const label=(name,caption='')=>`<label>${htmlText(name)}${caption?`<span class="field-hint">${htmlText(caption)}</span>`:''}`;
 const field=(name,title,type='text',required=false,extra='')=>`${label(title)}<input name="${name}" type="${type}" ${required?'required':''} ${extra}></label>`;
 const areaField=(name,title,required=false,extra='')=>`${label(title)}<textarea name="${name}" rows="4" ${required?'required':''} ${extra}></textarea></label>`;
-const selectField=(name,title,options,required=false)=>`${label(title)}<select name="${name}" ${required?'required':''}><option value="">${locale==='hi'?'चुनें':'Choose one'}</option>${options.map(x=>`<option value="${esc(x)}">${esc(tr(x))}</option>`).join('')}</select></label>`;
+const selectField=(name,title,options,required=false)=>`${label(title)}<select name="${name}" ${required?'required':''}><option value="">${htmlText('Choose one')}</option>${options.map(x=>`<option value="${esc(x)}">${htmlText(x)}</option>`).join('')}</select></label>`;
 const arrow='↗';
 function header() {
   const navigation = [['/opportunities','Explore pathways'],['/learn','Carbon credits 101'],['/process','How it works'],['/about','About'],['/buyers','For buyers']]
-    .map(([path,name])=>`<a data-link href="${path}"${pagePath(location.pathname)===path?' aria-current="page"':''}>${tr(name)}</a>`).join('');
+    .map(([path,name])=>`<a data-link href="${path}"${pagePath(location.pathname)===path?' aria-current="page"':''}>${htmlText(name)}</a>`).join('');
   const contactCurrent = pagePath(location.pathname)==='/contact' ? ' aria-current="page"' : '';
   const navAction = auth?.access_token
-    ? link('/dashboard',tr('My workspace'),'nav-login')
-    : `<a class="nav-login" href="/contact" data-link${contactCurrent}>${tr('Contact Us')}</a>`;
-  return `<a class="skip-main" href="#main-content">Skip to main content</a>
-    <div class="announcement">${locale==='hi'?'कार्बन बाज़ार की आसान शुरुआत':'Carbon project guidance for India'}
-      <button type="button" data-language-toggle lang="en" aria-label="Switch to ${locale==='hi'?'English':'Hindi'}">${locale==='hi'?'English':'Hindi'}</button></div>
-    <header class="site-header"><a href="/" data-link class="brand" aria-label="SegueCarbonCredits homepage"><span class="brand-mark" aria-hidden="true">S</span><span>segue<span class="brand-light">carboncredits</span></span></a>
-      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation" aria-haspopup="dialog">☰</button>
-      <nav class="nav-links" aria-label="Main navigation">${navigation}</nav>
+    ? link('/dashboard',htmlText('My workspace'),'nav-login')
+    : `<a class="nav-login" href="/contact" data-link${contactCurrent}>${htmlText('Contact Us')}</a>`;
+  return `<a class="skip-main" href="#main-content">${htmlText("Skip to main content")}</a>
+    <div class="announcement"><span>${htmlText('Carbon project guidance for India')}</span>${languagePicker()}</div>
+    <header class="site-header"><a href="/" data-link class="brand" aria-label="${htmlText("SegueCarbonCredits homepage")}"><span class="brand-mark" aria-hidden="true">S</span><span translate="no">segue<span class="brand-light">carboncredits</span></span></a>
+      <button type="button" class="menu-toggle" aria-label="${htmlText("Open navigation")}" aria-expanded="false" aria-controls="mobile-navigation" aria-haspopup="dialog">☰</button>
+      <nav class="nav-links" aria-label="${htmlText("Main navigation")}">${navigation}</nav>
       <div class="nav-actions">${navAction}
         <a href="/assessment" data-link class="button button-dark button-small nav-assessment">
-          <span class="nav-assessment-full">${tr('Check your potential')}</span>
-          <span class="nav-assessment-compact">${locale==='hi'?'आकलन':'Assess'}</span>
+          <span class="nav-assessment-full">${htmlText('Check your potential')}</span>
+          <span class="nav-assessment-compact">${htmlText('Assess')}</span>
           <span class="nav-assessment-arrow" aria-hidden="true">${icon('arrow')}</span>
         </a>
       </div>
     </header>
     <dialog class="mobile-navigation" id="mobile-navigation" aria-labelledby="mobile-navigation-title">
-      <div class="mobile-navigation-panel"><div class="mobile-navigation-title"><h2 id="mobile-navigation-title">Menu</h2><button type="button" class="text-button" data-menu-close autofocus aria-label="Close navigation">×</button></div>
-      <nav aria-label="Main navigation">${navigation}${navAction}</nav></div>
+      <div class="mobile-navigation-panel"><div class="mobile-navigation-title"><h2 id="mobile-navigation-title">${htmlText("Menu")}</h2><button type="button" class="text-button" data-menu-close autofocus aria-label="${htmlText("Close navigation")}">×</button></div>
+      <nav aria-label="${htmlText("Main navigation")}">${navigation}${navAction}</nav></div>
     </dialog>`;
 }
 function contactEmailLink(className = '') {
@@ -145,30 +142,30 @@ function contactEmailLink(className = '') {
 
 function socialContactLinks(showIcons = false) {
   if (!socialLinks.length) return '';
-  return `<nav class="contact-socials${showIcons?' footer-socials':''}" aria-label="SegueIT social media">${socialLinks.map(({name,url})=>
-    `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="SegueIT on ${esc(name)}">${(showIcons&&socialIcon(name))||esc(name)}</a>`).join('')}</nav>`;
+  return `<nav class="contact-socials${showIcons?' footer-socials':''}" aria-label="${htmlText("SegueIT social media")}">${socialLinks.map(({name,url})=>
+    `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${htmlText('SegueIT on {network}',{network:name})}">${(showIcons&&socialIcon(name))||`<span translate="no">${esc(name)}</span>`}</a>`).join('')}</nav>`;
 }
 
 function footer() {
   return `<footer class="footer">
     <div class="footer-top">
-      <div class="footer-brand"><a href="/" data-link class="brand brand-inverse" aria-label="SegueCarbonCredits homepage"><span class="brand-mark" aria-hidden="true">S</span><span>segue<span class="brand-light">carboncredits</span></span></a><p>Carbon project guidance for India.</p>${socialContactLinks(true)}</div>
-      <div class="footer-col"><h2>Explore</h2>${link('/about','About Segue')}${link('/opportunities','Project pathways')}${link('/locations','Explore by location')}${link('/learn','Learn the basics')}${link('/measurement','How carbon is measured')}${link('/process','The project journey')}${link('/india-framework','India’s framework')}${link('/calculator','Scenario calculator')}</div>
-      <div class="footer-col"><h2>Work with us</h2>${link('/services','Our services')}${link('/buyers','For credit buyers')}${link('/assessment','Project assessment')}${link('/contact','Contact Us')}${contactEmailLink()}</div>
-      <div class="footer-col"><h2>Policies</h2>${link('/disclaimer','Service & estimate disclaimer')}${link('/privacy','Privacy policy')}${link('/terms','Terms of use')}</div>
+      <div class="footer-brand"><a href="/" data-link class="brand brand-inverse" aria-label="${htmlText("SegueCarbonCredits homepage")}"><span class="brand-mark" aria-hidden="true">S</span><span translate="no">segue<span class="brand-light">carboncredits</span></span></a><p>${htmlText("Carbon project guidance for India.")}</p>${socialContactLinks(true)}</div>
+      <div class="footer-col"><h2>${htmlText("Explore")}</h2>${link('/about','About Segue')}${link('/opportunities','Project pathways')}${link('/locations','Explore by location')}${link('/learn','Learn the basics')}${link('/measurement','How carbon is measured')}${link('/process','The project journey')}${link('/india-framework','India’s framework')}${link('/calculator','Scenario calculator')}</div>
+      <div class="footer-col"><h2>${htmlText("Work with us")}</h2>${link('/services','Our services')}${link('/buyers','For credit buyers')}${link('/assessment','Project assessment')}${link('/contact','Contact Us')}${contactEmailLink()}</div>
+      <div class="footer-col"><h2>${htmlText("Policies")}</h2>${link('/disclaimer','Service & estimate disclaimer')}${link('/privacy','Privacy policy')}${link('/terms','Terms of use')}</div>
     </div>
-    <div class="footer-bottom"><span>© ${new Date().getFullYear()} SegueCarbonCredits</span><span>Digital MRV and grouped-project aggregation. Programme authorities issue credits.</span></div>
+    <div class="footer-bottom"><span translate="no">© ${new Date().getFullYear()} ${htmlText("SegueCarbonCredits")}</span><span>${htmlText("Digital MRV and grouped-project aggregation. Programme authorities issue credits.")}</span></div>
   </footer>`;
 }
-function home() { return ExperienceHome(locale,calculatorSection(true)); }
+function home() { return ExperienceHome(calculatorSection(true)); }
 function learnPage() {
   return `<main class="exp-route"><article class="shell audit-learning">
-    <header class="audit-page-intro audit-standalone"><h1>Carbon credits, <em>in plain language.</em></h1>
-      <p>Start here if you are considering a project for your farm, company or community.</p></header>
-    <section class="audit-definition"><h2>What does one credit represent?</h2><p>One credit typically represents one tonne of carbon dioxide equivalent that an eligible activity reduced, avoided or removed under programme rules. A claim only becomes a credit after the programme issues it.</p></section>
-    <div class="audit-editorial"><div><h2>What makes a project eligible?</h2><p>Land or equipment alone does not qualify. A project needs a suitable method, rights to carry out the activity and credible evidence of what changes.</p>${link('/opportunities','Explore project categories ↗','exp-text-link')}</div>
-      <div><h2>What does India’s framework cover?</h2><p>India’s scheme sets rules for compliance and eligible offset projects. Independent validation and verification apply to offset projects before a programme can issue credits.</p>${link('/india-framework','Read the India framework ↗','exp-text-link')}</div></div>
-    <section class="audit-stage-guide audit-faq"><h2>Common questions</h2><ol>${articles.map(([title,body])=>`<li><details name="learning-faq"><summary>${title}</summary><p>${body}</p></details></li>`).join('')}</ol></section>
+    <header class="audit-page-intro audit-standalone"><h1>${htmlText("Carbon credits,")} <em>${htmlText("in plain language.")}</em></h1>
+      <p>${htmlText("Start here if you are considering a project for your farm, company or community.")}</p></header>
+    <section class="audit-definition"><h2>${htmlText("What does one credit represent?")}</h2><p>${htmlText("One credit typically represents one tonne of carbon dioxide equivalent that an eligible activity reduced, avoided or removed under programme rules. A claim only becomes a credit after the programme issues it.")}</p></section>
+    <div class="audit-editorial"><div><h2>${htmlText("What makes a project eligible?")}</h2><p>${htmlText("Land or equipment alone does not qualify. A project needs a suitable method, rights to carry out the activity and credible evidence of what changes.")}</p>${link('/opportunities','Explore project categories ↗','exp-text-link')}</div>
+      <div><h2>${htmlText("What does India’s framework cover?")}</h2><p>${htmlText("India’s scheme sets rules for compliance and eligible offset projects. Independent validation and verification apply to offset projects before a programme can issue credits.")}</p>${link('/india-framework','Read the India framework ↗','exp-text-link')}</div></div>
+    <section class="audit-stage-guide audit-faq"><h2>${htmlText("Common questions")}</h2><ol>${articles.map(([title,body])=>`<li><details name="learning-faq"><summary>${title}</summary><p>${body}</p></details></li>`).join('')}</ol></section>
     <div data-published-articles hidden></div>
     <div class="audit-route-links">${link('/measurement','See how outcomes are measured ↗','exp-text-link')}${link('/process','Explore the project journey ↗','exp-text-link')}</div>
   </article></main>`;
@@ -177,7 +174,7 @@ async function loadPublishedArticles() {
   const host=$('[data-published-articles]');
   if(!host||!supaUrl||!supaKey)return;
   host.hidden=false;
-  host.innerHTML=`<section class="audit-stage-guide audit-faq"><h2>From the knowledge hub</h2><div data-article-results></div></section>`;
+  host.innerHTML=`<section class="audit-stage-guide audit-faq"><h2>${htmlText("From the knowledge hub")}</h2><div data-article-results></div></section>`;
   const results=$('[data-article-results]',host);
   results.innerHTML=loadingState('Loading articles…');
   try {
@@ -186,11 +183,11 @@ async function loadPublishedArticles() {
     const articles=await result.json();
     if(!Array.isArray(articles))throw new Error('Could not load articles.');
     if(!host.isConnected)return;
-    results.innerHTML=articles.length?`<ol>${articles.map(article=>`<li><details name="knowledge-articles"><summary>${esc(article.title)}</summary><p>${esc(article.summary)}</p>${Array.isArray(article.body)?article.body.filter(part=>typeof part==='string').map(part=>`<p>${esc(part)}</p>`).join(''):''}</details></li>`).join('')}</ol>`
-      :`<p>No additional articles have been published. ${link('/process','Read the project guide.')}</p>`;
+    results.innerHTML=articles.length?`<ol>${articles.map(article=>`<li><details name="knowledge-articles" translate="no"><summary>${esc(article.title)}</summary><p>${esc(article.summary)}</p>${Array.isArray(article.body)?article.body.filter(part=>typeof part==='string').map(part=>`<p>${esc(part)}</p>`).join(''):''}</details></li>`).join('')}</ol>`
+      :`<p>${htmlText("No additional articles have been published.")} ${link('/process','Read the project guide.')}</p>`;
   } catch {
     if(!host.isConnected)return;
-    results.innerHTML=`<p role="status">Latest articles are unavailable. The guide above is still available.</p>${retryButton('Retry articles')}`;
+    results.innerHTML=`<p role="status">${htmlText("Latest articles are unavailable. The guide above is still available.")}</p>${retryButton('Retry articles')}`;
     $('[data-retry]',results).addEventListener('click',loadPublishedArticles);
   }
 }
@@ -199,25 +196,27 @@ function opportunitiesPage() {
 }
 function processPage() {
   return `<main class="exp-route"><section class="shell audit-process-intro">
-    <div><h1>How a grouped carbon project <em>takes shape.</em></h1><p>Screen your asset early, join a group with the same methodology, then collect meter or field evidence for independent verification. The applicable programme decides registration and issuance.</p></div>
-    <a class="exp-text-link" href="#carbon-lifecycle">Jump to stage requirements ↓</a>
+    <div><h1>${htmlText("How a grouped carbon project")} <em>${htmlText("takes shape.")}</em></h1><p>${htmlText("Screen your asset early, join a group with the same methodology, then collect meter or field evidence for independent verification. The applicable programme decides registration and issuance.")}</p></div>
+    <a class="exp-text-link" href="#carbon-lifecycle">${htmlText("Jump to stage requirements ↓")}</a>
   </section>${AnimatedProcessDiagram()}${CarbonLifecycle()}
   <div class="exp-wrap audit-route-links">${link('/measurement','See how outcomes are measured ↗','exp-text-link')}${btn('/assessment','Start an assessment')}</div></main>`;
 }
 
 function measurementPage() {
   return `<main class="exp-route"><section class="shell audit-page-intro audit-standalone">
-    <h1>How carbon <em>is measured.</em></h1>
-    <p>Credible estimates start with a defined baseline and records of what changes over time. The selected methodology determines what can be measured, reported and independently verified.</p>
+    <h1>${htmlText("How carbon")} <em>${htmlText("is measured.")}</em></h1>
+    <p>${htmlText("Credible estimates start with a defined baseline and records of what changes over time. The selected methodology determines what can be measured, reported and independently verified.")}</p>
   </section>${CarbonMeasurementVisual()}
   <div class="exp-wrap audit-route-links">${link('/learn','Learn the carbon credit basics ↗','exp-text-link')}${link('/process#carbon-lifecycle','Find measurement in the project lifecycle ↗','exp-text-link')}</div></main>`;
 }
-function frameworkPage(){const methods=[['BM EN01.001','Grid-connected renewable electricity'],['BM EN01.002','Hydrogen production from electrolysis of water'],['BM IN02.001','Industrial energy efficiency and fuel switching'],['BM IN02.002','Hydrogen production using methane from biogas'],['BM WA03.001','Landfill methane recovery'],['BM WA03.002','Flaring or use of landfill gas'],['BM AG04.001','Methane recovery from livestock/manure at households and small farms'],['BM FR05.001','Afforestation/reforestation of degraded mangrove habitats'],['BM FR05.002','Afforestation/reforestation of lands except wetlands'],['BM AG04.002','Emission reduction through improved rice management'],['BM WA03.003','Production of compressed bio-gas (CBG)'],['BM EN01.003','Electricity and heat generation from biomass']];return `<main><section class="page-hero shell">${badge('India first · source review '+METHOD_REVIEWED)}<h1>India’s carbon market.<br><em>Rules matter.</em></h1><p>India’s Carbon Credit Trading Scheme (CCTS) includes compliance and offset mechanisms. The Bureau of Energy Efficiency (BEE) publishes procedures and applicable methodologies. Check official sources for current scope.</p></section><section class="section shell framework-cards"><article><span class="card-number">01 ↗</span><h2>Bureau of Energy Efficiency</h2><p>BEE administers the scheme and publishes project procedures and methodologies for the offset mechanism.</p><a rel="noopener" target="_blank" href="${BEE_FRAMEWORK_URL}" class="text-link">Official BEE carbon market page ↗</a></article><article><span class="card-number">02 ↗</span><h2>Project route</h2><p>Project proponent prepares project design; an accredited carbon verification agency validates and verifies; the administrator reviews registration and issuance under the procedure.</p><a rel="noopener" target="_blank" href="${BEE_PROCEDURE_URL}" class="text-link">Current offset procedure ↗</a></article><article><span class="card-number">03 ↗</span><h2>Segue’s role</h2><p>Segue groups eligible assets and organises monitoring evidence for independent review. ${programmeDisclaimer}</p></article></section>${tradingRules()}<section class="section shell"><div class="section-heading"><div>${badge('BEE catalogue · 12 listed methods')}<h2>Published methodologies<br><em>have defined scopes.</em></h2></div><p>Checked ${METHOD_REVIEWED}. The catalogue page was last updated 7 July 2026. Confirm status and detailed criteria at BEE before decisions.</p></div><div class="method-list">${methods.map(([c,t])=>`<div><span>${c}</span><b>${t}</b><i>Listed by BEE</i></div>`).join('')}</div><p class="source-note">A listed method is not proof that a specific project qualifies. Method availability and scope can change. ${programmeDisclaimer}</p></section><section class="section shell official-links"><h2>Read the source material</h2><a target="_blank" rel="noopener" href="${BEE_FRAMEWORK_URL}">BEE · Indian Carbon Market ↗</a><a target="_blank" rel="noopener" href="${BEE_PROCEDURE_URL}">BEE · Offset procedure ↗</a><a target="_blank" rel="noopener" href="${BEE_METHODS_URL}">BEE · Methodology catalogue ↗</a><a target="_blank" rel="noopener" href="${BEE_NOTIFICATION_URL}">Ministry of Power · CCTS notification ↗</a><small>Reviewed ${METHOD_REVIEWED}. Regulatory information can change; check official sources before relying on it.</small></section></main>`;}
+function frameworkPage(){
+  const date = value => new Intl.DateTimeFormat(`${locale}-IN`, { dateStyle:'long', timeZone:'UTC' }).format(new Date(value+' UTC'));
+  const methods=[['BM EN01.001','Grid-connected renewable electricity'],['BM EN01.002','Hydrogen production from electrolysis of water'],['BM IN02.001','Industrial energy efficiency and fuel switching'],['BM IN02.002','Hydrogen production using methane from biogas'],['BM WA03.001','Landfill methane recovery'],['BM WA03.002','Flaring or use of landfill gas'],['BM AG04.001','Methane recovery from livestock/manure at households and small farms'],['BM FR05.001','Afforestation/reforestation of degraded mangrove habitats'],['BM FR05.002','Afforestation/reforestation of lands except wetlands'],['BM AG04.002','Emission reduction through improved rice management'],['BM WA03.003','Production of compressed bio-gas (CBG)'],['BM EN01.003','Electricity and heat generation from biomass']];return `<main><section class="page-hero shell">${badge(htmlText('India first · source review {date}',{date:date(METHOD_REVIEWED)}))}<h1>${htmlText("India’s carbon market.")}<br><em>${htmlText("Rules matter.")}</em></h1><p>${htmlText("India’s Carbon Credit Trading Scheme (CCTS) includes compliance and offset mechanisms. The Bureau of Energy Efficiency (BEE) publishes procedures and applicable methodologies. Check official sources for current scope.")}</p></section><section class="section shell framework-cards"><article><span class="card-number">01 ↗</span><h2>${htmlText("Bureau of Energy Efficiency")}</h2><p>${htmlText("BEE administers the scheme and publishes project procedures and methodologies for the offset mechanism.")}</p><a rel="noopener" target="_blank" href="${BEE_FRAMEWORK_URL}" class="text-link">${htmlText("Official BEE carbon market page ↗")}</a></article><article><span class="card-number">02 ↗</span><h2>${htmlText("Project route")}</h2><p>${htmlText("Project proponent prepares project design; an accredited carbon verification agency validates and verifies; the administrator reviews registration and issuance under the procedure.")}</p><a rel="noopener" target="_blank" href="${BEE_PROCEDURE_URL}" class="text-link">${htmlText("Current offset procedure ↗")}</a></article><article><span class="card-number">03 ↗</span><h2>${htmlText("Segue’s role")}</h2><p>${htmlText('Segue groups eligible assets and organises monitoring evidence for independent review.')} ${htmlText(programmeDisclaimer)}</p></article></section>${tradingRules()}<section class="section shell"><div class="section-heading"><div>${badge('BEE catalogue · 12 listed methods')}<h2>${htmlText("Published methodologies")}<br><em>${htmlText("have defined scopes.")}</em></h2></div><p>${htmlText('Checked {reviewed}. The catalogue page was last updated {published}. Confirm status and detailed criteria at BEE before decisions.',{reviewed:date(METHOD_REVIEWED),published:date('7 July 2026')})}</p></div><div class="method-list">${methods.map(([c,t])=>`<div><span>${c}</span><b>${t}</b><i>${htmlText("Listed by BEE")}</i></div>`).join('')}</div><p class="source-note">${htmlText('A listed method is not proof that a specific project qualifies. Method availability and scope can change.')} ${htmlText(programmeDisclaimer)}</p></section><section class="section shell official-links"><h2>${htmlText("Read the source material")}</h2><a target="_blank" rel="noopener" href="${BEE_FRAMEWORK_URL}">${htmlText("BEE · Indian Carbon Market ↗")}</a><a target="_blank" rel="noopener" href="${BEE_PROCEDURE_URL}">${htmlText("BEE · Offset procedure ↗")}</a><a target="_blank" rel="noopener" href="${BEE_METHODS_URL}">${htmlText("BEE · Methodology catalogue ↗")}</a><a target="_blank" rel="noopener" href="${BEE_NOTIFICATION_URL}">${htmlText("Ministry of Power · CCTS notification ↗")}</a><small>${htmlText('Reviewed {date}. Regulatory information can change; check official sources before relying on it.',{date:date(METHOD_REVIEWED)})}</small></section></main>`;}
 function locationsPage() {
   return `<main class="exp-route">${IndiaOpportunityMap()}</main>`;
 }
 
-function buyersPage(){return `<main><section class="page-hero shell">${badge('For potential project owners & buyers')}<h1>Good credits start<br>with <em>good questions.</em></h1><p>Review the programme, vintage and evidence before deciding how to acquire or use credits. Domestic CCCs and voluntary credits follow different rules.</p></section>${tradingRules()}<section class="section shell buyer-hero"><div class="buyer-note"><span>01 — THE MARKET</span><h2>What a buyer may look for.</h2><ul><li>Programme and methodology fit</li><li>Independent verification & registry record</li><li>Credit vintage and delivery schedule</li><li>Environmental and social safeguards</li><li>Ownership, claims and transfer rights</li><li>Price, volume, fees and contract terms</li></ul></div><div class="buyer-copy"><span class="eyebrow"><i></i>Buyer categories</span><h2>Many kinds of organizations participate.</h2><p>Corporate climate programmes, compliance entities where permitted, traders, project aggregators and international organizations may seek credits under rules that apply to their intended use.</p><p>SegueCarbonCredits prepares grouped-project evidence for due diligence. Domestic CCC trades must use the CERC-permitted route. Voluntary purchases depend on programme rules and authorization to share project information.</p>${btn('/buyers#buyer-inquiry-form','Discuss a buyer enquiry','button button-dark')}</div></section><section class="section shell"><div class="section-heading"><div>${badge('Shared vocabulary')}<h2>Terms buyers use,<br><em>in plain language.</em></h2></div></div><div class="buyer-terms">${[['Vintage','The year the credited climate outcome occurred.'],['Co-benefits','Other social or ecological outcomes, where evidenced and relevant.'],['Due diligence','A buyer’s review of project evidence, rights, quality and claims.'],['Retirement','A registry action that removes a credit from circulation for a stated use.'],['Offtake','A contract to purchase credits under agreed future delivery terms.'],['Price factors','Programme, quality, vintage, volume, delivery, demand and contract terms.']].map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('')}</div></section><section class="section shell buyer-inquiry-section"><div><span class="eyebrow"><i></i>FOR CREDIT BUYERS</span><h2>Tell us what you’re<br><em>looking for.</em></h2><p>Share general requirements to open a conversation. We do not publish buyer contacts or promise a matching project.</p></div><form id="buyer-inquiry-form" class="contact-form buyer-inquiry-form">${field('name','Your name','text',true,'autocomplete="name" maxlength="180"')}${field('organization','Organization','text',true,'autocomplete="organization" maxlength="180"')}${field('email','Work email','email',true,'autocomplete="email" maxlength="240"')}${selectField('buyer_type','I am a',['Corporate buyer','Compliance entity','Project aggregator','Trader or intermediary','International organization','Other'],true)}${areaField('requirements','Credit type, programme or timing you are exploring',true,'maxlength="2000"')}<label class="consent"><input name="consent" type="checkbox" required><span>I agree to the <a data-link href="/privacy">Privacy Policy</a> and consent to a response. No buyer details will be made public.</span></label><button class="button button-dark" type="submit">Send a buyer enquiry <span>↗</span></button><p id="buyer-feedback" role="status"></p></form></section><section class="final-cta"><span class="eyebrow eyebrow-light"><i></i>Transparency before a transaction</span><h2>Explore the opportunity.<br>Understand the terms.</h2>${btn('/assessment','Discuss your project','button button-cream')}</section></main>`;}
+function buyersPage(){return `<main><section class="page-hero shell">${badge('For potential project owners & buyers')}<h1>${htmlText("Good credits start")}<br>${htmlText("with")} <em>${htmlText("good questions.")}</em></h1><p>${htmlText("Review the programme, vintage and evidence before deciding how to acquire or use credits. Domestic CCCs and voluntary credits follow different rules.")}</p></section>${tradingRules()}<section class="section shell buyer-hero"><div class="buyer-note"><span>${htmlText("01 — THE MARKET")}</span><h2>${htmlText("What a buyer may look for.")}</h2><ul><li>${htmlText("Programme and methodology fit")}</li><li>${htmlText("Independent verification & registry record")}</li><li>${htmlText("Credit vintage and delivery schedule")}</li><li>${htmlText("Environmental and social safeguards")}</li><li>${htmlText("Ownership, claims and transfer rights")}</li><li>${htmlText("Price, volume, fees and contract terms")}</li></ul></div><div class="buyer-copy"><span class="eyebrow"><i></i>${htmlText("Buyer categories")}</span><h2>${htmlText("Many kinds of organizations participate.")}</h2><p>${htmlText("Corporate climate programmes, compliance entities where permitted, traders, project aggregators and international organizations may seek credits under rules that apply to their intended use.")}</p><p>${htmlText("SegueCarbonCredits prepares grouped-project evidence for due diligence. Domestic CCC trades must use the CERC-permitted route. Voluntary purchases depend on programme rules and authorization to share project information.")}</p>${btn('/buyers#buyer-inquiry-form','Discuss a buyer enquiry','button button-dark')}</div></section><section class="section shell"><div class="section-heading"><div>${badge('Shared vocabulary')}<h2>${htmlText("Terms buyers use,")}<br><em>${htmlText("in plain language.")}</em></h2></div></div><div class="buyer-terms">${[['Vintage','The year the credited climate outcome occurred.'],['Co-benefits','Other social or ecological outcomes, where evidenced and relevant.'],['Due diligence','A buyer’s review of project evidence, rights, quality and claims.'],['Retirement','A registry action that removes a credit from circulation for a stated use.'],['Offtake','A contract to purchase credits under agreed future delivery terms.'],['Price factors','Programme, quality, vintage, volume, delivery, demand and contract terms.']].map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('')}</div></section><section class="section shell buyer-inquiry-section"><div><span class="eyebrow"><i></i>${htmlText("FOR CREDIT BUYERS")}</span><h2>${htmlText("Tell us what you’re")}<br><em>${htmlText("looking for.")}</em></h2><p>${htmlText("Share general requirements to open a conversation. We do not publish buyer contacts or promise a matching project.")}</p></div><form id="buyer-inquiry-form" class="contact-form buyer-inquiry-form">${field('name','Your name','text',true,'autocomplete="name" maxlength="180"')}${field('organization','Organization','text',true,'autocomplete="organization" maxlength="180"')}${field('email','Work email','email',true,'autocomplete="email" maxlength="240"')}${selectField('buyer_type','I am a',['Corporate buyer','Compliance entity','Project aggregator','Trader or intermediary','International organization','Other'],true)}${areaField('requirements','Credit type, programme or timing you are exploring',true,'maxlength="2000"')}<label class="consent"><input name="consent" type="checkbox" required><span>${htmlText("I agree to the")} <a data-link href="/privacy">${htmlText("Privacy Policy")}</a> ${htmlText("and consent to a response. No buyer details will be made public.")}</span></label><button class="button button-dark" type="submit">${htmlText("Send a buyer enquiry")} <span>↗</span></button><p id="buyer-feedback" role="status"></p></form></section><section class="final-cta"><span class="eyebrow eyebrow-light"><i></i>${htmlText("Transparency before a transaction")}</span><h2>${htmlText("Explore the opportunity.")}<br>${htmlText("Understand the terms.")}</h2>${btn('/assessment','Discuss your project','button button-cream')}</section></main>`;}
 function servicesPage() {
   const services = [
     ['Pre-commissioning screening','Check methodology fit, carbon rights and what evidence of prior consideration the programme requires.'],
@@ -226,17 +225,17 @@ function servicesPage() {
     ['Independent validation and verification','Prepare source records, baselines and monitoring reports for the applicable accredited validation and verification body (VVB).'],
   ];
   return `<main>
-    <section class="page-hero shell"><h1>Carbon project aggregation <em>and Digital MRV</em></h1>
-      <p>Prepare small and mid-sized Indian assets for grouped crediting. ${programmeDisclaimer}</p></section>
+    <section class="page-hero shell"><h1>${htmlText("Carbon project aggregation")} <em>${htmlText("and Digital MRV")}</em></h1>
+      <p>${htmlText('Prepare small and mid-sized Indian assets for grouped crediting.')} ${htmlText(programmeDisclaimer)}</p></section>
     <section class="section shell service-list">${services.map(([title,copy],i)=>`<article><span aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div><h2>${title}</h2><p>${copy}</p></div></article>`).join('')}</section>
     <section class="shell market-section market-callout">
-      <h2>Zero-upfront revenue-share aggregation</h2><p>${revenueModel}</p>
-      <h3>OEM / EPC Partner Track</h3><p>${oemTrack}</p>
+      <h2>${htmlText("Zero-upfront revenue-share aggregation")}</h2><p>${revenueModel}</p>
+      <h3>${htmlText("OEM / EPC Partner Track")}</h3><p>${oemTrack}</p>
       <div class="audit-receipt-actions">${btn('/assessment','Start an OEM / EPC assessment')}${link('/calculator','Compare illustrative costs','exp-text-link')}</div>
     </section>
   </main>`;
 }
-const currency = amount => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(amount);
+const currency = amount => new Intl.NumberFormat(`${locale}-IN`,{style:'currency',currency:'INR',maximumFractionDigits:2}).format(amount);
 const costFields = [
   ['development','Project development'],
   ['monitoring','Monitoring and verification'],
@@ -244,71 +243,78 @@ const costFields = [
   ['costs','Other project or transaction costs'],
 ];
 function calculatorPage() {
-  return `<main class="exp-route"><section class="shell audit-page-intro audit-standalone"><h1>Estimate proceeds for <em>a grouped project.</em></h1>
-    <p>Compare annual credit, price, development, monitoring and platform-fee assumptions in Indian rupees. Change any value to model your own scenario.</p></section>
+  return `<main class="exp-route"><section class="shell audit-page-intro audit-standalone"><h1>${htmlText("Estimate proceeds for")} <em>${htmlText("a grouped project.")}</em></h1>
+    <p>${htmlText("Compare annual credit, price, development, monitoring and platform-fee assumptions in Indian rupees. Change any value to model your own scenario.")}</p></section>
     ${calculatorSection()}<div class="shell audit-route-links">${link('/opportunities','Compare project pathways ↗','exp-text-link')}${btn('/assessment','Request an assessment')}</div></main>`;
 }
 
 function calculatorSection(landing = false) {
   const amount = (name,title) => field(name,title,'number',false,'min="0" step="any" inputmode="decimal" value="0"');
-  return `<section class="shell calculator-layout audit-calculator${landing?' market-landing-calculator':''}" id="${landing?'landing-calculator':'financial-flow'}"${landing?' lang="en"':''}>
+  return `<section class="shell calculator-layout audit-calculator${landing?' market-landing-calculator':''}" id="${landing?'landing-calculator':'financial-flow'}">
       <form id="calc-form" class="calculator-form">
         <h2>${landing?'Grouped-project calculator':'Scenario assumptions'}</h2>
-        <fieldset class="market-presets"><legend>Illustrative asset presets</legend>
+        <fieldset class="market-presets"><legend>${htmlText("Illustrative asset presets")}</legend>
           <div class="exp-choices">${calculatorPresets.map(({id,label})=>`<button type="button" data-calculator-preset="${id}" aria-pressed="false">${label}</button>`).join('')}</div>
-          <p class="field-hint">Each preset uses editable annual planning assumptions and a fixed fee based on its example sale value.</p>
+          <p class="field-hint">${htmlText("Each preset uses editable annual planning assumptions and a fixed fee based on its example sale value.")}</p>
         </fieldset>
         <div class="audit-field-pair">${amount('quantity','Estimated credits per year')}${amount('price','Assumed price per credit (₹)')}</div>
-        <fieldset><legend>Estimated costs (₹)</legend><div class="audit-field-pair">${costFields.map(([name,title])=>amount(name,title)).join('')}</div></fieldset>
+        <fieldset><legend>${htmlText("Estimated costs (₹)")}</legend><div class="audit-field-pair">${costFields.map(([name,title])=>amount(name,title)).join('')}</div></fieldset>
         ${landing?'':`<details class="audit-calculator-profile">
-          <summary>Add optional project and location context</summary>
+          <summary>${htmlText("Add optional project and location context")}</summary>
           <div class="audit-field-pair">${selectField('project','Project category',projects.map(p=>p[1]),false)}${selectField('state','State or union territory',states,false)}
           ${field('district','District')}${field('area','Measured area','number',false,'min="0" step="any"')}${selectField('unit','Area unit',areaUnits,false)}
           ${selectField('land_use','Current land use',landUses,false)}${field('vegetation','Existing vegetation or practice')}${field('activity','Proposed project activity')}
           ${field('duration','Proposed monitoring period (years)','number',false,'min="1" max="100"')}</div>
-          <p id="area-normalization" class="field-hint" role="status">Area is optional. It is only used for unit conversion.</p>
+          <p id="area-normalization" class="field-hint" role="status">${htmlText("Area is optional. It is only used for unit conversion.")}</p>
           <div id="methodology-summary" role="status"></div>
         </details>`}
       </form>
       <div class="scenario-card audit-results" aria-live="polite">
-        <h2>Illustrative proceeds</h2><div class="scenario-output"><small>GROSS VALUE</small><strong id="gross-value">—</strong></div>
-        <div class="scenario-output"><small>ESTIMATED COSTS</small><strong id="cost-value">—</strong></div>
-        <div class="scenario-output scenario-net"><small>NET PROCEEDS</small><strong id="net-value">—</strong></div>
+        <h2>${htmlText("Illustrative proceeds")}</h2><div class="scenario-output"><small>${htmlText("GROSS VALUE")}</small><strong id="gross-value">—</strong></div>
+        <div class="scenario-output"><small>${htmlText("ESTIMATED COSTS")}</small><strong id="cost-value">—</strong></div>
+        <div class="scenario-output scenario-net"><small>${htmlText("NET PROCEEDS")}</small><strong id="net-value">—</strong></div>
         <div class="audit-money-bar" aria-hidden="true"><i id="cost-bar"></i><i id="proceeds-bar"></i></div>
-        <p class="scenario-equation">Enter an estimated quantity and assumed price to begin.</p>
-        <small class="scenario-disclaimer">${scenarioDisclaimer} Land area does not determine credit quantity.</small>
-        <p class="scenario-equation market-savings"><strong>Pooled audit savings</strong><br>${pooledAuditExample}</p>
+        <p class="scenario-equation">${htmlText("Enter an estimated quantity and assumed price to begin.")}</p>
+        <small class="scenario-disclaimer">${htmlText(scenarioDisclaimer)} ${htmlText('Land area does not determine credit quantity.')}</small>
+        <p class="scenario-equation market-savings"><strong>${htmlText("Pooled audit savings")}</strong><br>${pooledAuditExample}</p>
       </div>
     </section>`;
 }
 function assessmentPage() {
-  const step=assessment.step, english=locale!=='hi';
-  const [enTitle,enDescription,hiTitle,hiDescription]=assessmentSteps[step];
-  const [title,description]=english?[enTitle,enDescription]:[hiTitle,hiDescription];
+  if (assessmentReceipt) return assessmentReceiptPage(assessmentReceipt);
+  const step=assessment.step;
+  const [title,description]=assessmentSteps[step];
   const tracking = auth?.access_token ? 'You are signed in. This enquiry will appear in your workspace.'
     : supaUrl&&supaKey ? `Want to track your progress online? ${link('/login?return=%2Fassessment','Sign in before sending')}.`
     : 'Keep your reference number after submitting so the team can locate your enquiry.';
   return `<main><section class="shell audit-page-intro audit-standalone assessment-head">
-    <h1>${english?'Start a preliminary assessment.':'शुरुआती परियोजना आकलन'}</h1>
-    <p>${english?'Start with your asset and see a preliminary fit before we ask for contact details.':'अपनी परिसंपत्ति से शुरुआत करें और संपर्क जानकारी देने से पहले शुरुआती पात्रता देखें।'}</p>
-    ${step===0?`<a class="exp-text-link" href="#assessment-eligibility">${english?'Read the three eligibility rules':'पात्रता के तीन नियम पढ़ें'}</a>`:''}
+    <h1>${htmlText("Start a preliminary assessment.")}</h1>
+    <p>${htmlText("Start with your asset and see a preliminary fit before we ask for contact details.")}</p>
+    ${step===0?`<a class="exp-text-link" href="#assessment-eligibility">${htmlText("Read the three eligibility rules")}</a>`:''}
   </section>
-  <section class="shell assessment-shell audit-wizard" aria-label="${english?'Assessment form':'आकलन फ़ॉर्म'}">
-    <aside class="wizard-sidebar"><span class="eyebrow">${english?'Your progress':'आपकी प्रगति'}</span><ol class="audit-wizard-steps">
-      ${assessmentSteps.map(([name,,hiName],i)=>`<li class="wizard-nav-step${i===step?' current':''}${i<step?' done':''}"${i===step?' aria-current="step"':''}><span>${i<step?'✓':i+1}</span><b>${english?name:hiName}</b></li>`).join('')}
+  <section class="shell assessment-shell audit-wizard" aria-label="${htmlText("Assessment form")}">
+    <aside class="wizard-sidebar"><span class="eyebrow">${htmlText("Your progress")}</span><ol class="audit-wizard-steps">
+      ${assessmentSteps.map(([name],i)=>`<li class="wizard-nav-step${i===step?' current':''}${i<step?' done':''}"${i===step?' aria-current="step"':''}><span>${i<step?'✓':i+1}</span><b>${htmlText(name)}</b></li>`).join('')}
     </ol></aside>
     <form id="assessment-form" class="wizard-card">
-      <div class="wizard-progress"><span>${english?`Step ${step+1} of 7`:`चरण ${step+1} / 7`}</span></div>
-      <progress class="audit-progress" value="${step+1}" max="7" aria-label="${english?'Current step':'वर्तमान चरण'}"></progress>
-      <h2 tabindex="-1">${title}</h2><p class="wizard-subtitle">${description}</p>
-      <div class="wizard-fields">${assessmentFields(assessment.data,step,!english,states)}</div>
-      ${english&&step===5?`<p class="field-hint">${tracking}</p>`:''}<p id="wizard-feedback" role="status"></p>
-      <div class="wizard-footer">${step?`<button class="button button-outline" type="button" data-prev>← ${english?'Back':'वापस'}</button>`:'<span></span>'}
-        <button class="button button-dark" type="submit">${step===6?(english?'Send my enquiry':'पूछताछ भेजें'):(english?'Continue':'आगे बढ़ें')} <span aria-hidden="true">→</span></button></div>
+      <div class="wizard-progress"><span>${htmlText('Step {step} of {total}',{step:step+1,total:7})}</span></div>
+      <progress class="audit-progress" value="${step+1}" max="7" aria-label="${htmlText("Current step")}"></progress>
+      <h2 tabindex="-1">${htmlText(title)}</h2><p class="wizard-subtitle">${htmlText(description)}</p>
+      <div class="wizard-fields">${assessmentFields(assessment.data,step,states)}</div>
+      ${step===5?`<p class="field-hint">${tracking}</p>`:''}<p id="wizard-feedback" role="status"></p>
+      <div class="wizard-footer">${step?`<button class="button button-outline" type="button" data-prev><span aria-hidden="true">←</span> ${htmlText('Back')}</button>`:'<span></span>'}
+        <button class="button button-dark" type="submit">${htmlText(step===6?'Send my enquiry':'Continue')} <span aria-hidden="true">→</span></button></div>
     </form>
   </section>
-  ${step===0?`<div class="shell intake-eligibility" id="assessment-eligibility">${eligibilityRules(!english)}</div>`:''}
-  ${english&&step===0?`<details class="shell audit-practice"><summary>Try the practice walkthrough</summary>${LandownerJourney()}</details>`:''}</main>`;
+  ${step===0?`<div class="shell intake-eligibility" id="assessment-eligibility">${eligibilityRules()}</div>`:''}
+  ${step===0?`<details class="shell audit-practice"><summary>${htmlText("Try the practice walkthrough")}</summary>${LandownerJourney()}</details>`:''}</main>`;
+}
+function assessmentReceiptPage({reference,signedIn}) {
+  return `<main><section class="success-page shell"><span class="success-icon" aria-hidden="true">✓</span><h1>${htmlText("Enquiry received.")}</h1>
+    <p>${htmlText("The project team can now review the information you shared. Keep this reference if you need to follow up.")}</p>
+    <div class="reference-card"><span>${htmlText("Your enquiry reference")}</span><b translate="no"><bdi>${esc(reference)}</bdi></b></div>
+    <div class="audit-receipt-actions">${signedIn?btn('/dashboard','Open your workspace'):btn('/process','See what happens next')}${link(`/contact?reference=${encodeURIComponent(reference)}`,htmlText('Ask about this enquiry ↗'),'exp-text-link')}</div>
+    ${signedIn?'':`<p>${htmlText("To track a future enquiry in the workspace, sign in before submitting it.")}</p>`}</section></main>`;
 }
 function renderWizardStep() {
   render();
@@ -318,32 +324,32 @@ function renderWizardStep() {
 }
 function loginPage() {
   let contents;
-  if(recoveryToken) contents=`<p>Choose a new password for your account.</p><form id="password-reset-form">
+  if(recoveryToken) contents=`<p>${htmlText("Choose a new password for your account.")}</p><form id="password-reset-form">
     ${field('password','New password','password',true,'minlength="8" autocomplete="new-password"')}
     ${field('confirm','Confirm new password','password',true,'minlength="8" autocomplete="new-password"')}
-    <button class="button button-dark" type="submit">Save new password</button><p id="auth-feedback" role="status"></p></form>`;
-  else if(auth?.access_token) contents=`<p>Your project workspace is ready.</p>${btn('/dashboard','View your applications')}`;
-  else contents=`<p>Sign in to track assessments submitted under your account, read updates and upload requested documents.</p>
-    <div class="auth-tabs" role="group" aria-label="Account option"><button type="button" data-auth-tab="signin" aria-pressed="false">Sign in</button><button type="button" data-auth-tab="signup" aria-pressed="false">Create account</button></div>
+    <button class="button button-dark" type="submit">${htmlText("Save new password")}</button><p id="auth-feedback" role="status"></p></form>`;
+  else if(auth?.access_token) contents=`<p>${htmlText("Your project workspace is ready.")}</p>${btn('/dashboard','View your applications')}`;
+  else contents=`<p>${htmlText("Sign in to track assessments submitted under your account, read updates and upload requested documents.")}</p>
+    <div class="auth-tabs" role="group" aria-label="${htmlText("Account option")}"><button type="button" data-auth-tab="signin" aria-pressed="false">${htmlText("Sign in")}</button><button type="button" data-auth-tab="signup" aria-pressed="false">${htmlText("Create account")}</button></div>
     <form id="auth-form">${field('email','Email address','email',true,`autocomplete="email" value="${esc(loginEmail)}"`)}${field('password','Password','password',true,'minlength="8" autocomplete="current-password"')}
-    <button class="button button-dark auth-submit" type="submit">Sign in</button><button type="button" class="text-button" data-reset>Forgot your password?</button><p id="auth-feedback" role="status">${esc(loginNotice)}</p></form>`;
+    <button class="button button-dark auth-submit" type="submit">${htmlText("Sign in")}</button><button type="button" class="text-button" data-reset>${htmlText("Forgot your password?")}</button><p id="auth-feedback" role="status">${esc(loginNotice)}</p></form>`;
   return `<main><section class="auth-shell shell audit-auth"><div class="auth-card"><h1>${recoveryToken?'Reset your password':'Your project account'}</h1>${contents}</div>
-    <aside class="auth-aside"><h2>What you can do here</h2><ul><li>Track your application’s current status</li><li>Read updates and document requests</li><li>Upload files privately</li></ul><p>To attach a new assessment to your account, sign in before you send it.</p></aside></section></main>`;
+    <aside class="auth-aside"><h2>${htmlText("What you can do here")}</h2><ul><li>${htmlText("Track your application’s current status")}</li><li>${htmlText("Read updates and document requests")}</li><li>${htmlText("Upload files privately")}</li></ul><p>${htmlText("To attach a new assessment to your account, sign in before you send it.")}</p></aside></section></main>`;
 }
 function dashboardPage(admin = false) {
   return workspacePage({admin,auth,configured:Boolean(supaUrl&&supaKey)});
 }
 function directContact() {
   return `<aside class="contact-aside">
-    <h2>Contact SegueIT</h2>
+    <h2>${htmlText("Contact SegueIT")}</h2>
     ${contactEmailLink('contact-channel')}
     ${contactRegions.map(({name,phones,offices}) => `<section class="contact-region">
-      <h3>${esc(name)}</h3>
+      <h3>${htmlText(name)}</h3>
       <div class="contact-numbers">${phones.map(({number,label})=>`<a class="contact-channel" href="tel:${esc(number)}">${esc(label)}</a>`).join('')}</div>
-      <address>${offices.map(office=>`<p>${esc(office)}</p>`).join('')}</address>
+      <address translate="no">${offices.map(office=>`<p>${esc(office)}</p>`).join('')}</address>
     </section>`).join('')}
     ${socialContactLinks()}
-    ${whatsappNumber?`<a class="button button-outline" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(whatsappNumber)}">Message us on WhatsApp ↗</a>`:''}
+    ${whatsappNumber?`<a class="button button-outline" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(whatsappNumber)}">${htmlText("Message us on WhatsApp ↗")}</a>`:''}
   </aside>`;
 }
 
@@ -351,27 +357,27 @@ function contactPage() {
   const ref=new URLSearchParams(location.search).get('reference');
   const context=/^SCC-[A-Z0-9-]{4,30}$/.test(ref||'')?esc(ref):'';
   return `<main>
-    <section class="page-hero shell"><h1>Contact Us</h1><p>Ask about starting a carbon project, buying credits or working with Segue. If you’re following up on an assessment or document request, include your reference number.</p></section>
+    <section class="page-hero shell"><h1>${htmlText("Contact Us")}</h1><p>${htmlText("Ask about starting a carbon project, buying credits or working with Segue. If you’re following up on an assessment or document request, include your reference number.")}</p></section>
     <section class="section shell contact-layout">
       <form id="contact-form" class="contact-form">
         ${field('name','Your name','text',true,'autocomplete="name" maxlength="180"')}
         ${field('email','Email address','email',true,'autocomplete="email" maxlength="240"')}
         ${selectField('topic','What is this about?',['My land or project','Buyer enquiry','Partnership','General question','Privacy request'],true)}
-        ${context?`<p class="audit-contact-reference">Enquiry reference <strong>${context}</strong></p><input type="hidden" name="reference" value="${context}">`:''}
+        ${context?`<p class="audit-contact-reference">${htmlText("Enquiry reference")} <strong>${context}</strong></p><input type="hidden" name="reference" value="${context}">`:''}
         ${areaField('message','How can we help?',true,'maxlength="2500"')}
         <div class="honeypot" aria-hidden="true">${field('website','Leave blank','text',false,'tabindex="-1" autocomplete="off"')}</div>
-        <label class="consent"><input name="consent" type="checkbox" required><span>I consent to my information being used to respond, as described in the <a data-link href="/privacy">Privacy Policy</a>.</span></label>
-        <button class="button button-dark" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
+        <label class="consent"><input name="consent" type="checkbox" required><span>${htmlText("I consent to my information being used to respond, as described in the")} <a data-link href="/privacy">${htmlText("Privacy Policy")}</a>.</span></label>
+        <button class="button button-dark" type="submit">${htmlText("Send enquiry")} <span aria-hidden="true">↗</span></button>
         <p id="contact-feedback" role="status"></p>
-        ${emailTo?`<p class="contact-email-fallback">You can also email ${contactEmailLink()} directly.</p>`:''}
+        ${emailTo?`<p class="contact-email-fallback">${htmlText("You can also email")} ${contactEmailLink()} ${htmlText("directly.")}</p>`:''}
       </form>
       ${directContact()}
     </section>
   </main>`;
 }
-const legal=(kind)=>({privacy:`<h2>Information we collect</h2><p>When you submit an assessment or enquiry, we collect the contact, location and project information you choose to share, plus a reference number and operational timestamps. Please do not submit government ID numbers, bank details or sensitive personal data in free-text fields.</p><h2>Why we use it</h2><p>We use your information to respond to your request, conduct a preliminary screening, coordinate project discussions you ask for and maintain security and audit records. We do not sell your personal data or publish your documents.</p><h2>Who may receive it</h2><p>We may share relevant project details with a technical partner only for a purpose we explain and with your permission. We do not share private buyer contacts or project documents publicly.</p><h2>Storage and choices</h2><p>When configured, assessment records are stored in a private Supabase database. Account documents use private storage with access controls. You can ask to access, correct or delete information by contacting us. Legal and record-retention requirements may apply.</p><h2>Security and contact</h2><p>We use access controls and secure connections. No online system can promise absolute security. For a privacy request, contact <a href="mailto:${esc(emailTo)}">${esc(emailTo)}</a>.</p><p>This draft describes intended platform practices and should be reviewed by Indian privacy counsel before public launch. Data protection obligations depend on applicable law and processing context.</p>`,terms:`<h2>What the platform does</h2><p>SegueCarbonCredits provides information, preliminary screening and facilitation. It is not a carbon credit issuer, government authority, registry, legal adviser or independent validator.</p><h2>No eligibility or earnings promise</h2><p>Submitting an enquiry or using the calculator does not confirm that a project qualifies, will be registered, will generate credits, attract a buyer or produce revenue.</p><h2>Partners and agreements</h2><p>Technical studies, project development, validation, verification, registry and buyer transactions may involve separate providers and contracts. Scope, responsibilities, data sharing, fees and commissions must be agreed in writing before work begins.</p><h2>Your responsibilities</h2><p>Provide information you are authorized to share. Confirm land, asset and stakeholder rights before project work. Do not rely on website content as legal, financial, tax or investment advice.</p><h2>Updates and contact</h2><p>We may update educational content as sources change. If you have a question about these terms, contact <a href="mailto:${esc(emailTo)}">${esc(emailTo)}</a>.</p><p>These draft terms are not a substitute for review by qualified Indian counsel before launch.</p>`,disclaimer:`<h2>Independent facilitator</h2><p>SegueCarbonCredits is an independent intermediary and facilitation partner. We are not operated by, endorsed by or affiliated with the Government of India, BEE, a registry or a carbon-credit programme.</p><h2>Preliminary information only</h2><p>Educational pages describe general concepts. The calculator requires your own credit-volume, price and cost assumptions. Its arithmetic is not an eligibility decision, verified inventory, market quotation, offer or financial forecast.</p><h2>Costs and commissions</h2><p>Technical studies, project development, validation, verification, registry, monitoring and transaction charges may apply. Brokerage fees or commissions will be disclosed in a separate written engagement. Third-party rates and market prices can change.</p><h2>Project outcomes</h2><p>Only the applicable programme can determine project eligibility and issue credits, after its procedures and verification requirements. A project may be delayed, rejected, produce fewer credits than expected or fail to find a buyer. Rights, benefit sharing and environmental and social safeguards require project-specific review.</p><h2>Dynamic regulatory information</h2><p>The India framework page links to official sources and shows a review date. Always confirm the latest government procedures and approved methodology before making decisions.</p><h2>Professional advice</h2><p>Obtain independent legal, financial, tax, technical and environmental advice for your circumstances. Website content is not a substitute.</p>`})[kind];
-function legalPage(type){const title={privacy:'Privacy policy',terms:'Terms of use',disclaimer:'Service and estimate disclaimer'}[type];return `<main><section class="page-hero shell"><h1>${title}</h1><p>This information is pending legal review.</p></section><article class="legal-body shell">${legal(type)}</article></main>`;}
-function notFound(){return `<main><section class="empty-workspace shell"><h1>Page not found</h1><p>The address may have changed. Return to the homepage or contact the team for help finding it.</p><div class="audit-receipt-actions">${btn('/','Return to the homepage')}${link('/contact','Contact our team','exp-text-link')}</div></section></main>`;}
+const legal=(kind)=>({privacy:`<h2>${htmlText("Information we collect")}</h2><p>${htmlText("When you submit an assessment or enquiry, we collect the contact, location and project information you choose to share, plus a reference number and operational timestamps. Please do not submit government ID numbers, bank details or sensitive personal data in free-text fields.")}</p><h2>${htmlText("Why we use it")}</h2><p>${htmlText("We use your information to respond to your request, conduct a preliminary screening, coordinate project discussions you ask for and maintain security and audit records. We do not sell your personal data or publish your documents.")}</p><h2>${htmlText("Who may receive it")}</h2><p>${htmlText("We may share relevant project details with a technical partner only for a purpose we explain and with your permission. We do not share private buyer contacts or project documents publicly.")}</p><h2>${htmlText("Storage and choices")}</h2><p>${htmlText("When configured, assessment records are stored in a private Supabase database. Account documents use private storage with access controls. You can ask to access, correct or delete information by contacting us. Legal and record-retention requirements may apply.")}</p><h2>${htmlText("Security and contact")}</h2><p>${htmlText("We use access controls and secure connections. No online system can promise absolute security. For a privacy request, contact")} <a href="mailto:${esc(emailTo)}">${esc(emailTo)}</a>.</p><p>${htmlText("This draft describes intended platform practices and should be reviewed by Indian privacy counsel before public launch. Data protection obligations depend on applicable law and processing context.")}</p>`,terms:`<h2>${htmlText("What the platform does")}</h2><p>${htmlText("SegueCarbonCredits provides information, preliminary screening and facilitation. It is not a carbon credit issuer, government authority, registry, legal adviser or independent validator.")}</p><h2>${htmlText("No eligibility or earnings promise")}</h2><p>${htmlText("Submitting an enquiry or using the calculator does not confirm that a project qualifies, will be registered, will generate credits, attract a buyer or produce revenue.")}</p><h2>${htmlText("Partners and agreements")}</h2><p>${htmlText("Technical studies, project development, validation, verification, registry and buyer transactions may involve separate providers and contracts. Scope, responsibilities, data sharing, fees and commissions must be agreed in writing before work begins.")}</p><h2>${htmlText("Your responsibilities")}</h2><p>${htmlText("Provide information you are authorized to share. Confirm land, asset and stakeholder rights before project work. Do not rely on website content as legal, financial, tax or investment advice.")}</p><h2>${htmlText("Updates and contact")}</h2><p>${htmlText("We may update educational content as sources change. If you have a question about these terms, contact")} <a href="mailto:${esc(emailTo)}">${esc(emailTo)}</a>.</p><p>${htmlText("These draft terms are not a substitute for review by qualified Indian counsel before launch.")}</p>`,disclaimer:`<h2>${htmlText("Independent facilitator")}</h2><p>${htmlText("SegueCarbonCredits is an independent intermediary and facilitation partner. We are not operated by, endorsed by or affiliated with the Government of India, BEE, a registry or a carbon-credit programme.")}</p><h2>${htmlText("Preliminary information only")}</h2><p>${htmlText("Educational pages describe general concepts. The calculator requires your own credit-volume, price and cost assumptions. Its arithmetic is not an eligibility decision, verified inventory, market quotation, offer or financial forecast.")}</p><h2>${htmlText("Costs and commissions")}</h2><p>${htmlText("Technical studies, project development, validation, verification, registry, monitoring and transaction charges may apply. Brokerage fees or commissions will be disclosed in a separate written engagement. Third-party rates and market prices can change.")}</p><h2>${htmlText("Project outcomes")}</h2><p>${htmlText("Only the applicable programme can determine project eligibility and issue credits, after its procedures and verification requirements. A project may be delayed, rejected, produce fewer credits than expected or fail to find a buyer. Rights, benefit sharing and environmental and social safeguards require project-specific review.")}</p><h2>${htmlText("Dynamic regulatory information")}</h2><p>${htmlText("The India framework page links to official sources and shows a review date. Always confirm the latest government procedures and approved methodology before making decisions.")}</p><h2>${htmlText("Professional advice")}</h2><p>${htmlText("Obtain independent legal, financial, tax, technical and environmental advice for your circumstances. Website content is not a substitute.")}</p>`})[kind];
+function legalPage(type){const title={privacy:'Privacy policy',terms:'Terms of use',disclaimer:'Service and estimate disclaimer'}[type];return `<main><section class="page-hero shell"><h1>${title}</h1><p>${htmlText("This information is pending legal review.")}</p></section><article class="legal-body shell">${legal(type)}</article></main>`;}
+function notFound(){return `<main><section class="empty-workspace shell"><h1>${htmlText("Page not found")}</h1><p>${htmlText("The address may have changed. Return to the homepage or contact the team for help finding it.")}</p><div class="audit-receipt-actions">${btn('/','Return to the homepage')}${link('/contact','Contact our team','exp-text-link')}</div></section></main>`;}
 function withExperience(page, visual, atEnd = false) {
   const markup = page().replace('<main>', '<main class="exp-route">');
   if (atEnd) return markup.replace('</main>', visual + '</main>');
@@ -402,9 +408,8 @@ let routeEvents, closeMobileNavigation;
 const siteOrigin = $('meta[name="scc-site-origin"]')?.content;
 
 function syncPageMetadata(path) {
-  const {title,description,noindex}=pageMetadata(path);
-  const activeTitle=locale==='hi'&&path==='/'?'डिजिटल MRV और समूह कार्बन परियोजनाएँ · SegueCarbonCredits':title;
-  document.title=activeTitle;
+  const {title,description,noindex}=pageMetadata(path,t);
+  document.title=title;
   const update=(key,value,attr='name')=>{
     let tag=$(`meta[${attr}="${key}"]`);
     if(!value) {tag?.remove();return;}
@@ -416,7 +421,7 @@ function syncPageMetadata(path) {
     tag.content=value;
   };
   update('description',description);
-  update('og:title',activeTitle,'property');
+  update('og:title',title,'property');
   update('og:description',description,'property');
   update('robots',noindex?'noindex':'');
   const publicUrl=siteOrigin&&!noindex?new URL(path,siteOrigin).href:'';
@@ -431,7 +436,7 @@ function syncPageMetadata(path) {
   } else canonical?.remove();
   update('og:url',publicUrl,'property');
   update('og:image',publicUrl?new URL(socialImage,siteOrigin).href:'','property');
-  update('og:image:alt',publicUrl?socialImageAlt:'','property');
+  update('og:image:alt',publicUrl?t(socialImageAlt):'','property');
   update('og:image:width',publicUrl?'1600':'','property');
   update('og:image:height',publicUrl?'899':'','property');
 }
@@ -444,13 +449,15 @@ function render() {
     path = '/contact';
     history.replaceState(history.state,'',path);
   }
+  if (path !== '/assessment') assessmentReceipt = undefined;
   const view = Object.hasOwn(routes,path) ? routes[path] : notFound;
-  document.documentElement.lang = locale === 'hi' && ['/','/assessment'].includes(path) ? 'hi' : 'en';
   syncPageMetadata(path);
-  $('#app').innerHTML = header() + view() + footer();
+  const app = $('#app');
+  app.innerHTML = header() + view() + footer();
+  observeView(app,routeEvents.signal);
   $('main').id='main-content';
   $('main').tabIndex=-1;
-  document.body.classList.toggle('wizard-open',path==='/assessment');
+  document.body.classList.toggle('wizard-open',path==='/assessment'&&!assessmentReceipt);
   bind();
   bindExperience($('#app'), projects, states, routeEvents.signal);
   if ($('#calc-form')) bindCalculator();
@@ -481,8 +488,9 @@ function bindEnquiryForm(form, submit) {
   form.addEventListener('submit',submit);
 }
 function bind() {
-  $('[data-language-toggle]')?.addEventListener('click',toggleLanguage);
+  bindLanguagePicker($('.language-picker'),changeLanguage,routeEvents.signal);
   closeMobileNavigation=bindMobileNavigation($('.menu-toggle'),$('#mobile-navigation'),routeEvents.signal);
+  bindFieldInfo($('#app'),routeEvents.signal);
   document.querySelectorAll('form:not(#calc-form)').forEach(enableInlineValidation);
   const assessmentForm=$('#assessment-form');
   const collectField=event=>{
@@ -530,7 +538,34 @@ function bind() {
   $('[data-reset]')?.addEventListener('click',resetPassword);
   $('[data-logout]')?.addEventListener('click',logout);
 }
-function toggleLanguage(){const values=[...document.forms].map(form=>({id:form.id,values:Object.fromEntries(new FormData(form).entries())}));locale=locale==='hi'?'en':'hi';localStorage.setItem('scc_locale',locale);render();for(const saved of values){const form=$(`#${CSS.escape(saved.id)}`);if(!form)continue;for(const [name,value] of Object.entries(saved.values)){const controls=[...form.querySelectorAll(`[name="${CSS.escape(name)}"]`)];for(const input of controls){if(input.type==='checkbox')input.checked=value==='on';else if(input.type==='radio')input.checked=input.value===value;else input.value=value;input.dispatchEvent(new Event(input.tagName==='SELECT'||input.type==='checkbox'||input.type==='radio'?'change':'input',{bubbles:true}));}}}if($('#calc-form'))$('#calc-form').dispatchEvent(new Event('input',{bubbles:true}));}
+async function changeLanguage(code) {
+  await setLanguage(code);
+  const forms = [...document.forms].filter(form => form.id).map(form => ({
+    id: form.id,
+    fields: [...form.elements].filter(field => field.name && field.type !== 'hidden').map(field => ({
+      name:field.name, type:field.type, value:field.value, checked:field.checked, files:field.files,
+    })),
+  }));
+  const disclosures = [...document.querySelectorAll('main details')].map(details => details.open);
+  const scroll = window.scrollY;
+  render();
+  for (const { id, fields } of forms) {
+    const form = document.getElementById(id);
+    if (!form) continue;
+    for (const saved of fields) {
+      const matches = [...form.elements].filter(field => field.name === saved.name && field.type === saved.type);
+      const field = saved.type === 'radio' ? matches.find(item => item.value === saved.value) : matches[0];
+      if (!field) continue;
+      if (saved.type === 'radio' || saved.type === 'checkbox') field.checked = saved.checked;
+      else if (saved.type === 'file') field.files = saved.files;
+      else field.value = saved.value;
+    }
+    form.dispatchEvent(new Event('input', { bubbles:true }));
+  }
+  document.querySelectorAll('main details').forEach((details,index) => { details.open = disclosures[index] ?? details.open; });
+  window.scrollTo({top:scroll,behavior:'instant'});
+  $('[data-language-toggle]')?.focus({preventScroll:true});
+}
 function bindCalculator() {
   const form = $('#calc-form');
   const read = name => form.elements.namedItem(name)?.value ?? '';
@@ -548,9 +583,11 @@ function bindCalculator() {
     const scale = result ? Math.max(result.gross,result.estimatedCosts,1) : 1;
     $('#cost-bar').style.width = `${result ? result.estimatedCosts/scale*100 : 0}%`;
     $('#proceeds-bar').style.width = `${result ? Math.max(0,result.net)/scale*100 : 0}%`;
-    $('.scenario-equation').textContent = result
-      ? `${new Intl.NumberFormat('en-IN').format(result.quantity)} credits × ${currency(result.assumedPrice)} − ${currency(result.estimatedCosts)}${result.net < 0 ? '. Assumed costs exceed gross value.' : ''}`
-      : 'Enter a valid estimated quantity and price. Add costs if known.';
+    const number = new Intl.NumberFormat(`${locale}-IN`);
+    const equation = result ? t('{quantity} credits × {price} − {costs}',{
+      quantity:number.format(result.quantity),price:currency(result.assumedPrice),costs:currency(result.estimatedCosts),
+    }) : t('Enter a valid estimated quantity and price. Add costs if known.');
+    $('.scenario-equation').textContent = result && result.net < 0 ? `${equation}. ${t('Assumed costs exceed gross value.')}` : equation;
     for (const button of presetButtons) {
       const preset = calculatorPresets.find(({id})=>id===button.dataset.calculatorPreset);
       button.setAttribute('aria-pressed',String(ready&&amounts.every(name=>read(name)!==''&&Number(read(name))===preset[name])));
@@ -564,7 +601,8 @@ function bindCalculator() {
     if (!area || !unit) normal.textContent = 'Area is optional. It is only used for unit conversion.';
     else {
       const sqm = areaToSquareMetres(area,unit,read('state'),undefined,read('district'));
-      normal.textContent = sqm === null ? 'A reviewed conversion is unavailable for this unit and location.' : `Approx. ${new Intl.NumberFormat('en-IN',{maximumFractionDigits:1}).format(sqm)} m². This is a unit conversion only.`;
+      normal.textContent = sqm === null ? t('A reviewed conversion is unavailable for this unit and location.')
+        : t('Approx. {area} m². This is a unit conversion only.',{area:new Intl.NumberFormat(`${locale}-IN`,{maximumFractionDigits:1}).format(sqm)});
     }
   };
   form.addEventListener('submit',event=>event.preventDefault());
@@ -630,20 +668,14 @@ async function submitWizard(event) {
   const signedIn=Boolean(auth?.access_token);
   // Keep the account requirement for retries after a rejected session.
   if(signedIn)assessment.requiresSignIn=true;
-  await submitForm(form,message,{label:locale==='hi'?'सुरक्षित रूप से भेजा जा रहा है…':'Sending your enquiry…'},async()=>{
+  await submitForm(form,message,{label:'Sending your enquiry…'},async()=>{
     if(assessment.requiresSignIn&&!auth?.access_token)throw new Error('Your sign-in expired. Sign in again before sending.');
     const result=await sendEnquiry('assessment',data,signedIn);
     if(!result.reference)throw new Error('We could not confirm your enquiry. Check your workspace before trying again.');
     assessment=newAssessment();
     if(!form.isConnected)return;
-    routeEvents.abort();
-    routeEvents=new AbortController();
-    $('#app').innerHTML=header()+`<main id="main-content" tabindex="-1"><section class="success-page shell"><span class="success-icon" aria-hidden="true">✓</span><h1>Enquiry received.</h1>
-      <p>The project team can now review the information you shared. Keep this reference if you need to follow up.</p>
-      <div class="reference-card"><span>Your enquiry reference</span><b>${esc(result.reference)}</b></div>
-      <div class="audit-receipt-actions">${signedIn?btn('/dashboard','Open your workspace'):btn('/process','See what happens next')}${link(`/contact?reference=${encodeURIComponent(result.reference)}`,'Ask about this enquiry ↗','exp-text-link')}</div>
-      ${signedIn?'':'<p>To track a future enquiry in the workspace, sign in before submitting it.</p>'}</section></main>`+footer();
-    bind();scrollToRouteTarget();
+    assessmentReceipt={reference:result.reference,signedIn};
+    render();scrollToRouteTarget();
     const heading=$('main h1');heading.tabIndex=-1;heading.focus({preventScroll:true});
   });
   if(message?.isConnected&&assessment.requiresSignIn&&!auth?.access_token) {
@@ -669,7 +701,7 @@ async function submitBuyerInquiry(event) {
     const result=await sendEnquiry('buyer-inquiry',collect(form),Boolean(auth?.access_token));
     if(!result.reference)throw new Error('We could not confirm your enquiry. Please try again.');
     form.reset();
-    return `Thanks. Your enquiry reference is ${result.reference}.`;
+    return t('Thanks. Your enquiry reference is {reference}.',{reference:result.reference});
   });
 }
 async function authCall(path,body,{method='POST',token=''}={}) {
@@ -681,7 +713,14 @@ async function authCall(path,body,{method='POST',token=''}={}) {
   });
   const data=await response.json().catch(()=>({}));
   if(!response.ok) {
-    const error=new Error(data.msg||data.message||data.error_description||'Account request failed. Please try again.');
+    const message = ({
+      invalid_credentials:'Invalid login credentials',
+      email_not_confirmed:'Confirm your email before signing in.',
+      validation_failed:'Enter an email address and password.',
+      over_request_rate_limit:'Too many attempts. Please wait and try again.',
+      over_email_send_rate_limit:'Too many attempts. Please wait and try again.',
+    })[data.error_code || data.code] || 'Account request failed. Please try again.';
+    const error=new Error(message);
     error.status=response.status;
     throw error;
   }
@@ -799,7 +838,7 @@ async function mountWorkspace(admin) {
     await loadWorkspace(root,{admin,account:auth.user,request,storage,loadOpsPane,navigate:go,params:new URLSearchParams(location.search)});
   } catch (error) {
     if(!root.isConnected)return;
-    root.innerHTML=`<div class="ws-message"><h2>Could not open workspace</h2><p>${esc(requestError(error))}</p>${retryButton('Retry workspace')}</div>`;
+    root.innerHTML=`<div class="ws-message"><h2>${htmlText("Could not open workspace")}</h2><p>${esc(requestError(error))}</p>${retryButton('Retry workspace')}</div>`;
     $('[data-retry]',root).addEventListener('click',()=>{
       root.innerHTML=loadingState('Loading your workspace…');
       mountWorkspace(admin);
@@ -809,27 +848,27 @@ async function mountWorkspace(admin) {
 
 function loadOpsPane(host, view) {
   if(view==='buyer-inquiries') {
-    host.innerHTML='<h2>Buyer enquiries</h2><div id="buyer-inquiry-list" class="record-list" role="region" aria-label="Buyer enquiries"></div>';
+    host.innerHTML=`<h2>${htmlText("Buyer enquiries")}</h2><div id="buyer-inquiry-list" class="record-list" role="region" aria-label="${htmlText("Buyer enquiries")}"></div>`;
     return loadBuyerInquiries();
   }
   if(view==='buyers') {
-    host.innerHTML=`<h2>Private buyer directory</h2><details class="audit-method-detail"><summary>Add a buyer record</summary><form id="buyer-manage-form" class="admin-inline-form">
+    host.innerHTML=`<h2>${htmlText("Private buyer directory")}</h2><details class="audit-method-detail"><summary>${htmlText("Add a buyer record")}</summary><form id="buyer-manage-form" class="admin-inline-form">
       ${field('organization_name','Organization name','text',true)}
       ${selectField('category','Buyer category',['Corporate buyer','Compliance entity','Project aggregator','Trader or intermediary','International organization','Other'],true)}
       ${field('contact_email','Private contact email','email')}${areaField('requirements','Buyer requirements',false)}
-      <label class="consent"><input type="checkbox" name="verified"><span>Mark as verified after due diligence. This record stays private.</span></label>
-      <button class="button button-dark" type="submit">Add buyer record</button><p id="buyer-manage-feedback" role="status"></p>
+      <label class="consent"><input type="checkbox" name="verified"><span>${htmlText("Mark as verified after due diligence. This record stays private.")}</span></label>
+      <button class="button button-dark" type="submit">${htmlText("Add buyer record")}</button><p id="buyer-manage-feedback" role="status"></p>
     </form></details><div id="buyer-record-list" class="record-list"></div>`;
     const form=host.querySelector('#buyer-manage-form');
     enableInlineValidation(form);
     form.addEventListener('submit',saveBuyerRecord);
     return loadBuyers();
   }
-  host.innerHTML=`<h2>Knowledge content</h2><details class="audit-method-detail"><summary>Add an article</summary><form id="article-manage-form" class="admin-inline-form">
+  host.innerHTML=`<h2>${htmlText("Knowledge content")}</h2><details class="audit-method-detail"><summary>${htmlText("Add an article")}</summary><form id="article-manage-form" class="admin-inline-form">
     ${field('title','Article title','text',true)}${field('slug','URL slug','text',true)}${field('summary','Short description','text',true)}
     ${areaField('body','Article content',true)}
-    <label class="consent"><input type="checkbox" name="published"><span>Publish this article to the knowledge hub.</span></label>
-    <button class="button button-dark" type="submit">Save article</button><p id="article-manage-feedback" role="status"></p>
+    <label class="consent"><input type="checkbox" name="published"><span>${htmlText("Publish this article to the knowledge hub.")}</span></label>
+    <button class="button button-dark" type="submit">${htmlText("Save article")}</button><p id="article-manage-feedback" role="status"></p>
   </form></details><div id="article-record-list" class="record-list"></div>`;
   const form=host.querySelector('#article-manage-form');
   enableInlineValidation(form);
@@ -862,16 +901,16 @@ function loadBuyerInquiries() {
   return loadOpsList($('#buyer-inquiry-list'),'buyer_inquiries?select=*&order=created_at.desc','buyer enquiries',row=>`
     <article class="record-card"><div class="record-top"><span>${esc(row.status)}</span><time datetime="${esc(row.created_at)}">${new Date(row.created_at).toLocaleDateString('en-IN')}</time></div>
     <h3>${esc([row.inquiry?.organization||'Buyer enquiry',row.inquiry?.buyer_type].filter(Boolean).join(' · '))}</h3><p>${esc([row.inquiry?.name,row.inquiry?.email].filter(Boolean).join(' · '))}</p>
-    <details><summary>View private requirements</summary><p>${esc(row.inquiry?.requirements||'No requirements recorded.')}</p></details></article>`,
-  `<p>No buyer enquiries have been received.</p>${btn('/buyers#buyer-inquiry-form','View the buyer enquiry form','button button-outline button-small')}`);
+    <details><summary>${htmlText("View private requirements")}</summary><p>${esc(row.inquiry?.requirements||'No requirements recorded.')}</p></details></article>`,
+  `<p>${htmlText("No buyer enquiries have been received.")}</p>${btn('/buyers#buyer-inquiry-form','View the buyer enquiry form','button button-outline button-small')}`);
 }
 
 function loadBuyers() {
   return loadOpsList($('#buyer-record-list'),'buyers?select=*&deleted_at=is.null&order=created_at.desc','buyer records',row=>`
     <article class="record-card"><div class="record-top"><span>${esc(row.category)}</span><span class="status-pill">${row.verified?'Admin verified':'Not yet verified'}</span></div>
     <h3>${esc(row.organization_name)}</h3><p>${esc(row.contact_details?.email||'Private contact not provided')}</p>
-    <details><summary>View internal requirements</summary><p>${esc(row.requirements?.notes||'No requirements recorded.')}</p></details></article>`,
-  '<p>No buyer records yet. Add an organization after due diligence.</p><button type="button" class="button button-dark button-small" data-open-list-form>Add a buyer record</button>','#buyer-manage-form');
+    <details><summary>${htmlText("View internal requirements")}</summary><p>${esc(row.requirements?.notes||'No requirements recorded.')}</p></details></article>`,
+  `<p>${htmlText("No buyer records yet. Add an organization after due diligence.")}</p><button type="button" class="button button-dark button-small" data-open-list-form>${htmlText("Add a buyer record")}</button>`,'#buyer-manage-form');
 }
 
 async function saveBuyerRecord(event) {
@@ -893,7 +932,7 @@ async function saveBuyerRecord(event) {
 function loadArticles() {
   return loadOpsList($('#article-record-list'),'articles?select=id,slug,title,status,updated_at&order=updated_at.desc','articles',row=>`
     <article class="record-card"><div class="record-top"><span>${esc(row.slug)}</span><span class="status-pill">${esc(row.status)}</span></div><h3>${esc(row.title)}</h3></article>`,
-  '<p>No articles have been created. Start a draft for the knowledge hub.</p><button type="button" class="button button-dark button-small" data-open-list-form>Add an article</button>','#article-manage-form');
+  `<p>${htmlText("No articles have been created. Start a draft for the knowledge hub.")}</p><button type="button" class="button button-dark button-small" data-open-list-form>${htmlText("Add an article")}</button>`,'#article-manage-form');
 }
 
 const articleSlug = value => value.toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'');
@@ -928,5 +967,6 @@ document.addEventListener('click', event => {
 window.addEventListener('popstate',()=>{relocateLegacySection();render();if(location.hash)requestAnimationFrame(scrollToRouteTarget);});
 captureRecovery();
 relocateLegacySection();
+await setLanguage(savedLanguage(),{persist:false}).catch(() => setLanguage('en',{persist:false}));
 render();
 if(location.hash)requestAnimationFrame(scrollToRouteTarget);
