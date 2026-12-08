@@ -74,8 +74,8 @@ export function AnimatedProcessDiagram() {
   `);
 }
 
-function projectPanel(projects, index) {
-  const {id,title,resource,image,alt,anchor} = explorerChoices[index];
+function projectDetail(projects, choice) {
+  const {id,title,resource,image,alt,anchor} = choice;
   const [, , description, risks, docs] = projects.find(project => project[0] === id);
   const intel = pathwayIntelligence[id];
   const priority=fastTrack.find(item=>item.id===id);
@@ -85,11 +85,16 @@ function projectPanel(projects, index) {
   const methodLinks=id==='11'?`${verifiedSource(PURO_BIOCHAR_URL,'Puro biochar')} · ${verifiedSource(VERRA_BIOCHAR_URL,'Verra biochar')} · ${verifiedSource(GOLD_BIOCHAR_URL,'Gold Standard PARC')}`
     : id==='12'?verifiedSource(PURO_ERW_URL,'Puro enhanced rock weathering')
     : verifiedSource(BEE_METHODS_URL,'Browse BEE’s methodology catalogue');
-  return `<figure class="exp-pathway-photo" id="${anchor}">
+  return `<section class="exp-wrap pathway-detail" id="${anchor}" data-pathway-detail>
+    <a class="exp-text-link pathway-back" data-link href="/opportunities#project-explorer"><span aria-hidden="true">←</span> ${htmlText("All pathways")}</a>
+    <header class="pathway-detail-heading">
+      <h1>${htmlText(priority?.title||title)}</h1><p>${htmlText(explanation)}</p>
+    </header>
+    <div class="pathway-detail-grid"><figure class="exp-pathway-photo">
       <img src="/public/pathways/${image}.jpg" width="960" height="640" decoding="async" alt="${htmlText(alt)}">
       <p data-pathway-photo-fallback hidden>${htmlText("Image unavailable.")} ${htmlText(alt)}.</p>
       <figcaption>${htmlText("Illustrative image")}</figcaption>
-    </figure><div class="exp-panel-copy"><h3>${htmlText(priority?.title||title)}</h3><p>${htmlText(explanation)}</p>
+    </figure><div class="pathway-detail-copy">
     <dl class="exp-detail-list"><div><dt>${htmlText("Indian application")}</dt><dd>${htmlText(intel.india)}</dd></div><div><dt>${htmlText("Resource")}</dt><dd>${htmlText(resource)}</dd></div>
     <div><dt>${htmlText("Eligibility to review")}</dt><dd>${htmlText(risks)}</dd></div><div><dt>${htmlText("Documents to gather")}</dt><dd>${htmlText(docs)}</dd></div></dl>
     <details class="audit-method-detail"><summary>${htmlText("Methodology, monitoring and risks")}</summary>
@@ -97,31 +102,50 @@ function projectPanel(projects, index) {
       <dl class="exp-detail-list">${[['Eligibility',intel.eligibility],['Baseline',intel.baseline],['Additionality',intel.additionality],['Monitoring',intel.monitoring],['Independent review',intel.verification],['Technical evidence',intel.technical],['Duration',intel.duration],['Co-benefits',intel.coBenefits],['Risk factors',intel.risks]].map(([label, text])=>`<div><dt>${htmlText(label)}</dt><dd>${htmlText(text)}</dd></div>`).join('')}</dl>
       ${methodLinks}
     </details>
-    ${action('/assessment','Share your project details')}</div>`;
+    ${action('/assessment','Share your project details')}</div></div></section>`;
 }
 
-export function ProjectExplorer(projects) {
-  const requested = typeof location === 'undefined' ? '' : location.hash.slice(1);
-  const selectedIndex=explorerChoices.findIndex(({anchor})=>anchor===requested);
-  const selected = selectedIndex===-1?explorerChoices.findIndex(({id})=>id===fastTrack[0].id):selectedIndex;
-  const choice=(index,label)=>`<button type="button" data-choice="${index}" aria-pressed="${index===selected}">${htmlText(label)}</button>`;
-  return `<section class="exp-wrap exp-section" id="project-explorer" data-exp-control="projects">
-    <header class="audit-page-intro"><h1>${htmlText("Explore project")} <em>${htmlText("pathways.")}</em></h1><p>${htmlText("Choose an activity to see relevant resources, documents and requirements. Eligibility depends on the applicable methodology and technical review.")}</p></header>
-    ${eligibilityRules()}
-    <div class="exp-explorer market-explorer">
-      <div class="market-choice-groups">
-        <section aria-labelledby="priority-pathways"><h2 id="priority-pathways">${htmlText("Fast-Track Green Assets")}</h2>
-          <p>${fastTrackTarget}</p>
-          <div class="exp-choices market-priority-choices" role="group" aria-label="${htmlText("Fast-track pathways")}">${fastTrack.map(item=>`
-            <div>${choice(explorerChoices.findIndex(({id})=>id===item.id),item.title)}<small translate="no">${item.method}</small></div>`).join('')}</div>
-        </section>
-        <section aria-labelledby="other-pathways"><h2 id="other-pathways">${htmlText("All Other Pathways (Longer Horizon / Specialized)")}</h2>
-          <p>${htmlText("Longer-horizon or specialized projects. Eligibility depends on the applicable programme and methodology.")}</p>
-          <div class="exp-choices" role="group" aria-label="${htmlText("Longer-horizon or specialized pathways")}">${explorerChoices.map(({id,title},index)=>fastTrack.some(item=>item.id===id)?'':choice(index,title)).join('')}</div>
-        </section>
-      </div>
-      <div class="exp-project-panel exp-panel" data-exp-panel>${projectPanel(projects,selected)}</div>
-    </div><p class="exp-sr" role="status" data-exp-status></p>
+const pathwayGroups = [
+  ['agriculture','Agriculture',['04','13','02']],
+  ['land-use','Land use',['01','reforestation','03']],
+  ['energy','Energy or industrial use',['05','08','07','09']],
+  ['waste','Waste management',['06','14']],
+  ['other','Other',['11','12','10']],
+];
+
+const pathwayTitle = choice => fastTrack.find(item=>item.id===choice.id)?.title || choice.title;
+const pathwayLink = choice => `/opportunities#${choice.anchor}`;
+
+export function ProjectExplorer(projects, requested = typeof location === 'undefined' ? '' : location.hash.slice(1)) {
+  const selected = explorerChoices.find(choice=>choice.anchor===requested);
+  if (selected) return projectDetail(projects,selected);
+  const choices = new Map(explorerChoices.map(choice=>[choice.anchor,choice]));
+  return `<section class="exp-wrap pathway-directory" id="project-explorer">
+    <header class="pathway-intro"><h1>${htmlText('Explore project')} <em>${htmlText('pathways.')}</em></h1>
+      <p>${htmlText('Choose an activity to see relevant resources, documents and requirements. Eligibility depends on the applicable methodology and technical review.')}</p></header>
+    <section aria-labelledby="priority-pathways" class="pathway-featured">
+      <div class="pathway-section-heading"><h2 id="priority-pathways">${htmlText('Fast-Track Green Assets')}</h2>
+        <a class="exp-text-link" href="#all-pathways">${htmlText('All pathways')} <span aria-hidden="true">↓</span></a></div>
+      <p>${htmlText(fastTrackTarget)}</p>
+      <div class="pathway-feature-grid">${fastTrack.map(item=>{
+        const choice = choices.get(item.id);
+        return `<article class="pathway-feature"><a data-link href="${pathwayLink(choice)}" aria-labelledby="featured-${item.id}">
+          <img src="/public/pathways/${choice.image}.jpg" width="960" height="640" loading="lazy" decoding="async" alt="">
+          <div class="pathway-feature-copy"><h3 id="featured-${item.id}">${htmlText(item.title)}</h3><p>${htmlText(item.detail)}</p>
+          <span class="pathway-card-action">${htmlText('Review requirements')} <span aria-hidden="true">↗</span></span></div></a></article>`;
+      }).join('')}</div>
+    </section>
+    <section id="all-pathways" class="pathway-catalog" aria-labelledby="all-pathways-title">
+      <h2 id="all-pathways-title">${htmlText('All pathways')}</h2>
+      <nav aria-label="${htmlText('Project category')}" class="pathway-jumps">${pathwayGroups.map(([id,label])=>`<a href="#pathways-${id}">${htmlText(label)}</a>`).join('')}</nav>
+      <div class="pathway-groups">${pathwayGroups.map(([id,label,anchors])=>`<section class="pathway-group" id="pathways-${id}">
+        <h3>${htmlText(label)}</h3><ul>${anchors.map(anchor=>{
+          const choice = choices.get(anchor);
+          return `<li><a href="${pathwayLink(choice)}" data-link><span><strong>${htmlText(pathwayTitle(choice))}</strong>
+            <small>${htmlText(choice.resource)}</small></span><span aria-hidden="true">↗</span></a></li>`;
+        }).join('')}</ul></section>`).join('')}</div>
+    </section>
+    <details class="pathway-rules"><summary>${htmlText('3 Key Eligibility Rules (Read Before Applying)')}</summary>${eligibilityRules({showHeading:false})}</details>
   </section>`;
 }
 
@@ -317,9 +341,8 @@ function bindPathwayPhoto(panel) {
   if (photo.complete&&!photo.naturalWidth) fallback();
 }
 
-function bindSelection(root, projects) {
+function bindSelection(root) {
   const panels = {
-    projects: [index => projectPanel(projects,index), explorerChoices.map(({id,title})=>fastTrack.find(item=>item.id===id)?.title||title)],
     measurement: [measurementPanel, measurementSteps.map(row=>row[0])],
     buyers: [index => `<div class="exp-panel-copy"><h3>${buyerRoles[index][0]}</h3><p>${buyerRoles[index][1]}</p></div>`,buyerRoles.map(row=>row[0])],
   };
@@ -327,16 +350,13 @@ function bindSelection(root, projects) {
   const param = {measurement:'step',buyers:'role'}[root.dataset.expControl];
   const buttons = [...root.querySelectorAll('[data-choice]')];
   const panel = root.querySelector('[data-exp-panel]');
-  bindPathwayPhoto(panel);
   const select = (index,writeUrl=false) => {
     buttons.forEach(item=>item.setAttribute('aria-pressed',String(Number(item.dataset.choice)===index)));
     panel.innerHTML = render(index);
-    bindPathwayPhoto(panel);
     root.querySelector('[data-exp-status]').textContent = labels[index];
     if (writeUrl) {
       const url=new URL(location.href);
-      if (param) url.searchParams.set(param,choiceKey(labels[index]));
-      else url.hash=explorerChoices[index].anchor;
+      url.searchParams.set(param,choiceKey(labels[index]));
       if (url.href!==location.href) history.pushState(history.state,'',url);
     }
     const board = root.querySelector('.exp-buyer-board');
@@ -392,7 +412,7 @@ function bindJourney(root, states) {
   render(false);
 }
 
-export function bindExperience(root, projects, states, signal) {
+export function bindExperience(root, states, signal) {
   const image=root.querySelector('[data-hero-image]');
   if (image) {
     const fallback=()=>{
@@ -403,7 +423,9 @@ export function bindExperience(root, projects, states, signal) {
     if (image.complete&&!image.naturalWidth) fallback();
   }
   root.querySelectorAll('[data-scroll-story]').forEach(element=>bindStory(element,signal));
-  root.querySelectorAll('[data-exp-control]').forEach(element=>bindSelection(element,projects));
+  const pathway = root.querySelector('[data-pathway-detail]');
+  if (pathway) bindPathwayPhoto(pathway);
+  root.querySelectorAll('[data-exp-control]').forEach(bindSelection);
   root.querySelectorAll('[data-india-map]').forEach(bindIndiaMap);
   root.querySelectorAll('[data-journey]').forEach(element=>bindJourney(element,states));
   if (typeof IntersectionObserver === 'undefined') return;

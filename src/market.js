@@ -37,12 +37,12 @@ export function tradingRules() {
   </section>`;
 }
 
-export function eligibilityRules() {
+export function eligibilityRules({showHeading = true} = {}) {
   const rules = [
     ['Additionality','Existing trees or plantations usually need an eligible new activity. Standard grid-connected rooftop solar typically does not qualify on its own. Check the method and evidence of an outcome beyond business as usual.'],
     ['Prior consideration','Record carbon-credit intent before installation or commissioning where the programme requires it. The OEM/EPC track helps plan the evidence early. Check the programme’s specific notice and start-date rules.'],
     ['Grouped scale','A standalone verification budget of ₹25L–₹80L is an illustrative planning range. Pooling 20–100+ similar assets can spread eligible audit costs. Actual group size, scope and quotes vary.'],
   ];
-  return `<aside class="market-callout market-eligibility"><h2>${htmlText("3 Key Eligibility Rules (Read Before Applying)")}</h2>
+  return `<aside class="market-callout market-eligibility">${showHeading?`<h2>${htmlText("3 Key Eligibility Rules (Read Before Applying)")}</h2>`:''}
     <ol>${rules.map(([title,copy])=>`<li><strong>${htmlText(title)}</strong><p>${htmlText(copy)}</p></li>`).join('')}</ol></aside>`;
 }

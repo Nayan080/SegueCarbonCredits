@@ -1,0 +1,97 @@
+.pathway-directory, .pathway-detail {
+  padding-block: clamp(26px, 4vw, 52px) clamp(40px, 7vw, 90px);
+  color: var(--ui-ink);
+}
+.pathway-intro, .pathway-detail-heading { max-width: 800px; margin-block-end: clamp(24px, 3vw, 34px); }
+.pathway-intro h1, .pathway-detail h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 4.7rem);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.pathway-intro h1 em { color: var(--ui-accent); }
+.pathway-intro p, .pathway-detail-heading p {
+  color: var(--ui-muted);
+  max-width: 65ch;
+  margin-block: 12px 0;
+  line-height: 1.6;
+}
+.pathway-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+}
+.pathway-section-heading h2, .pathway-catalog > h2 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 2.35rem);
+}
+.pathway-section-heading a, .pathway-back { display: inline-flex; align-items: center; min-height: 44px; gap: 7px; }
+.pathway-featured > p { max-width: 76ch; color: var(--ui-muted); margin-block: 4px 18px; line-height: 1.6; }
+.pathway-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pathway-feature {
+  min-width: 0;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+.pathway-feature > a {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+.pathway-feature img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 2.3 / 1;
+  object-fit: cover;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background: #e5ecdf;
+}
+.pathway-feature-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(14px, 2vw, 23px); }
+.pathway-feature h3, .pathway-group h3 { margin: 0; line-height: 1.3; font-size: 1.15rem; overflow-wrap: anywhere; }
+.pathway-feature p { margin: 8px 0 12px; color: var(--ui-muted); line-height: 1.55; }
+.pathway-card-action { margin-block-start: auto; padding-block-start: 10px; color: var(--ui-accent); font-weight: 700; }
+.pathway-feature a:hover, .pathway-group a:hover { background: #edf1e9; }
+.pathway-feature a:hover h3, .pathway-group a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.pathway-catalog { margin-block-start: clamp(32px, 6vw, 64px); border-block-start: 1px solid var(--ui-line); padding-block-start: 24px; }
+.pathway-jumps { display: flex; flex-wrap: wrap; gap: 7px; margin-block: 12px 18px; }
+.pathway-jumps a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--ui-line);
+  border-radius: 100px;
+  color: var(--ui-accent);
+  font-weight: 650;
+}
+.pathway-jumps a:hover { background: #e5ecdf; }
+.pathway-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.pathway-group { border: 1px solid var(--ui-line); border-radius: var(--ui-radius); background: var(--ui-surface); }
+.pathway-group h3 { padding: 16px; background: #e5ecdf; border-start-start-radius: inherit; border-start-end-radius: inherit; }
+.pathway-group ul { margin: 0; padding: 0; list-style: none; }
+.pathway-group li + li { border-block-start: 1px solid var(--ui-line); }
+.pathway-group a { display: flex; justify-content: space-between; gap: 16px; padding: 13px 16px; min-height: 54px; color: var(--ui-ink); }
+.pathway-group a span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.pathway-group a small { display: block; margin-block-start: 4px; color: var(--ui-muted); line-height: 1.45; }
+.pathway-rules { margin-block-start: 28px; border-block: 1px solid var(--ui-line); }
+.pathway-rules summary { cursor: pointer; min-height: 44px; padding-block: 14px; font-weight: 650; }
+.pathway-rules .market-eligibility { margin: 0 0 14px; }
+.pathway-detail-grid { display: grid; grid-template-columns: minmax(0,.86fr) minmax(0,1fr); align-items: start; gap: clamp(18px, 4vw, 52px); }
+.pathway-detail-copy { min-width: 0; overflow-wrap: anywhere; }
+.pathway-detail-copy .exp-detail-list { margin-block-start: 0; }
+.pathway-detail-copy .audit-method-detail ul { padding-inline-start: 1.25rem; }
+.pathway-back { margin-block-end: 8px; }
+.pathway-directory, .pathway-detail, .pathway-catalog, .pathway-group { scroll-margin-block-start: 100px; }
+[dir="rtl"] .pathway-back span { transform: scaleX(-1); }
+@media (max-width: 720px) {
+  .pathway-feature-grid, .pathway-groups, .pathway-detail-grid { grid-template-columns: minmax(0, 1fr); }
+  .pathway-feature img { aspect-ratio: 2.25 / 1; }
+}

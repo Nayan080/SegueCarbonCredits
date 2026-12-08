@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 
-const sources = ['fonts.css','styles.css','homepage.css','admin.css','experience.css','audit.css','i18n.css'];
+const sources = ['fonts.css','styles.css','homepage.css','admin.css','experience.css','audit.css','i18n.css','opportunities.css'];
 
 export async function readSiteCss() {
   const styles = await Promise.all(sources.map(name =>

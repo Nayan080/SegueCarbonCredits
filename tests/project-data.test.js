@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { explorerChoices } from '../src/experience-data.js';
+import { ProjectExplorer } from '../src/experience.js';
 import { areaToSquareMetres, indiaUnitConfig, pathwayIntelligence } from '../src/project-data.js';
 
 test('converts fixed Indian project area units without deriving carbon volume', () => {
@@ -37,4 +38,19 @@ test('every pathway has its own linked image, description and deep link', async 
     return createHash('sha256').update(file).digest('hex');
   }));
   assert.equal(new Set(hashes).size,15);
+});
+
+test('the pathway directory links every activity to its own detail view', () => {
+  const overview = ProjectExplorer([]);
+  const catalog = overview.split('id="all-pathways"')[1];
+  const listed = Array.from(catalog.matchAll(/href="\/opportunities#([^"]+)"/g),match=>match[1]);
+  assert.deepEqual(listed.sort(),explorerChoices.map(choice=>choice.anchor).sort());
+  const projects = explorerChoices.map(choice=>[choice.id,choice.title,'Overview','Screening','Documents']);
+  for (const choice of explorerChoices) {
+    const detail = ProjectExplorer(projects,choice.anchor);
+    assert.ok(detail.includes(`id="${choice.anchor}" data-pathway-detail`));
+    assert.ok(detail.includes(`/public/pathways/${choice.image}.jpg`));
+    assert.match(detail,/<details class="audit-method-detail">/);
+    assert.match(detail,/href="\/opportunities#project-explorer"/);
+  }
 });

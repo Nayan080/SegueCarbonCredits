@@ -385,7 +385,7 @@ function render() {
   $('main').tabIndex=-1;
   document.body.classList.toggle('wizard-open',path==='/assessment'&&!assessmentReceipt);
   bind();
-  bindExperience($('#app'), projects, states, routeEvents.signal);
+  bindExperience($('#app'), states, routeEvents.signal);
   if ($('#calc-form')) bindCalculator();
   if (path === '/learn') loadPublishedArticles();
   if (path === '/dashboard') mountWorkspace(false);
