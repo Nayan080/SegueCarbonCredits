@@ -13,6 +13,7 @@ import { ExperienceHome, AboutExperience, AnimatedProcessDiagram, CarbonLifecycl
 const config = window.SCC_CONFIG || {};
 let locale=localStorage.getItem('scc_locale')==='hi'?'hi':'en';
 const hindi={
+ 'Contact Us':'संपर्क करें',
  'Explore pathways':'अवसर देखें','Carbon credits 101':'कार्बन क्रेडिट समझें','How it works':'प्रक्रिया','India framework':'भारत का ढाँचा','For buyers':'खरीदारों के लिए','Sign in':'साइन इन','My workspace':'मेरा कार्यक्षेत्र','Check your potential':'अपनी संभावना जानें','Check your potential today':'आज ही अपनी संभावना जानें','Discover your carbon potential':'अपनी कार्बन संभावना जानें','Your land can be part of the carbon revolution.':'आपकी ज़मीन जलवायु के बेहतर भविष्य का हिस्सा बन सकती है।','Explore your potential':'अपनी संभावना जानें','Understand carbon credits':'कार्बन क्रेडिट समझें','NATURE, CLIMATE & COMMUNITIES':'जलवायु परियोजनाओं के लिए स्पष्ट मार्ग','Carbon Potential Assessment':'कार्बन संभावना का आकलन','Project Development Assistance':'परियोजना विकास में सहायता','Carbon Credit Buyer Connections':'कार्बन क्रेडिट खरीदारों से संपर्क','Start with what you know.':'जो जानकारी आपके पास है, वहीं से शुरू करें।','About you':'आपके बारे में','Where it is':'यह कहाँ है','What you own or manage':'आपके संसाधन','Land or asset details':'ज़मीन या संपत्ति की जानकारी','What you want to explore':'आप क्या जानना चाहते हैं','Additional information':'कुछ और जानकारी','Review & send':'देखें और भेजें','Your full name':'आपका पूरा नाम','Mobile number':'मोबाइल नंबर','Email address':'ईमेल पता','You are applying as':'आप किस रूप में आवेदन कर रहे हैं','Country':'देश','State or union territory':'राज्य या केंद्र शासित प्रदेश','District':'ज़िला','Village or city':'गाँव या शहर','Approximate location (optional)':'लगभग स्थान (वैकल्पिक)','Select a resource':'अपना संसाधन चुनें','Agricultural land':'खेती की ज़मीन','Unused land':'अनुपयोगी ज़मीन','Forest or plantation':'जंगल या वृक्षारोपण','Mangrove or coastal area':'मैंग्रोव या तटीय क्षेत्र','Renewable energy installation':'नवीकरणीय ऊर्जा संयंत्र','Biogas plant':'बायोगैस संयंत्र','Waste management facility':'कचरा प्रबंधन सुविधा','Industrial facility':'औद्योगिक सुविधा','Other resource':'अन्य संसाधन','How do you have rights to it?':'आपके पास इसका कौन सा अधिकार है?','Approximate land area':'ज़मीन का अनुमानित क्षेत्रफल','Unit':'इकाई','Acre':'एकड़','Hectare':'हेक्टेयर','Bigha':'बीघा','Square metre':'वर्ग मीटर','Current land use':'ज़मीन का मौजूदा उपयोग','Land or asset documents available?':'क्या ज़मीन या संपत्ति के कागज़ उपलब्ध हैं?','Already in another carbon project?':'क्या यह किसी दूसरी कार्बन परियोजना में है?','What would you like to explore?':'आप किस बारे में जानना चाहते हैं?','Tree planting / restoration':'पेड़ लगाना / पुनर्स्थापन','Agroforestry':'कृषि-वानिकी','Soil carbon':'मृदा कार्बन','Biogas / methane recovery':'बायोगैस / मीथेन पुनर्प्राप्ति','Renewable energy':'नवीकरणीय ऊर्जा','Waste management':'कचरा प्रबंधन','Industrial emission reduction':'औद्योगिक उत्सर्जन में कमी','Green hydrogen':'हरित हाइड्रोजन','Not sure — help me identify an opportunity':'पता नहीं — अवसर पहचानने में मदद करें','Anything else we should know?':'क्या आप कुछ और बताना चाहेंगे?','Send my enquiry':'अपनी जानकारी भेजें','Continue':'आगे बढ़ें','Back':'पीछे','Project pathways':'परियोजना के रास्ते','Start a preliminary assessment':'शुरुआती आकलन शुरू करें','Explore project pathways':'परियोजना के रास्ते देखें','Open the scenario calculator':'अनुमान कैलकुलेटर खोलें','Request a project assessment':'परियोजना का आकलन माँगें','YOUR JOURNEY':'आपकी प्रक्रिया','STEP':'चरण','Choose one':'चुनें','full name':'पूरा नाम','phone':'फ़ोन','email':'ईमेल','applicant type':'आवेदक का प्रकार','country':'देश','state':'राज्य','district':'ज़िला','village':'गाँव या शहर','resource':'संसाधन','ownership':'स्वामित्व','area':'क्षेत्रफल','unit':'इकाई','land use':'ज़मीन का उपयोग','interest':'रुचि','capacity':'क्षमता','notes':'अन्य जानकारी','Individual':'व्यक्ति','Farmer':'किसान','Business':'व्यवसाय','Cooperative':'सहकारी संस्था','Organization':'संस्था','Owner':'मालिक','Leaseholder':'पट्टेदार','Community or collective rights':'सामुदायिक या सामूहिक अधिकार','Authorized representative':'अधिकृत प्रतिनिधि','Yes':'हाँ','No':'नहीं','Not sure':'पता नहीं','Partly':'कुछ हद तक','Not currently':'अभी नहीं','Agriculture':'खेती','Unused or fallow':'अनुपयोगी या परती','Forest or plantation':'जंगल या बाग़ान','Coastal or mangrove':'तटीय या मैंग्रोव','Energy or industrial use':'ऊर्जा या औद्योगिक उपयोग','Other':'अन्य'
 };
 const tr=(value)=>locale==='hi'?(hindi[value]||value):value;
@@ -115,14 +116,17 @@ const arrow='↗';
 function header() {
   const navigation = [['/opportunities','Explore pathways'],['/learn','Carbon credits 101'],['/process','How it works'],['/about','About'],['/buyers','For buyers']]
     .map(([path,name])=>`<a data-link href="${path}"${pagePath(location.pathname)===path?' aria-current="page"':''}>${tr(name)}</a>`).join('');
-  const account = auth?.access_token ? link('/dashboard',tr('My workspace'),'nav-login') : link('/login',tr('Sign in'),'nav-login');
+  const contactCurrent = pagePath(location.pathname)==='/contact' ? ' aria-current="page"' : '';
+  const navAction = auth?.access_token
+    ? link('/dashboard',tr('My workspace'),'nav-login')
+    : `<a class="nav-login" href="/contact" data-link${contactCurrent}>${tr('Contact Us')}</a>`;
   return `<a class="skip-main" href="#main-content">Skip to main content</a>
     <div class="announcement">${locale==='hi'?'कार्बन बाज़ार की आसान शुरुआत':'Carbon project guidance for India'}
       <button type="button" data-language-toggle lang="en" aria-label="Switch to ${locale==='hi'?'English':'Hindi'}">${locale==='hi'?'English':'Hindi'}</button></div>
     <header class="site-header"><a href="/" data-link class="brand" aria-label="SegueCarbonCredits homepage"><span class="brand-mark" aria-hidden="true">S</span><span>segue<span class="brand-light">carboncredits</span></span></a>
       <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation" aria-haspopup="dialog">☰</button>
       <nav class="nav-links" aria-label="Main navigation">${navigation}</nav>
-      <div class="nav-actions">${account}
+      <div class="nav-actions">${navAction}
         <a href="/assessment" data-link class="button button-dark button-small nav-assessment">
           <span class="nav-assessment-full">${tr('Check your potential')}</span>
           <span class="nav-assessment-compact">${locale==='hi'?'आकलन':'Assess'}</span>
@@ -132,7 +136,7 @@ function header() {
     </header>
     <dialog class="mobile-navigation" id="mobile-navigation" aria-labelledby="mobile-navigation-title">
       <div class="mobile-navigation-panel"><div class="mobile-navigation-title"><h2 id="mobile-navigation-title">Menu</h2><button type="button" class="text-button" data-menu-close autofocus aria-label="Close navigation">×</button></div>
-      <nav aria-label="Main navigation">${navigation}${account}</nav></div>
+      <nav aria-label="Main navigation">${navigation}${navAction}</nav></div>
     </dialog>`;
 }
 function contactEmailLink(className = '') {
@@ -313,11 +317,8 @@ function renderWizardStep() {
   if(title.getBoundingClientRect().top<85||title.getBoundingClientRect().bottom>innerHeight)title.scrollIntoView({block:'center',behavior:'instant'});
 }
 function loginPage() {
-  const available=supaUrl&&supaKey;
   let contents;
-  if(!available) contents=`<p>Online accounts are currently unavailable. Contact the project team for help with your assessment, updates or document requests.</p>
-    <div class="account-contact-links">${contactEmailLink('button button-dark')}${link('/contact','View all contact options','exp-text-link')}</div>`;
-  else if(recoveryToken) contents=`<p>Choose a new password for your account.</p><form id="password-reset-form">
+  if(recoveryToken) contents=`<p>Choose a new password for your account.</p><form id="password-reset-form">
     ${field('password','New password','password',true,'minlength="8" autocomplete="new-password"')}
     ${field('confirm','Confirm new password','password',true,'minlength="8" autocomplete="new-password"')}
     <button class="button button-dark" type="submit">Save new password</button><p id="auth-feedback" role="status"></p></form>`;
@@ -326,11 +327,8 @@ function loginPage() {
     <div class="auth-tabs" role="group" aria-label="Account option"><button type="button" data-auth-tab="signin" aria-pressed="false">Sign in</button><button type="button" data-auth-tab="signup" aria-pressed="false">Create account</button></div>
     <form id="auth-form">${field('email','Email address','email',true,`autocomplete="email" value="${esc(loginEmail)}"`)}${field('password','Password','password',true,'minlength="8" autocomplete="current-password"')}
     <button class="button button-dark auth-submit" type="submit">Sign in</button><button type="button" class="text-button" data-reset>Forgot your password?</button><p id="auth-feedback" role="status">${esc(loginNotice)}</p></form>`;
-  const accountHelp=available
-    ? '<h2>What you can do here</h2><ul><li>Track your application’s current status</li><li>Read updates and document requests</li><li>Upload files privately</li></ul><p>To attach a new assessment to your account, sign in before you send it.</p>'
-    : '<h2>What to include</h2><ul><li>Your assessment reference, if you have one</li><li>The email address you used for the enquiry</li><li>A short summary of what you need help with</li></ul>';
   return `<main><section class="auth-shell shell audit-auth"><div class="auth-card"><h1>${recoveryToken?'Reset your password':'Your project account'}</h1>${contents}</div>
-    <aside class="auth-aside">${accountHelp}</aside></section></main>`;
+    <aside class="auth-aside"><h2>What you can do here</h2><ul><li>Track your application’s current status</li><li>Read updates and document requests</li><li>Upload files privately</li></ul><p>To attach a new assessment to your account, sign in before you send it.</p></aside></section></main>`;
 }
 function dashboardPage(admin = false) {
   return workspacePage({admin,auth,configured:Boolean(supaUrl&&supaKey)});
@@ -353,7 +351,7 @@ function contactPage() {
   const ref=new URLSearchParams(location.search).get('reference');
   const context=/^SCC-[A-Z0-9-]{4,30}$/.test(ref||'')?esc(ref):'';
   return `<main>
-    <section class="page-hero shell"><h1>Contact us</h1><p>Ask about project assessments, buyer enquiries, our services or how we handle your information.</p></section>
+    <section class="page-hero shell"><h1>Contact Us</h1><p>Ask about starting a carbon project, buying credits or working with Segue. If you’re following up on an assessment or document request, include your reference number.</p></section>
     <section class="section shell contact-layout">
       <form id="contact-form" class="contact-form">
         ${field('name','Your name','text',true,'autocomplete="name" maxlength="180"')}
@@ -365,6 +363,7 @@ function contactPage() {
         <label class="consent"><input name="consent" type="checkbox" required><span>I consent to my information being used to respond, as described in the <a data-link href="/privacy">Privacy Policy</a>.</span></label>
         <button class="button button-dark" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
         <p id="contact-feedback" role="status"></p>
+        ${emailTo?`<p class="contact-email-fallback">You can also email ${contactEmailLink()} directly.</p>`:''}
       </form>
       ${directContact()}
     </section>
@@ -440,7 +439,11 @@ function syncPageMetadata(path) {
 function render() {
   routeEvents?.abort();
   routeEvents = new AbortController();
-  const path = pagePath(location.pathname);
+  let path = pagePath(location.pathname);
+  if (path === '/login' && (!supaUrl || !supaKey)) {
+    path = '/contact';
+    history.replaceState(history.state,'',path);
+  }
   const view = Object.hasOwn(routes,path) ? routes[path] : notFound;
   document.documentElement.lang = locale === 'hi' && ['/','/assessment'].includes(path) ? 'hi' : 'en';
   syncPageMetadata(path);

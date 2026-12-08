@@ -118,6 +118,18 @@
 .page-hero h1 { font-size: clamp(42px,6vw,79px); }
 .service-list p, .buyer-copy p, .buyer-note li, .buyer-inquiry-section>div>p, .framework-cards p, .legal-body p, .contact-aside p { font-size: .97rem; line-height: 1.62; }
 .contact-form input, .contact-form select, .calculator-form input, .calculator-form select, .auth-card input { min-height: 44px; }
+.contact-form .consent { align-items: flex-start; gap: 10px; min-height: 44px; cursor: pointer; }
+.contact-form .consent input[type="checkbox"] {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 2px 0 0;
+  padding: 0;
+}
+.contact-email-fallback { display: none; }
+#contact-feedback.error + .contact-email-fallback { display: block; margin: 0; }
+.contact-email-fallback a { color: var(--ui-accent); text-decoration: underline; }
 .page-hero::after { display: none; }
 .exp-buyer-board { min-height: 260px; }
 .skip-main { position: absolute; top: 8px; left: 10px; translate: 0 -140%; z-index: 60; background: #fff; color: #173126; padding: 9px 12px; }
@@ -256,19 +268,18 @@ form :is(input,select,textarea)[aria-invalid="true"] { border-color: #922526; }
 }
 .auth-card > p a { color: var(--ui-accent); text-decoration: underline; }
 .button-outline { border-color: #6b7f70; }
-.account-contact-links, .contact-numbers, .contact-socials {
+.contact-numbers, .contact-socials {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 16px;
 }
-.account-contact-links { margin-top: 18px; }
 .contact-aside > h2 { margin-top: 0; }
 .contact-region { border-top: 1px solid var(--ui-line); padding-top: 12px; margin-top: 12px; }
 .contact-region h3 { font-size: 1rem; margin: 0; }
 .contact-region address { font-style: normal; }
 .contact-region p { margin: 0 0 8px; }
-.contact-socials a, .contact-channel, .account-contact-links .exp-text-link {
+.contact-socials a, .contact-channel {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
