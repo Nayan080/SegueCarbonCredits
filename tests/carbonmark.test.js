@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { chooseMarketData, marketSummary, normalizeProject } from '../src/carbonmark.js';
+import { chooseMarketData, marketSummary, normalizeProject, referenceExchangeRate } from '../src/carbonmark.js';
+import handler from '../api/carbonmark.js';
 import { projectState } from '../src/india-states.js';
 import { hasPage, pagePaths } from '../src/page-meta.js';
 import { stateStructuredData } from '../src/market-tools.js';
@@ -47,6 +48,38 @@ test('empty or failed live results retain the source date of the last available 
   assert.deepEqual(chooseMarketData(null,snapshot),{projects:snapshot.projects,fetchedAt:snapshot.lastSyncedAt,isFallback:true});
   assert.equal(chooseMarketData({projects:[]},snapshot).fetchedAt,'2026-01-01');
   assert.equal(chooseMarketData({projects:snapshot.projects,fetchedAt:'2026-02-01'},snapshot).isFallback,false);
+});
+
+test('serves both currencies by default and respects a configured exchange rate',async context=>{
+  const previous=process.env.USD_TO_INR;
+  context.after(()=>{
+    if(previous===undefined)delete process.env.USD_TO_INR;
+    else process.env.USD_TO_INR=previous;
+  });
+  context.mock.method(globalThis,'fetch',async url=>new Response(JSON.stringify(url.includes('/categories')
+    ? [{id:'Energy'}] : {items:[source],itemsCount:1})));
+  async function getSummary() {
+    let status,data;
+    const response={
+      writeHead(code){status=code;return this;},
+      end(content){data=JSON.parse(content);},
+    };
+    await handler({method:'GET',url:'/api/carbonmark'},response);
+    assert.equal(status,200);
+    return data;
+  }
+  delete process.env.USD_TO_INR;
+  const base=await getSummary();
+  assert.equal(base.source,'Carbonmark');
+  assert.equal(base.rate,84.5);
+  assert.equal(base.bands[0].inr.median,845);
+  assert.equal(base.topListings[0].priceINR,845);
+  assert.equal(referenceExchangeRate('invalid'),84.5);
+  assert.equal(referenceExchangeRate('0'),84.5);
+  process.env.USD_TO_INR='87.25';
+  const configured=await getSummary();
+  assert.equal(configured.rate,87.25);
+  assert.equal(configured.bands[0].inr.median,872.5);
 });
 
 test('state routes and structured data cover the 36 recognized states and territories',()=>{

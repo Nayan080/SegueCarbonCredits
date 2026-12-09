@@ -1,5 +1,5 @@
 import snapshot from '../data/carbonmark-india-snapshot.json' with {type:'json'};
-import { chooseMarketData, marketSummary, positive } from '../src/carbonmark.js';
+import { chooseMarketData, marketSummary, referenceExchangeRate } from '../src/carbonmark.js';
 import { fetchCategories, fetchIndiaProjects, findCarbonmarkProject } from '../lib/carbonmark-source.js';
 
 let cached;
@@ -22,12 +22,12 @@ export default async function handler(req,res) {
   const category=params.get('category')?.trim() || '';
   const key=params.get('project')?.trim().toUpperCase() || '';
   if (category.length>100 || (key && !/^(VCS|GS)-\d{1,12}$/.test(key))) {
-    return res.writeHead(400,{'Content-Type':'application/json'}).end(JSON.stringify({error:'Invalid filter'}));
+    return res.writeHead(400,{'Content-Type':'application/json'}).end(JSON.stringify({error:'Choose a valid category or enter a Verra or Gold Standard project ID.'}));
   }
   const [live,categories]=await Promise.all([indiaFeed(),fetchCategories().catch(()=>[])]);
   const cachedSnapshot=cached?.projects.length?{projects:cached.projects,lastSyncedAt:cached.fetchedAt}:snapshot;
   const data=chooseMarketData(live,cachedSnapshot);
-  const summary=marketSummary(data.projects,positive(process.env.USD_TO_INR),category,data.fetchedAt,data.isFallback);
+  const summary=marketSummary(data.projects,referenceExchangeRate(process.env.USD_TO_INR),category,data.fetchedAt,data.isFallback);
   if (key) {
     summary.project=data.projects.find(row=>row.key===key) || null;
     summary.lookupStatus=summary.project?(data.isFallback?'snapshot':'live'):'unavailable';

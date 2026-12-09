@@ -90,7 +90,7 @@ export function IndiaOpportunityMap({heading='h1'} = {}) {
       <div data-map-result>${result(null,'')}</div><p class="exp-sr" data-map-status role="status"></p>
     </div></div>
     <section class="market-section market-callout">
-      <h2>${htmlText("Target Pilot Aggregation Clusters (2026–2027 — Illustrative, Not Issued Projects)")}</h2>
+      <h2>${htmlText("Pilot regions for project development")}</h2>
       <p>${htmlText("These are target regions for outreach and screening. They do not represent active, verified, registered or issued projects.")}</p>
       <ul class="market-clusters">${pilotClusters.map(([region,focus])=>`<li><strong>${htmlText(region)}</strong><p>${htmlText(focus)}</p></li>`).join('')}</ul>
     </section>

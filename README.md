@@ -97,7 +97,7 @@ Regulatory content is dated **7 December 2026** and must be rechecked before rel
 - Legal pages are not counsel-approved. Regulatory lists and methodologies may change after review.
 ## Market data and offer verification
 
-Run `npm run sync:registry` to refresh the India snapshots from the public Carbonmark API. Configure `CARBONMARK_API_KEY` in the environment to use Carbonmark's authenticated endpoint. Set `USD_TO_INR` to a current rate if you want converted estimates. The ticker shows the configured rate alongside voluntary asking prices.
+Run `npm run sync:registry` to refresh the India snapshots from the public Carbonmark API. Configure `CARBONMARK_API_KEY` in the environment to use Carbonmark's authenticated endpoint. INR benchmarks use an indicative reference rate of ₹84.50 per USD by default. Set `USD_TO_INR` to override it. The ticker discloses the rate under Benchmark details.
 
 To include official Verra or Gold Standard exports, put the CSV or JSON files under `data/raw/` with the registry in the filename or each row. Include project ID, name, country, and an explicit state where available, plus any official URL, methodology ID, or reported supply. Run `npm run sync:registry -- --local-only` to build the state snapshot using only local exports. Raw exports stay outside the deployed site and source control. Review source redistribution terms before adding data. The CC BY 4.0 label applies to the derived summary.
 

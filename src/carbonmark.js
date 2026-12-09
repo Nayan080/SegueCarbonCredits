@@ -7,6 +7,8 @@ const voluntary = new Set(['VCS','GS']);
 const text = value => typeof value === 'string' ? value.trim() : '';
 const amount = value => (typeof value === 'number' || (typeof value === 'string' && value.trim())) && Number.isFinite(Number(value)) && Number(value) >= 0 ? Number(value) : null;
 export const positive = value => amount(value) > 0 ? amount(value) : null;
+export const defaultUsdToInr = 84.5;
+export const referenceExchangeRate = value => positive(value) ?? defaultUsdToInr;
 
 export function groupBy(rows, keyFor) {
   const grouped=new Map();
@@ -46,7 +48,7 @@ export function marketSummary(projects, rate, category, fetchedAt, isFallback = 
     const usd={min:prices[0],median:prices.length%2?prices[middle]:(prices[middle-1]+prices[middle])/2,max:prices.at(-1)};
     return {category:name,count:prices.length,usd,inr:rate?Object.fromEntries(Object.entries(usd).map(([key,value])=>[key,value*rate])):null};
   }).sort((a,b)=>b.count-a.count||a.category.localeCompare(b.category));
-  return {bands,topListings:priced.sort((a,b)=>b.priceUSD-a.priceUSD).slice(0,10).map(row=>({...row,priceINR:rate?row.priceUSD*rate:null})),rate,fetchedAt,isFallback,source:'Carbonmark API',sourceURL};
+  return {bands,topListings:priced.sort((a,b)=>b.priceUSD-a.priceUSD).slice(0,10).map(row=>({...row,priceINR:rate?row.priceUSD*rate:null})),rate,fetchedAt,isFallback,source:'Carbonmark',sourceURL};
 }
 
 export function chooseMarketData(live,snapshot) {
