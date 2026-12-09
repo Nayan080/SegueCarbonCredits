@@ -20,7 +20,7 @@ html:not([lang="en"]) :is(h1,h2,h3,h4,legend,button,input,select,textarea) {
 .honeypot { left: auto !important; clip-path: inset(50%); }
 .contact-layout > * { min-width: 0; overflow-wrap: anywhere; }
 
-html:not([lang="en"]) .site-header :is(.nav-links a,.nav-login,.nav-assessment) {
+html:not([lang="en"]) .site-header :is(.nav-dropdown a,.nav-assessment) {
   white-space: normal;
   overflow-wrap: anywhere;
 }

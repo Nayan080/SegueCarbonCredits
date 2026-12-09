@@ -15,7 +15,7 @@ import { IndiaOpportunityMap } from '../src/india-explorer.js';
 
 await setLanguage('hi',{persist:false});
 
-const homepage = siteHeader('/',false) + ExperienceHome(calculatorSection({landing:true}),marketTicker()+verifierCTA()) + siteFooter(config);
+const homepage = siteHeader('/') + ExperienceHome(calculatorSection({landing:true}),marketTicker()+verifierCTA()) + siteFooter(config);
 
 const escape = value => value.replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
@@ -61,7 +61,7 @@ export function renderPageHtml(template, path, site = '', missing = false, homep
     '/locations':()=>`<main class="exp-route">${registryDirectory()}${IndiaOpportunityMap({heading:'h2'})}</main>`,
   };
   const view=state?()=>statePage(state):publicViews[pathname];
-  if(!missing&&view)return html.replace('<div id="app"></div>',()=>`<div id="app">${siteHeader(pathname,false)}${view().replace('<main ','<main id="main-content" tabindex="-1" ')}${siteFooter(config)}</div>`);
+  if(!missing&&view)return html.replace('<div id="app"></div>',()=>`<div id="app">${siteHeader(pathname)}${view().replace('<main ','<main id="main-content" tabindex="-1" ')}${siteFooter(config)}</div>`);
   if (!missing) return html;
   return html.replace('<div id="app"></div>', '<div id="app"><main id="main-content" class="empty-workspace shell"><h1>Page not found</h1><p>The address may have changed. Choose where to go next.</p><a class="button button-dark" href="/">Return to the homepage</a></main></div>');
 }

@@ -50,10 +50,6 @@
 .registry-downloads { margin-block: 16px; }
 .registry-downloads p { margin-block: 0 10px; }
 .registry-downloads .button { min-height: 44px; }
-@media (min-width: 1081px) {
-  .site-header .nav-links { min-width: 0; flex-wrap: wrap; justify-content: center; column-gap: clamp(9px,1.1vw,17px); row-gap: 4px; }
-  .site-header .nav-actions { flex-shrink: 0; }
-}
 @media (max-width: 750px) {
   .tool-estimator, .widget-grid { grid-template-columns: minmax(0,1fr); }
 }

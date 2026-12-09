@@ -11,6 +11,7 @@ import { eligibilityRules, oemTrack, programmeDisclaimer, revenueModel, tradingR
 import { pageMetadata, pagePath, socialImage, socialImageAlt } from './page-meta.js';
 import { enableInlineValidation, isPending, loadingState, retryButton, showFeedback, validateFields, withPending } from './ui-state.js';
 import { bindMobileNavigation } from './mobile-navigation.js';
+import { bindDesktopNavigation } from './desktop-navigation.js';
 import { htmlText, locale, observeView, savedLanguage, setLanguage, t } from './i18n.js';
 import { bindLanguagePicker } from './language-picker.js';
 import { bindFieldInfo } from './field-info.js';
@@ -401,7 +402,7 @@ function render() {
   }
   const app = $('#app');
   const reuseHome = initialRender && path === '/' && app.dataset.prerenderedHome === locale && !auth && config === publicConfig;
-  if (!reuseHome) app.innerHTML = siteHeader(path,Boolean(auth?.access_token)) + view() + siteFooter(config);
+  if (!reuseHome) app.innerHTML = siteHeader(path) + view() + siteFooter(config,Boolean(auth?.access_token));
   delete app.dataset.prerenderedHome;
   observeView(app,routeEvents.signal);
   $('main').id='main-content';
@@ -439,6 +440,7 @@ function bindEnquiryForm(form, submit) {
 function bind() {
   bindLanguagePicker($('.language-picker'),changeLanguage,routeEvents.signal);
   closeMobileNavigation=bindMobileNavigation($('.menu-toggle'),$('#mobile-navigation'),routeEvents.signal);
+  bindDesktopNavigation($('.site-header .nav-links'),routeEvents.signal);
   bindFieldInfo($('#app'),routeEvents.signal);
   bindMarketTools($('#app'),routeEvents.signal);
   bindEstimators($('#app'),routeEvents.signal);
