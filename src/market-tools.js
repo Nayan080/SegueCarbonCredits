@@ -7,6 +7,11 @@ import { stateNames } from './india-states.js';
 import { assetTypes } from './intake.js';
 import { evaluateOffer, offerProjectKey, registries } from './offer-check.js';
 import { validateFields } from './ui-state.js';
+import { bindMarketTicker,marketAPI } from './price-ticker.js';
+import { registryLicence,registryPaths } from './registry-exports.js';
+import { toolHtml as gh } from './tools-copy.js';
+import { offerQuestions } from './compliance-guides.js';
+export { marketTicker } from './price-ticker.js';
 
 const m = (key,values) => esc(marketText(key,values));
 const number = value => new Intl.NumberFormat(locale,{maximumFractionDigits:2}).format(value);
@@ -19,34 +24,6 @@ const exchangeRate = rate => `${m('fx')} · USD 1 = ${money(rate,'INR')}`;
 const framework = () => link('/india-framework',m('framework'));
 const updated = value => m('updated',{date:date(value)});
 const options = (pairs,selected='') => pairs.map(([value,label])=>`<option value="${esc(value)}"${selected===value?' selected':''}>${esc(label)}</option>`).join('');
-const marketAPI = async (signal,key) => {
-  const response=await fetch('/api/carbonmark'+(key?'?project='+encodeURIComponent(key):''),{signal});
-  if(!response.ok)throw new Error('Market request failed');
-  return response.json();
-};
-
-export function marketTicker() {
-  return `<section class="shell carbon-prices" aria-label="${m('ticker')}" data-market-ticker>
-    <div class="carbon-prices-head"><div><h2>${m('ticker')}</h2><span class="market-label">${m('tickerCaption')}</span></div>
-      <details class="market-info"><summary aria-label="${m('benchmarkDetails')}">i</summary><div class="market-info-panel"><p>${m('disclosure')}</p>
-        <p>${m('marketData')} · ${external(sourceURL,'Carbonmark')}</p><p data-market-fx hidden></p>${framework()}</div></details>
-    </div><div data-market-body aria-live="polite" aria-busy="true"><p>${m('loading')}</p></div>
-  </section>`;
-}
-
-function marketBody(data) {
-  const cards=data.bands.slice(0,5).map(({category,count,usd,inr})=>`<article>
-    <h3>${m(category)}</h3><strong>${money(usd.median)}${inr?' · '+money(inr.median,'INR'):''}</strong>
-    <small>${m('median')} · ${m('priceBand')}</small>
-    <small>${m('minMax')} ${money(usd.min)}–${money(usd.max)}${inr?' · '+money(inr.min,'INR')+'–'+money(inr.max,'INR'):''}</small>
-    <small>${m('active')} · ${number(count)}</small></article>`).join('');
-  const listings=data.topListings.map(row=>`<li><span>${row.url?external(row.url,row.key+' · '+row.name):esc(row.key+' · '+row.name)}</span>
-      <strong>${money(row.priceUSD)}${row.priceINR?' · '+money(row.priceINR,'INR'):''}</strong></li>`).join('');
-  return `${cards?'<div class="carbon-price-grid">'+cards+'</div>':'<p>'+m('noPrices')+'</p>'}
-    ${data.fetchedAt?`<p class="market-source">${data.isFallback?m('referencePrices')+' · ':''}${updated(data.fetchedAt)}</p>`:''}
-    ${listings?'<details class="market-listings"><summary>'+m('viewListings')+'</summary><ul>'+listings+'</ul></details>':''}`;
-}
-
 export function verifierCTA() {
   return `<section class="shell market-verifier-cta"><div><h2>${m('verify')}</h2><p>${m('verifyIntro')}</p></div>${button('/verify-offer',m('openReview'))}</section>`;
 }
@@ -73,6 +50,10 @@ function attribution() {
 export function registryDirectory() {
   const filterOptions = values => [['',marketText('all')],...values.map(value=>[value,value])];
   return `<section class="shell market-directory" id="registry-directory"><h1>${m('directory')}</h1><p>${m('stateIntro')}</p>
+    <section class="registry-downloads"><h2>${gh('exports')}</h2>
+      <p>${gh('attribution')} <a href="${registryLicence}" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+      <div class="market-actions"><a class="button button-dark" href="${registryPaths.csv}" download>${gh('csv')}</a>
+        <a class="button" href="${registryPaths.json}" download>${gh('json')}</a></div></section>
     ${!registryData.metadata.lastSyncedAt?`<p>${m('unavailableState')}</p>`:`
     ${attribution()}
     <form class="market-fields" id="registry-filter" role="search">
@@ -186,7 +167,7 @@ export function offerPage() {
       <p data-offer-status role="status"></p></form>
     <section data-offer-results class="market-offer-report" hidden tabindex="-1"></section>
     <details class="market-state-faq"><summary>${m('separation')}</summary><p>${m('disclosure')} ${framework()}</p></details>
-    <p class="market-source">${m('disclaimer')}</p></section></main>`;
+    <p class="market-source">${m('disclaimer')}</p></section>${offerQuestions()}</main>`;
 }
 
 function offerReport(container,input,summary,data) {
@@ -268,26 +249,7 @@ function bindOffer(form,signal) {
 }
 
 export function bindMarketTools(root,signal) {
-  const ticker=root.querySelector('[data-market-body]');
-  if(ticker) {
-    const rateNote=root.querySelector('[data-market-fx]');
-    const load=async()=>{
-      ticker.setAttribute('aria-busy','true');
-      ticker.innerHTML=`<p>${m('loading')}</p>`;
-      try {
-        const data=await marketAPI(signal);
-        if(!signal.aborted) {
-          ticker.innerHTML=marketBody(data);
-          rateNote.textContent=data.rate?exchangeRate(data.rate):'';
-          rateNote.hidden=!data.rate;
-        }
-      } catch {
-        if(!signal.aborted)ticker.innerHTML=`<p>${m('unavailable')} <button type="button" class="button" data-market-retry>${m('retry')}</button></p>`;
-      } finally {ticker.removeAttribute('aria-busy');}
-    };
-    ticker.addEventListener('click',event=>{if(event.target.closest('[data-market-retry]'))load();},{signal});
-    load();
-  }
+  bindMarketTicker(root,signal);
   const directory=root.querySelector('#registry-filter');
   if(directory)bindDirectory(directory,signal);
   const form=root.querySelector('#offer-form');

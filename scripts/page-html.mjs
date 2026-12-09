@@ -5,7 +5,13 @@ import { ExperienceHome } from '../src/experience.js';
 import { heroAvif, heroSizes } from '../src/hero-image.js';
 import { setLanguage, t } from '../src/i18n.js';
 import { siteFooter, siteHeader } from '../src/site-layout.js';
-import { marketTicker, statePage, stateSlugForPath, stateStructuredData, verifierCTA } from '../src/market-tools.js';
+import { marketTicker, offerPage, registryDirectory, statePage, stateSlugForPath, verifierCTA } from '../src/market-tools.js';
+import { pageStructuredData,structuredDataJSON } from '../src/page-structured.js';
+import { embedRoute } from '../src/embed-settings.js';
+import { calculatorHub } from '../src/calculator-tools.js';
+import { widgetsPage } from '../src/widget-page.js';
+import { guidesPage } from '../src/compliance-guides.js';
+import { IndiaOpportunityMap } from '../src/india-explorer.js';
 
 await setLanguage('hi',{persist:false});
 
@@ -18,6 +24,7 @@ const escape = value => value.replace(/[&<>"']/g, char => ({
 export function renderPageHtml(template, path, site = '', missing = false, homepageCss = '') {
   const pathname = pagePath(path);
   const state = !missing && stateSlugForPath(pathname);
+  const embedded=!missing&&embedRoute(pathname);
   const isHome = !missing && pathname === '/';
   const { title,description,noindex } = pageMetadata(path,isHome?t:undefined);
   const canonical = site && !noindex ? new URL(pathname,site).href : '';
@@ -30,6 +37,7 @@ export function renderPageHtml(template, path, site = '', missing = false, homep
         '<meta property="og:image:width" content="1600">',
         '<meta property="og:image:height" content="899">',
       ].join('\n  ') : '';
+  const structured=!missing&&pageStructuredData(pathname,site);
   const html = template.replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(" *\/?>)/, (_,start,end) => start+escape(description)+end)
     .replace(/(<meta property="og:title" content=")[^"]*(" *\/?>)/, (_,start,end) => start+escape(title)+end)
@@ -39,13 +47,21 @@ export function renderPageHtml(template, path, site = '', missing = false, homep
       isHome ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${heroAvif}" imagesizes="${heroSizes}" fetchpriority="high">` : '',
       pathname==='/locations' ? '<link rel="preload" as="image" href="/public/india-states.svg" fetchpriority="high">' : '',
       metadata,
-      state ? `<script type="application/ld+json">${JSON.stringify(stateStructuredData(state,site)).replace(/</g,'\\u003c')}</script>` : '',
+      structured ? `<script type="application/ld+json" data-page-structured>${structuredDataJSON(structured)}</script>` : '',
     ].filter(Boolean).join('\n  '));
+  if(embedded)return html.replace('<link rel="stylesheet" href="/src/site.css" />',
+    '<link rel="stylesheet" href="/src/i18n.css"><link rel="stylesheet" href="/src/growth.css"><link rel="stylesheet" href="/src/embed.css">')
+    .replace('src="/src/client.js"','src="/src/embed.js"');
   if (isHome) {
     const styled = homepageCss ? html.replace('<link rel="stylesheet" href="/src/site.css" />', () => `<style>${homepageCss}</style>`) : html;
     return styled.replace('<div id="app"></div>', () => `<div id="app" data-prerendered-home="hi">${homepage}</div>`);
   }
-  if (state) return html.replace('<div id="app"></div>',()=>`<div id="app">${siteHeader(pathname,false)}${statePage(state).replace('<main ','<main id="main-content" tabindex="-1" ')}${siteFooter(config)}</div>`);
+  const publicViews={
+    '/calculators':calculatorHub,'/widgets':widgetsPage,'/guides':guidesPage,'/verify-offer':offerPage,
+    '/locations':()=>`<main class="exp-route">${registryDirectory()}${IndiaOpportunityMap({heading:'h2'})}</main>`,
+  };
+  const view=state?()=>statePage(state):publicViews[pathname];
+  if(!missing&&view)return html.replace('<div id="app"></div>',()=>`<div id="app">${siteHeader(pathname,false)}${view().replace('<main ','<main id="main-content" tabindex="-1" ')}${siteFooter(config)}</div>`);
   if (!missing) return html;
   return html.replace('<div id="app"></div>', '<div id="app"><main id="main-content" class="empty-workspace shell"><h1>Page not found</h1><p>The address may have changed. Choose where to go next.</p><a class="button button-dark" href="/">Return to the homepage</a></main></div>');
 }

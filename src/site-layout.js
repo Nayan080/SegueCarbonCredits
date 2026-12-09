@@ -3,11 +3,13 @@ import { languagePicker } from './language-picker.js';
 import { esc, link } from './markup.js';
 import { socialIcon } from './social-icons.js';
 import { marketText } from './market-messages.js';
+import { toolHtml as growth } from './tools-copy.js';
 
 export function siteHeader(pathname, signedIn) {
   const navigation = [['/opportunities','Explore pathways'],['/learn','Carbon credits 101'],['/process','How it works'],['/about','About'],['/buyers','For buyers']]
     .map(([path,name])=>`<a data-link href="${path}"${pathname===path?' aria-current="page"':''}>${htmlText(name)}</a>`).join('')
-    + `<a data-link href="/verify-offer"${pathname==='/verify-offer'?' aria-current="page"':''}>${esc(marketText('verify'))}</a>`;
+    + `<a data-link href="/verify-offer"${pathname==='/verify-offer'?' aria-current="page"':''}>${esc(marketText('verify'))}</a>
+      <a data-link href="/calculators"${pathname==='/calculators'?' aria-current="page"':''}>${growth('calculatorsNav')}</a>`;
   const contactCurrent = pathname==='/contact' ? ' aria-current="page"' : '';
   const navAction = signedIn
     ? link('/dashboard',htmlText('My workspace'),'nav-login')
@@ -46,7 +48,8 @@ export function siteFooter({contactEmail,socialLinks}) {
       <div class="footer-brand"><a href="/" data-link class="brand brand-inverse" aria-label="${htmlText("SegueCarbonCredits homepage")}"><span class="brand-mark" aria-hidden="true">S</span><span translate="no">segue<span class="brand-light">carboncredits</span></span></a><p>${htmlText("Carbon project guidance for India.")}</p>${socialContactLinks(socialLinks,true)}</div>
       <div class="footer-col"><h2>${htmlText("Explore")}</h2>${link('/about',htmlText('About Segue'))}${link('/opportunities',htmlText('Project pathways'))}${link('/locations',htmlText('Explore by location'))}${link('/learn',htmlText('Learn the basics'))}${link('/measurement',htmlText('How carbon is measured'))}${link('/process',htmlText('The project journey'))}${link('/india-framework',htmlText('India’s framework'))}${link('/calculator',htmlText('Scenario calculator'))}</div>
       <div class="footer-col"><h2>${htmlText("Work with us")}</h2>${link('/services',htmlText('Our services'))}${link('/buyers',htmlText('For credit buyers'))}${link('/assessment',htmlText('Project assessment'))}${link('/contact',htmlText('Contact Us'))}${contactEmailLink(contactEmail)}</div>
-      <div class="footer-col"><h2>${htmlText("Policies")}</h2>${link('/disclaimer',htmlText('Service & estimate disclaimer'))}${link('/privacy',htmlText('Privacy policy'))}${link('/terms',htmlText('Terms of use'))}</div>
+      <div class="footer-col"><h2>${htmlText("Policies")}</h2>${link('/disclaimer',htmlText('Service & estimate disclaimer'))}${link('/privacy',htmlText('Privacy policy'))}${link('/terms',htmlText('Terms of use'))}
+        ${link('/widgets',growth('widgets'))}${link('/guides',growth('guides'))}</div>
     </div>
     <div class="footer-bottom"><span translate="no">© ${new Date().getFullYear()} ${htmlText("SegueCarbonCredits")}</span><span>${htmlText("Digital MRV and grouped-project aggregation. Programme authorities issue credits.")}</span></div>
   </footer>`;

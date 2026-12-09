@@ -48,7 +48,10 @@ export function marketSummary(projects, rate, category, fetchedAt, isFallback = 
     const usd={min:prices[0],median:prices.length%2?prices[middle]:(prices[middle-1]+prices[middle])/2,max:prices.at(-1)};
     return {category:name,count:prices.length,usd,inr:rate?Object.fromEntries(Object.entries(usd).map(([key,value])=>[key,value*rate])):null};
   }).sort((a,b)=>b.count-a.count||a.category.localeCompare(b.category));
-  return {bands,topListings:priced.sort((a,b)=>b.priceUSD-a.priceUSD).slice(0,10).map(row=>({...row,priceINR:rate?row.priceUSD*rate:null})),rate,fetchedAt,isFallback,source:'Carbonmark',sourceURL};
+  const prices=priced.map(row=>row.priceUSD).sort((a,b)=>a-b);
+  const center=Math.floor(prices.length/2);
+  const benchmarkUSD=prices.length?(prices[center]+prices[Math.floor((prices.length-1)/2)])/2:null;
+  return {bands,benchmarkUSD,topListings:priced.sort((a,b)=>b.priceUSD-a.priceUSD).slice(0,10).map(row=>({...row,priceINR:rate?row.priceUSD*rate:null})),rate,fetchedAt,isFallback,source:'Carbonmark',sourceURL};
 }
 
 export function chooseMarketData(live,snapshot) {

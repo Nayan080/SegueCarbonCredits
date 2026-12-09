@@ -15,6 +15,11 @@
     { "source": "/buyers", "destination": "/buyers/index.html" },
     { "source": "/services", "destination": "/services/index.html" },
     { "source": "/calculator", "destination": "/calculator/index.html" },
+    { "source": "/calculators", "destination": "/calculators/index.html" },
+    { "source": "/widgets", "destination": "/widgets/index.html" },
+    { "source": "/guides", "destination": "/guides/index.html" },
+    { "source": "/embed/benchmarks", "destination": "/embed/benchmarks/index.html" },
+    { "source": "/embed/calculator", "destination": "/embed/calculator/index.html" },
     { "source": "/assessment", "destination": "/assessment/index.html" },
     { "source": "/login", "destination": "/login/index.html" },
     { "source": "/dashboard", "destination": "/dashboard/index.html" },
@@ -29,9 +34,14 @@
       { "key": "X-Content-Type-Options", "value": "nosniff" },
       { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
       { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+      { "key": "Strict-Transport-Security", "value": "max-age=31536000" }
+    ] },
+    { "source": "/((?!embed/(?:benchmarks|calculator)(?:/index\\.html)?/?$).*)", "headers": [
       { "key": "X-Frame-Options", "value": "DENY" },
-      { "key": "Strict-Transport-Security", "value": "max-age=31536000" },
       { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" }
+    ] },
+    { "source": "/embed/:widget(benchmarks|calculator)/:document(index\\.html)?", "headers": [
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors *" }
     ] }
   ]
 }

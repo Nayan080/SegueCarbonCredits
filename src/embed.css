@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light;
+  --ui-ink: #173126;
+  --ui-muted: #43564c;
+  --ui-line: #a5b4a9;
+  --ui-accent: #28583e;
+  --surface: #fff;
+  --panel: #f0f4ec;
+  --help-bg: #173126;
+  --help-color: #fff;
+  --text-label: .9rem;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --ui-ink: #e8f1e9;
+  --ui-muted: #cedcd1;
+  --ui-line: #61766a;
+  --ui-accent: #c0ecd1;
+  --surface: #172b23;
+  --panel: #203a30;
+  --help-bg: #e8f1e9;
+  --help-color: #173126;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); color: var(--ui-ink); font: 1rem/1.5 var(--locale-font,system-ui), system-ui, sans-serif; }
+a { color: var(--ui-accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 3px; }
+.widget-embed { padding: clamp(12px, 4vw, 24px); overflow-wrap: anywhere; }
+.widget-embed h1 { font-size: clamp(1.25rem, 4vw, 1.65rem); margin: 0 0 5px; }
+.widget-embed footer { padding-block-start: 10px; font-size: .8rem; }
+.carbon-prices-head { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; position: relative; }
+.market-info summary { list-style: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--ui-line); border-radius: 50%; cursor: pointer; }
+.market-info summary::-webkit-details-marker { display: none; }
+.market-info-panel { position: absolute; inset-inline: 0; z-index: 2; padding: 12px; background: var(--surface); border: 1px solid var(--ui-line); }
+.market-info-panel p { margin: 0 0 6px; }
+.market-source, .market-label, .carbon-price-grid small { color: var(--ui-muted); font-size: .82rem; }
+.carbon-price-grid, .market-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,170px),1fr)); gap: 8px; margin-block: 10px; }
+.carbon-price-grid article { min-width: 0; padding: 8px; background: var(--panel); border: 1px solid var(--ui-line); border-radius: 6px; }
+.carbon-price-grid h3 { margin: 0; font-size: 1rem; }
+.carbon-price-grid small, .carbon-price-grid strong { display: block; }
+.market-listings summary { cursor: pointer; align-content: center; min-height: 44px; }
+.market-listings ul { padding-inline-start: 22px; }
+.market-listings li strong { display: block; }
+.tool-results { background: var(--panel); }
+.tool-estimator { grid-template-columns: minmax(0,1fr); }
+.tool-estimator input, .tool-estimator select {
+  width: 100%; min-height: 44px; min-width: 0; padding: 6px; border-radius: 6px;
+  border: 1px solid var(--ui-line); background: var(--surface); color: var(--ui-ink); font: inherit;
+}
+.field-info-tooltip { background: var(--help-bg); color: var(--help-color); }

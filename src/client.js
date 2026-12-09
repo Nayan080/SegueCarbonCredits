@@ -16,6 +16,11 @@ import { bindLanguagePicker } from './language-picker.js';
 import { bindFieldInfo } from './field-info.js';
 import { stateNames, states } from './india-states.js';
 import { bindMarketTools, marketTicker, offerPage, registryDirectory, statePage, stateSlugForPath, verifierCTA } from './market-tools.js';
+import { bindEstimators,calculatorHub } from './calculator-tools.js';
+import { bindWidgets,widgetsPage } from './widget-page.js';
+import { guidesPage } from './compliance-guides.js';
+import { toolHtml as growth } from './tools-copy.js';
+import { pageStructuredData,structuredDataJSON } from './page-structured.js';
 import { areaToSquareMetres, areaUnits, BEE_METHODS_URL, BEE_FRAMEWORK_URL, BEE_PROCEDURE_URL, BEE_NOTIFICATION_URL, METHOD_REVIEWED, pathwayIntelligence } from './project-data.js';
 import { ExperienceHome, AboutExperience, AnimatedProcessDiagram, CarbonLifecycle, ProjectExplorer, IndiaOpportunityMap, CarbonMeasurementVisual, LandownerJourney, BuyerEcosystem, bindExperience } from './experience.js';
 window.SCC_CONFIG ??= publicConfig;
@@ -201,7 +206,7 @@ function calculatorPage() {
         </details>`;
   return `<main class="exp-route">${marketTicker()}<section class="shell audit-page-intro audit-standalone"><h1>${htmlText("Estimate proceeds for")} <em>${htmlText("a grouped project.")}</em></h1>
     <p>${htmlText("Compare annual credit, price, development, monitoring and platform-fee assumptions in Indian rupees. Change any value to model your own scenario.")}</p></section>
-    ${calculatorSection({details})}<div class="shell audit-route-links">${link('/opportunities','Compare project pathways ↗','exp-text-link')}${btn('/assessment','Request an assessment')}</div></main>`;
+    ${calculatorSection({details})}<div class="shell audit-route-links">${link('/calculators',growth('calculators'),'exp-text-link')}${link('/opportunities','Compare project pathways ↗','exp-text-link')}${btn('/assessment','Request an assessment')}</div></main>`;
 }
 
 function assessmentPage() {
@@ -328,6 +333,9 @@ const routes = {
   '/admin': () => dashboardPage(true),
   '/contact': contactPage,
   '/verify-offer': offerPage,
+  '/calculators':()=>calculatorHub(location.hash),
+  '/widgets':widgetsPage,
+  '/guides':guidesPage,
   '/privacy': () => legalPage('privacy'),
   '/terms': () => legalPage('terms'),
   '/disclaimer': () => legalPage('disclaimer'),
@@ -382,6 +390,15 @@ function render() {
   const state=stateSlugForPath(path);
   const view = state ? ()=>statePage(state) : Object.hasOwn(routes,path) ? routes[path] : notFound;
   syncPageMetadata(path);
+  const structured=pageStructuredData(path,siteOrigin||location.origin);
+  document.querySelector('[data-page-structured]')?.remove();
+  if(structured) {
+    const node=document.createElement('script');
+    node.type='application/ld+json';
+    node.dataset.pageStructured='';
+    node.textContent=structuredDataJSON(structured);
+    document.head.append(node);
+  }
   const app = $('#app');
   const reuseHome = initialRender && path === '/' && app.dataset.prerenderedHome === locale && !auth && config === publicConfig;
   if (!reuseHome) app.innerHTML = siteHeader(path,Boolean(auth?.access_token)) + view() + siteFooter(config);
@@ -424,6 +441,8 @@ function bind() {
   closeMobileNavigation=bindMobileNavigation($('.menu-toggle'),$('#mobile-navigation'),routeEvents.signal);
   bindFieldInfo($('#app'),routeEvents.signal);
   bindMarketTools($('#app'),routeEvents.signal);
+  bindEstimators($('#app'),routeEvents.signal);
+  bindWidgets($('#app'),routeEvents.signal);
   document.querySelectorAll('form:not(#calc-form)').forEach(enableInlineValidation);
   const assessmentForm=$('#assessment-form');
   const collectField=event=>{

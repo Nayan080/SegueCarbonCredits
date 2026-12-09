@@ -5,6 +5,9 @@ import { pathToFileURL } from 'node:url';
 import { hasPage, pagePath } from './src/page-meta.js';
 import { renderPageHtml } from './scripts/page-html.mjs';
 import { readSiteCss } from './scripts/site-css.mjs';
+import { embedRoute } from './src/embed-settings.js';
+import { registryCSV,registryPaths } from './src/registry-exports.js';
+import { siteOrigin,sitemap,robotsFile } from './scripts/site-index.mjs';
 
 const root = process.cwd();
 const mime = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.avif':'image/avif','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.json':'application/json; charset=utf-8' };
@@ -19,6 +22,8 @@ async function loadEnv() {
   } catch {}
 }
 await loadEnv();
+const policy="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'";
+const csv=registryCSV();
 
 const server = createServer(async (req,res) => {
   const pathname = new URL(req.url,'http://localhost').pathname;
@@ -36,14 +41,19 @@ const server = createServer(async (req,res) => {
       res.writeHead(404,{'content-type':'application/json'}); return res.end(JSON.stringify({error:err.message==='Unknown endpoint'?'Not found.':'API function unavailable.'}));
     }
   }
-  const knownPage = hasPage(pathname);
+  const widget=embedRoute(pathname);
+  const routedPath=widget?'/embed/'+widget:pathname;
+  const knownPage=hasPage(routedPath);
   let assetPath;
   try { assetPath = decodeURIComponent(pathname); } catch {}
-  const isAsset = assetPath && (/^\/(public|src)\//.test(assetPath) || ['/favicon.svg','/robots.txt','/data/india-state-carbon-stats.json'].includes(assetPath));
-  const send = (status,type,data) => {
-    res.writeHead(status,{'content-type':type,'cache-control':'no-cache'});
+  const isAsset=assetPath&&(/^\/(public|src)\//.test(assetPath)||['/favicon.svg',registryPaths.json].includes(assetPath));
+  const send = (status,type,data,headers={}) => {
+    res.writeHead(status,{'content-type':type,'cache-control':'no-cache','x-content-type-options':'nosniff',...headers});
     res.end(req.method==='HEAD'?undefined:data);
   };
+  if(pathname===registryPaths.csv)return send(200,'text/csv; charset=utf-8',csv);
+  if(pathname==='/sitemap.xml')return send(200,mime['.xml'],sitemap(siteOrigin()));
+  if(pathname==='/robots.txt')return send(200,mime['.txt'],robotsFile(await readFile(resolve(root,'robots.txt'),'utf8'),siteOrigin()));
   if (assetPath === '/src/site.css') {
     try { return send(200,mime['.css'],await readSiteCss()); }
     catch { return send(500,'text/plain; charset=utf-8','Styles unavailable'); }
@@ -61,7 +71,9 @@ const server = createServer(async (req,res) => {
   try {
     const template=await readFile(resolve(root,'index.html'),'utf8');
     const homepageCss = pagePath(pathname)==='/' ? await readSiteCss() : '';
-    return send(knownPage?200:404,mime['.html'],renderPageHtml(template,pathname,'',!knownPage,homepageCss));
+    const headers={'Content-Security-Policy':policy+(widget?'; frame-ancestors *':"; frame-ancestors 'none'"),
+      ...(widget?{}:{'X-Frame-Options':'DENY'})};
+    return send(knownPage?200:404,mime['.html'],renderPageHtml(template,routedPath,process.env.SITE_URL||'',!knownPage,homepageCss),headers);
   } catch { return send(500,'text/plain; charset=utf-8','Page unavailable'); }
 });
 

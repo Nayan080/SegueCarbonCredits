@@ -1,5 +1,6 @@
 import { t } from './i18n.js';
 import { marketHelp } from './market-messages.js';
+import { bilingual,toolHelp } from './tools-copy.js';
 
 export const fieldHelp = {
   asset_type: 'Choose the activity you want to assess. The activity determines which carbon credit methods may apply.',
@@ -45,7 +46,7 @@ const consentHelp = {
   'contact-form': 'Your consent lets the team use the details you enter to respond to your message. See the privacy policy for your choices.',
 };
 
-const formSelector = '#assessment-form, #calc-form, #auth-form, #password-reset-form, #contact-form, #offer-form, #registry-filter';
+const formSelector = '#assessment-form, #calc-form, #auth-form, #password-reset-form, #contact-form, #offer-form, #registry-filter, [data-estimator]';
 
 export function bindFieldInfo(root, signal) {
   let active;
@@ -76,7 +77,8 @@ export function bindFieldInfo(root, signal) {
 
   for (const form of root.querySelectorAll(formSelector)) {
     for (const input of form.querySelectorAll('input[name]:not([type=hidden]), select[name], textarea[name]')) {
-      const help = form.id==='offer-form'||form.id==='registry-filter' ? marketHelp(input.name)
+      const help = form.hasAttribute('data-estimator') ? toolHelp[input.name]&&bilingual(toolHelp[input.name])
+        : form.id==='offer-form'||form.id==='registry-filter' ? marketHelp(input.name)
         : input.name === 'consent' ? consentHelp[form.id] : fieldHelp[input.name];
       const label = input.labels?.[0];
       if (!help || !label || label.closest('.honeypot')) continue;
@@ -105,11 +107,21 @@ export function bindFieldInfo(root, signal) {
       tooltip.setAttribute('role','tooltip');
       tooltip.hidden = true;
       tooltip.textContent = t(help);
+      if(input.dataset.infoSource) {
+        const source=document.createElement('a');
+        source.href=input.dataset.infoSource;
+        source.target='_blank';
+        source.rel='noopener noreferrer';
+        source.textContent=input.dataset.infoLabel;
+        tooltip.setAttribute('role','group');
+        tooltip.append(' ',source);
+      }
       button.setAttribute('aria-describedby', tooltip.id);
       const item = { button, tooltip, pinned:false, pointer:false };
       wrapper.append(button,tooltip);
       button.addEventListener('focus', () => { if (!item.pointer) open(item); });
-      button.addEventListener('blur', () => { if (active === item && !item.pinned) close(); });
+      button.addEventListener('blur', event => { if (active === item && !item.pinned&&!tooltip.contains(event.relatedTarget)) close(); });
+      tooltip.addEventListener('focusout',event=>{if(active===item&&!item.pinned&&!wrapper.contains(event.relatedTarget))close();});
       button.addEventListener('pointerenter', event => {
         if (event.pointerType === 'mouse') open(item);
       });
@@ -141,6 +153,8 @@ export function bindFieldInfo(root, signal) {
   }, { signal });
   document.addEventListener('keydown', event => {
     if (!active || event.key !== 'Escape') return;
+    const restore=active.tooltip.contains(document.activeElement)?active.button:null;
+    restore?.focus();
     close();
     event.preventDefault();
   }, { signal });
