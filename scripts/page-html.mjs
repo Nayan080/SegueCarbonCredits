@@ -5,10 +5,11 @@ import { ExperienceHome } from '../src/experience.js';
 import { heroAvif, heroSizes } from '../src/hero-image.js';
 import { setLanguage, t } from '../src/i18n.js';
 import { siteFooter, siteHeader } from '../src/site-layout.js';
+import { marketTicker, statePage, stateSlugForPath, stateStructuredData, verifierCTA } from '../src/market-tools.js';
 
 await setLanguage('hi',{persist:false});
 
-const homepage = siteHeader('/',false) + ExperienceHome(calculatorSection({landing:true})) + siteFooter(config);
+const homepage = siteHeader('/',false) + ExperienceHome(calculatorSection({landing:true}),marketTicker()+verifierCTA()) + siteFooter(config);
 
 const escape = value => value.replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
@@ -16,6 +17,7 @@ const escape = value => value.replace(/[&<>"']/g, char => ({
 
 export function renderPageHtml(template, path, site = '', missing = false, homepageCss = '') {
   const pathname = pagePath(path);
+  const state = !missing && stateSlugForPath(pathname);
   const isHome = !missing && pathname === '/';
   const { title,description,noindex } = pageMetadata(path,isHome?t:undefined);
   const canonical = site && !noindex ? new URL(pathname,site).href : '';
@@ -37,11 +39,13 @@ export function renderPageHtml(template, path, site = '', missing = false, homep
       isHome ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${heroAvif}" imagesizes="${heroSizes}" fetchpriority="high">` : '',
       pathname==='/locations' ? '<link rel="preload" as="image" href="/public/india-states.svg" fetchpriority="high">' : '',
       metadata,
+      state ? `<script type="application/ld+json">${JSON.stringify(stateStructuredData(state,site)).replace(/</g,'\\u003c')}</script>` : '',
     ].filter(Boolean).join('\n  '));
   if (isHome) {
     const styled = homepageCss ? html.replace('<link rel="stylesheet" href="/src/site.css" />', () => `<style>${homepageCss}</style>`) : html;
     return styled.replace('<div id="app"></div>', () => `<div id="app" data-prerendered-home="hi">${homepage}</div>`);
   }
+  if (state) return html.replace('<div id="app"></div>',()=>`<div id="app">${siteHeader(pathname,false)}${statePage(state).replace('<main ','<main id="main-content" tabindex="-1" ')}${siteFooter(config)}</div>`);
   if (!missing) return html;
   return html.replace('<div id="app"></div>', '<div id="app"><main id="main-content" class="empty-workspace shell"><h1>Page not found</h1><p>The address may have changed. Choose where to go next.</p><a class="button button-dark" href="/">Return to the homepage</a></main></div>');
 }

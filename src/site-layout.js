@@ -2,10 +2,12 @@ import { htmlText } from './i18n.js';
 import { languagePicker } from './language-picker.js';
 import { esc, link } from './markup.js';
 import { socialIcon } from './social-icons.js';
+import { marketText } from './market-messages.js';
 
 export function siteHeader(pathname, signedIn) {
   const navigation = [['/opportunities','Explore pathways'],['/learn','Carbon credits 101'],['/process','How it works'],['/about','About'],['/buyers','For buyers']]
-    .map(([path,name])=>`<a data-link href="${path}"${pathname===path?' aria-current="page"':''}>${htmlText(name)}</a>`).join('');
+    .map(([path,name])=>`<a data-link href="${path}"${pathname===path?' aria-current="page"':''}>${htmlText(name)}</a>`).join('')
+    + `<a data-link href="/verify-offer"${pathname==='/verify-offer'?' aria-current="page"':''}>${esc(marketText('verify'))}</a>`;
   const contactCurrent = pathname==='/contact' ? ' aria-current="page"' : '';
   const navAction = signedIn
     ? link('/dashboard',htmlText('My workspace'),'nav-login')

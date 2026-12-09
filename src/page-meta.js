@@ -1,3 +1,5 @@
+import { stateNames } from './india-states.js';
+
 const metadata = {
   '/': ['Digital MRV and grouped carbon projects','Screen Indian biogas, biomass boiler, biochar and other assets for grouped carbon projects and digital monitoring.'],
   '/about': ['About SegueCarbonCredits','Learn how SegueCarbonCredits approaches grouped-project aggregation, digital monitoring and revenue share in India.'],
@@ -10,6 +12,7 @@ const metadata = {
   '/buyers': ['Carbon credit buyers and due diligence','Understand how buyers evaluate credit quality, discuss terms and share their requirements.'],
   '/services': ['Grouped-project aggregation and Digital MRV','Explore early asset screening, grouped crediting, digital monitoring and the OEM and EPC partner track.'],
   '/calculator': ['Carbon value scenario calculator','Compare gross proceeds, costs and net value using your own credit volume and price assumptions.'],
+  '/verify-offer': ['Check a carbon credit offer','Review a carbon project ID, voluntary price benchmark and common offer risks before contacting a broker or seller.'],
   '/assessment': ['Preliminary carbon project assessment','Share preliminary details about your land or sustainable infrastructure project in India.'],
   '/login': ['Sign in to your project workspace','Sign in to track assessments, read project updates and upload documents privately.',true],
   '/dashboard': ['Your private project workspace','Review your private assessment references, project updates and requested documents.',true],
@@ -19,6 +22,10 @@ const metadata = {
   '/terms': ['Terms of use','Review the terms for SegueCarbonCredits education, screening and facilitation services.'],
   '/disclaimer': ['Carbon estimate and services disclaimer','Understand the boundaries of credit estimates, market assumptions and facilitation services.'],
 };
+
+for (const [slug,name] of stateNames) {
+  metadata['/locations/'+slug]=[`Carbon projects in ${name}`,`Browse ${name} carbon registry records, methodology counts and potential project pathways for preliminary assessment.`];
+}
 
 export const pagePaths = Object.keys(metadata);
 export const pagePath = path => path.replace(/\/+$/, '') || '/';

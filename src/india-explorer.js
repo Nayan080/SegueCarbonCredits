@@ -70,9 +70,9 @@ function result(region, category) {
     <p class="exp-public-list"><a data-link href="/opportunities">${htmlText("Browse all project pathways")}</a></p>`;
 }
 
-export function IndiaOpportunityMap() {
+export function IndiaOpportunityMap({heading='h1'} = {}) {
   return `<section class="exp-wrap exp-section" id="india-explorer" data-india-map>
-    <div class="audit-page-intro"><h1>${htmlText("Explore opportunities")} <em>${htmlText("across India.")}</em></h1>
+    <div class="audit-page-intro"><${heading}>${htmlText("Explore opportunities")} <em>${htmlText("across India.")}</em></${heading}>
     <p>${htmlText("Select a state or territory to explore the resources and activities that might be considered there.")}</p></div>
     <div class="exp-map-grid"><figure class="exp-map-figure">
       <div class="exp-map-art">

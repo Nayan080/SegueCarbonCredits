@@ -1,0 +1,137 @@
+.carbon-prices, .market-directory, .market-offer, .market-verifier-cta {
+  margin-block: clamp(22px, 4vw, 56px);
+  color: var(--ui-ink);
+  overflow-wrap: anywhere;
+}
+.carbon-prices, .market-verifier-cta, .market-offer form, .market-offer-report {
+  background: #f0f4ec;
+  border: 1px solid var(--ui-line);
+  border-radius: 12px;
+  padding: clamp(16px, 3vw, 30px);
+}
+.carbon-prices-head, .market-verifier-cta, .market-actions, .market-official {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.carbon-prices-head, .market-verifier-cta { justify-content: space-between; }
+.carbon-prices-head > div, .market-verifier-cta > div { min-width: 0; }
+.carbon-prices h2, .market-verifier-cta h2, .market-directory h2, .market-offer h2 {
+  color: var(--ui-ink);
+  font-size: clamp(24px, 3vw, 36px);
+  margin: 0 0 8px;
+}
+.market-label, .market-source, .carbon-price-grid small { color: var(--ui-muted); }
+.market-source {
+  display: block;
+  font-size: .875rem;
+  line-height: 1.6;
+  margin-block: 12px;
+}
+.market-source p { margin: 0; }
+.market-info summary, .market-listings summary, .market-state-faq summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+  font-weight: 700;
+}
+.market-info { position: relative; }
+.market-info summary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border: 1px solid var(--ui-line);
+  border-radius: 50%;
+  background: #fff;
+  list-style: none;
+}
+.market-info summary::-webkit-details-marker { display: none; }
+.market-info p {
+  position: absolute;
+  inset-inline-end: 0;
+  z-index: 2;
+  width: min(340px, 78vw);
+  margin: 8px 0 0;
+  padding: 14px;
+  border: 1px solid var(--ui-line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 10px 28px #17312620;
+}
+.carbon-price-grid, .market-fields, .market-stats, .market-breakdown-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+}
+.carbon-price-grid, .market-fields { margin-block: 16px; }
+.carbon-price-grid article, .market-stats article, .market-breakdown-pair article, .market-record {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--ui-line);
+  border-radius: 8px;
+  background: #fff;
+}
+.carbon-price-grid h3, .market-stats h3, .market-breakdown-pair h3 { margin: 0 0 4px; font-size: 1rem; }
+.carbon-price-grid strong, .carbon-price-grid small { display: block; }
+.carbon-price-grid strong, .market-stats strong { font-size: 1.2rem; }
+.carbon-price-grid small { line-height: 1.45; margin-block-start: 4px; }
+.market-listings ul, .market-checks, .market-pathways { padding: 0; list-style: none; }
+.market-listings li, .market-breakdown > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding-block: 6px;
+  border-block-end: 1px solid var(--ui-line);
+}
+.market-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); }
+.market-fields label { display: grid; gap: 5px; align-content: start; font-weight: 650; }
+.market-fields :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #9eac9d;
+  border-radius: 6px;
+  color: var(--ui-ink);
+  background: #fff;
+  padding: 8px 10px;
+  font: inherit;
+  font-weight: 400;
+}
+.market-fields > *, .market-mode-fields > * { min-width: 0; }
+.market-mode-fields:not([hidden]) { display: contents; }
+.market-fields .field-with-info { align-content: start; }
+.market-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.market-table :is(th,td) { text-align: start; padding: 4px 10px; border-bottom: 1px solid var(--ui-line); }
+.market-table :is(th,td):last-child { width: 38%; text-align: end; }
+.market-table a, .market-pathways a, .market-official a { display: inline-grid; align-content: center; min-height: 44px; }
+.market-stats, .market-breakdown-pair { margin-block: 14px; }
+.market-breakdown { margin: 0; }
+.market-breakdown dd { margin: 0; }
+.market-projects { padding-inline-start: 22px; }
+.market-pathways, .market-risk-totals { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.market-pathways li { border: 1px solid var(--ui-line); border-radius: 6px; padding-inline: 12px; }
+.market-state-faq { margin-block-start: 20px; }
+.market-offer { max-width: 1060px; }
+.market-offer-report { margin-block-start: 18px; scroll-margin-top: 115px; }
+.market-offer :is(p, ul):last-child { margin-block-end: 0; }
+.market-actions .button { min-height: 44px; white-space: normal; max-width: 100%; text-align: start; }
+.market-actions small { flex: 1 1 220px; }
+.market-risk { padding: 5px 10px; border-radius: 6px; width: fit-content; }
+.market-green { background: #dbeedc; color: #164524; }
+.market-amber { background: #fff0c9; color: #623f00; }
+.market-red { background: #f8dedc; color: #772520; }
+.market-checks li { background: #fff; border-radius: 8px; padding: 12px; margin-block: 8px; }
+.market-checks p { margin: 8px 0 0; }
+.market-record p { margin: 0 0 5px; }
+.market-official { margin: 4px 0 16px; }
+@media (max-width: 540px) {
+  .market-info:has(p) { position: static; }
+  .carbon-prices-head { position: relative; }
+  .market-info p { inset-inline-start: 0; inset-inline-end: auto; top: 100%; }
+}

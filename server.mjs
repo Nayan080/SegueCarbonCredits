@@ -39,7 +39,7 @@ const server = createServer(async (req,res) => {
   const knownPage = hasPage(pathname);
   let assetPath;
   try { assetPath = decodeURIComponent(pathname); } catch {}
-  const isAsset = assetPath && (/^\/(public|src)\//.test(assetPath) || ['/favicon.svg','/robots.txt'].includes(assetPath));
+  const isAsset = assetPath && (/^\/(public|src)\//.test(assetPath) || ['/favicon.svg','/robots.txt','/data/india-state-carbon-stats.json'].includes(assetPath));
   const send = (status,type,data) => {
     res.writeHead(status,{'content-type':type,'cache-control':'no-cache'});
     res.end(req.method==='HEAD'?undefined:data);

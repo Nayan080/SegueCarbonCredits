@@ -8,6 +8,8 @@
     { "source": "/measurement", "destination": "/measurement/index.html" },
     { "source": "/opportunities", "destination": "/opportunities/index.html" },
     { "source": "/locations", "destination": "/locations/index.html" },
+    { "source": "/locations/:state", "destination": "/locations/:state/index.html" },
+    { "source": "/verify-offer", "destination": "/verify-offer/index.html" },
     { "source": "/process", "destination": "/process/index.html" },
     { "source": "/india-framework", "destination": "/india-framework/index.html" },
     { "source": "/buyers", "destination": "/buyers/index.html" },

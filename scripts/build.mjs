@@ -15,6 +15,8 @@ await mkdir(dist,{recursive:true});
 for (const path of ['favicon.svg','src','public']) {
   await cp(resolve(root,path),resolve(dist,path),{recursive:true,filter:source=>!source.endsWith('.tsx')});
 }
+await mkdir(resolve(dist,'data'),{recursive:true});
+await cp(resolve(root,'data/india-state-carbon-stats.json'),resolve(dist,'data/india-state-carbon-stats.json'));
 await buildStoryMotion(dist);
 const { code:siteCss } = await transform(await readSiteCss(),{loader:'css',minify:true,charset:'utf8'});
 await writeFile(resolve(dist,'src/site.css'),siteCss);

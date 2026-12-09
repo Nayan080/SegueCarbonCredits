@@ -1,4 +1,5 @@
 import { t } from './i18n.js';
+import { marketHelp } from './market-messages.js';
 
 export const fieldHelp = {
   asset_type: 'Choose the activity you want to assess. The activity determines which carbon credit methods may apply.',
@@ -44,7 +45,7 @@ const consentHelp = {
   'contact-form': 'Your consent lets the team use the details you enter to respond to your message. See the privacy policy for your choices.',
 };
 
-const formSelector = '#assessment-form, #calc-form, #auth-form, #password-reset-form, #contact-form';
+const formSelector = '#assessment-form, #calc-form, #auth-form, #password-reset-form, #contact-form, #offer-form, #registry-filter';
 
 export function bindFieldInfo(root, signal) {
   let active;
@@ -75,7 +76,8 @@ export function bindFieldInfo(root, signal) {
 
   for (const form of root.querySelectorAll(formSelector)) {
     for (const input of form.querySelectorAll('input[name]:not([type=hidden]), select[name], textarea[name]')) {
-      const help = input.name === 'consent' ? consentHelp[form.id] : fieldHelp[input.name];
+      const help = form.id==='offer-form'||form.id==='registry-filter' ? marketHelp(input.name)
+        : input.name === 'consent' ? consentHelp[form.id] : fieldHelp[input.name];
       const label = input.labels?.[0];
       if (!help || !label || label.closest('.honeypot')) continue;
       const caption = [...label.childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());

@@ -95,3 +95,10 @@ Regulatory content is dated **7 December 2026** and must be rechecked before rel
 - Buyer categories are educational only. There are no claimed buyer partnerships, public buyer contacts, market quotations, transactions or buyer-match guarantees. Staff buyer records are private and can be created only by admin roles; public buyer enquiries are stored for staff review.
 - Full buyer-record editing and match negotiation, owner/representative threaded messaging, Hindi translation across all content, live operational charts, map integration, project scenario record-management and production email templates remain future product work. The current interfaces intentionally do not fabricate this data or status.
 - Legal pages are not counsel-approved. Regulatory lists and methodologies may change after review.
+## Market data and offer verification
+
+Run `npm run sync:registry` to refresh the India snapshots from the public Carbonmark API. Configure `CARBONMARK_API_KEY` in the environment to use Carbonmark's authenticated endpoint. Set `USD_TO_INR` to a current rate if you want converted estimates. The ticker shows the configured rate alongside voluntary asking prices.
+
+To include official Verra or Gold Standard exports, put the CSV or JSON files under `data/raw/` with the registry in the filename or each row. Include project ID, name, country, and an explicit state where available, plus any official URL, methodology ID, or reported supply. Run `npm run sync:registry -- --local-only` to build the state snapshot using only local exports. Raw exports stay outside the deployed site and source control. Review source redistribution terms before adding data. The CC BY 4.0 label applies to the derived summary.
+
+State counts cover the synced sources and geographically identifiable records. Supply totals include only records reporting supply. The offer checker uses exact project IDs with Carbonmark and links users to official registries for confirmation.

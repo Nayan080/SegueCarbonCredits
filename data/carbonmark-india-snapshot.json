@@ -1,0 +1,1520 @@
+{
+  "lastSyncedAt": "2026-12-09T07:22:49.280Z",
+  "projects": [
+    {
+      "key": "VCS-927",
+      "projectID": "927",
+      "name": "13.75 MW Wind Power Project In Davangere, Karnataka, India",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/927",
+      "country": "India",
+      "state": "Karnataka",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-92",
+      "projectID": "92",
+      "name": "300MW Hydropower Project By JHPL",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/92",
+      "country": "India",
+      "state": "Himachal Pradesh",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-876",
+      "projectID": "876",
+      "name": "Shree Nakoda Ispat Ltd 12MW Biomass Power Generation Project",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/876",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-870",
+      "projectID": "870",
+      "name": "Wind Power Project By M/S Chhotabhai Jethabhai Patel & Co. (CJP) At Sinnar, Maharashtra",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/870",
+      "country": "India",
+      "state": "Maharashtra",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-837",
+      "projectID": "837",
+      "name": "Natural Gas Based Combined Cycle Power Generation, At Kothapeta, East Godavari, Andhra Pradesh, India",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/837",
+      "country": "India",
+      "state": "Andhra Pradesh",
+      "category": "Other",
+      "methodologies": [
+        "AM0029"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-773",
+      "projectID": "773",
+      "name": "8MW Waste Heat Recovery Based Power Project By Sree Rengaraaj Power India Private Limited",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/773",
+      "country": "India",
+      "state": null,
+      "category": "Energy Efficiency",
+      "methodologies": [
+        "ACM0012"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-733",
+      "projectID": "733",
+      "name": "Biomass Based Steam Generation Project By Gujarat Ambuja Exports Ltd.",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/733",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.C.",
+        "AMS-IC"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-682",
+      "projectID": "682",
+      "name": "Wind Power Project At Anthiyur, Tamil Nadu",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/682",
+      "country": "India",
+      "state": "Tamil Nadu",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-669",
+      "projectID": "669",
+      "name": "Wind Energy Project By Ramco Group In India",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/669",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-624",
+      "projectID": "624",
+      "name": "15 MW Biomass Residue Based Power Project At Ghazipur, India",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/624",
+      "country": "India",
+      "state": "Uttar Pradesh",
+      "category": "Other",
+      "methodologies": [
+        "ACM0006"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-619",
+      "projectID": "619",
+      "name": "15 MW Grid Connected Renewable Energy Wind Turbine In Karnataka",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/619",
+      "country": "India",
+      "state": "Karnataka",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-614",
+      "projectID": "614",
+      "name": "Chemical Recovery Project At Satia Industries Ltd. (Sil), Formerly Known As Satia Paper Mills Limited Village Rupana, Punjab",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/614",
+      "country": "India",
+      "state": "Punjab",
+      "category": "Industrial Processing",
+      "methodologies": [
+        "AMS-III.M.",
+        "AMS-IIIM"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-584",
+      "projectID": "584",
+      "name": "2.5 MW Rice Husk Based Cogeneration Plant At Hanuman Agro Industries Limited",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/584",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.C.",
+        "AMS-IC"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-51",
+      "projectID": "51",
+      "name": "29.70 MW Wind Power Project In Karnataka India",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/51",
+      "country": "India",
+      "state": "Karnataka",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-499",
+      "projectID": "499",
+      "name": "Positive Climate Care 4.67 MW Bundled Grid Connected Wind Power Project Activity In Jaisalmer, Rajasthan, India",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/499",
+      "country": "India",
+      "state": "Rajasthan",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-309",
+      "projectID": "309",
+      "name": "Bundled Grid-Connected Wind Electricity Generation Project Identified As Bundle E3 In Maharashtra And Gujarat, India",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/309",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-293",
+      "projectID": "293",
+      "name": "Rice Husk Fired Boiler Of 6 Ton Capacity For Process Steam Generation At Sukhbir",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/293",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.C.",
+        "AMS-IC"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-274",
+      "projectID": "274",
+      "name": "Hanuman Ganga Hydro (4.95 MW) Plant At Uttarakhand",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/274",
+      "country": "India",
+      "state": "Uttarakhand",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-265",
+      "projectID": "265",
+      "name": "4.5 MW Grouped Small Hydropower Projects For Grid System By Bhoruka Power Corporation Limited In Karnataka State, India.",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/265",
+      "country": "India",
+      "state": "Karnataka",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-261",
+      "projectID": "261",
+      "name": "Bundled Biomass Based Thermal Energy Projects In U.P. & Punjab Of Sukhbir Agro Energy Limited",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/261",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.C.",
+        "AMS-IC"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-251",
+      "projectID": "251",
+      "name": "Biomass Based Cogeneration Project At Nectar Life Sciences Ltd",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/251",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.C.",
+        "AMS-IC"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-245",
+      "projectID": "245",
+      "name": "Bundled Grid Connected 2.9 M.W. Wind Power Project In India By Kamal Engineering Corporation [Unit Of Kec Industries Ltd]",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/245",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1985",
+      "projectID": "1985",
+      "name": "100 MW Bundled Wind Power Project In Anantapuram, Andhra Pradesh",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1985",
+      "country": "India",
+      "state": "Andhra Pradesh",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1792",
+      "projectID": "1792",
+      "name": "Ghani Solar Renewable Power Project By Greenko Group",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1792",
+      "country": "India",
+      "state": "Andhra Pradesh",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1781",
+      "projectID": "1781",
+      "name": "MRMPL Wind Power Project",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1781",
+      "country": "India",
+      "state": "Rajasthan",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1768",
+      "projectID": "1768",
+      "name": "216 MWac Kamuthi Solar Power Project",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1768",
+      "country": "India",
+      "state": "Tamil Nadu",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1762",
+      "projectID": "1762",
+      "name": "Bundled Solar Power Project By Solararise India Projects PVt. Ltd.",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1762",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1742",
+      "projectID": "1742",
+      "name": "Hydroelectric Project In Kinnaur District In Himachal Pradesh",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1742",
+      "country": "India",
+      "state": "Himachal Pradesh",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-173",
+      "projectID": "173",
+      "name": "Vishnuprayag Hydro-Electric Project (Vhep) By Jaiprakash Power Ventures Ltd.(Jpvl)",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/173",
+      "country": "India",
+      "state": "Uttarakhand",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1693",
+      "projectID": "1693",
+      "name": "Wind Power Project In Maharashtra State, India",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1693",
+      "country": "India",
+      "state": "Maharashtra",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1671",
+      "projectID": "1671",
+      "name": "Wind Based Power Generation By Panama Wind Energy Private Limited In Maharashtra, India",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1671",
+      "country": "India",
+      "state": "Maharashtra",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1521",
+      "projectID": "1521",
+      "name": "Wind Based Power Generation By Mytrah Energy (India) Limited (Ekiesl-VCS-January-16-01)",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1521",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1497",
+      "projectID": "1497",
+      "name": "VCS Grouped Project For Renewable Power Generation By Essel Mining And Industries Limited",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1497",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002; AMS-I.D.; AMS-I.F.",
+        "ACM0002",
+        "AMS-ID",
+        "AMS-IF"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1418",
+      "projectID": "1418",
+      "name": "Renewable Energy Project By LNB Group",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1418",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-132",
+      "projectID": "132",
+      "name": "9 MW Neria Hyrdroelectric Project, Karnataka, India",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/132",
+      "country": "India",
+      "state": "Karnataka",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1291",
+      "projectID": "1291",
+      "name": "Hydro Power Project In Backward District Of Andhra Pradesh, India",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1291",
+      "country": "India",
+      "state": "Andhra Pradesh",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1261",
+      "projectID": "1261",
+      "name": "Grid Connected Electricity Generation Using Natural Gas By Lanco Kondapalli Power Limited",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1261",
+      "country": "India",
+      "state": "Andhra Pradesh",
+      "category": "Other",
+      "methodologies": [
+        "AM0029"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1214",
+      "projectID": "1214",
+      "name": "Vajrakarur Wind Power Project In Andhra Pradesh",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1214",
+      "country": "India",
+      "state": "Andhra Pradesh",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1203",
+      "projectID": "1203",
+      "name": "Suzlon 8.40 MW Wind Power Project",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1203",
+      "country": "India",
+      "state": "Rajasthan",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1160",
+      "projectID": "1160",
+      "name": "6.5 MW Cogeneration Project In Akbarpur, Punjab",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1160",
+      "country": "India",
+      "state": "Punjab",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.C.",
+        "AMS-IC"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1079",
+      "projectID": "1079",
+      "name": "Bundled Wind Power Project In Jamnagar, Gujarat",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1079",
+      "country": "India",
+      "state": "Gujarat",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1021",
+      "projectID": "1021",
+      "name": "Grid Connected Wind Power Project By M/S. D. J. Malpani In Rajasthan",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1021",
+      "country": "India",
+      "state": "Rajasthan",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1002",
+      "projectID": "1002",
+      "name": "Natural Gas Based Grid Connected Power Project At Peddapuram, A.P. By Gautami Power Limited",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1002",
+      "country": "India",
+      "state": "Andhra Pradesh",
+      "category": "Other",
+      "methodologies": [
+        "AM0029"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "ICR-225",
+      "projectID": "225",
+      "name": "800 MW Koldam Hydro Power Project by NTPC Limited",
+      "registry": "ICR",
+      "url": null,
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-493",
+      "projectID": "493",
+      "name": "5 MW Brahm Ganga Hydro – Electric Project At Kullu District Of Himachal Pradesh, India",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/493",
+      "country": "India",
+      "state": "Himachal Pradesh",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "VCS-1549",
+      "projectID": "1549",
+      "name": "AAC Block Project By Aerocon Buildwell PVt. Ltd. (Ekiesl- June 2016-02)",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1549",
+      "country": "India",
+      "state": "Madhya Pradesh",
+      "category": "Energy Efficiency",
+      "methodologies": [
+        "AMS-III.Z",
+        "AMS-IIIZ"
+      ],
+      "vintages": [],
+      "hasSupply": false,
+      "priceUSD": null,
+      "supply": 0
+    },
+    {
+      "key": "UCR-423",
+      "projectID": "423",
+      "name": "228 MW Bundled Wind Projects in RJ, MP and Maharashtra, India",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=yeG%2FI5IJ%2Brf%2FYC1dPY%2Br4Q%3D%3D",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2022
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.1,
+      "supply": 116564.86655698974
+    },
+    {
+      "key": "UCR-320",
+      "projectID": "320",
+      "name": "77.2 MW Bundled Wind Projects in AP, MP and Maharashtra, India",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=1FTSXVKuOtI4XDl9cwM8vQ%3D%3D",
+      "country": "India",
+      "state": "Maharashtra",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2022
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.1,
+      "supply": 43580.340644761134
+    },
+    {
+      "key": "UCR-121",
+      "projectID": "121",
+      "name": "13.5 MW small scale bundled Wind power project in Gujarat",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=3AQLXahXHZ5%2FYORPfwIk5A%3D%3D",
+      "country": "India",
+      "state": "Gujarat",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-ID"
+      ],
+      "vintages": [
+        2022
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.1,
+      "supply": 0
+    },
+    {
+      "key": "UCR-150",
+      "projectID": "150",
+      "name": "27.65 MW Wind Power Project by NSL Renewable Power Private Limited in Karnataka",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=OK5RfW7GzL3Zb3ekEs8ZEA%3D%3D",
+      "country": "India",
+      "state": "Karnataka",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2021
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.1,
+      "supply": 18291.56591571422
+    },
+    {
+      "key": "UCR-341",
+      "projectID": "341",
+      "name": "50 MW Wind Power Project by Gujarat Fluorochemicals Limited, Gujarat, India",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=chYH0vCFnbSvz2IIZ%2BabvA%3D%3D",
+      "country": "India",
+      "state": "Gujarat",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2022
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.1,
+      "supply": 34208.770879
+    },
+    {
+      "key": "UCR-164",
+      "projectID": "164",
+      "name": "12 MW small-scale bundled wind power project by M/S Shah Promoters and Developers",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=cnBeztHPqcYBmJZk9F%2BdzA%3D%3D",
+      "country": "India",
+      "state": "Maharashtra",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-ID"
+      ],
+      "vintages": [
+        2022
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.1,
+      "supply": 0
+    },
+    {
+      "key": "VCS-655",
+      "projectID": "655",
+      "name": "24.8 MW Wind Power Project By Belgaum Wind Farms Private Ltd. In Gadag, Karnataka",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/655",
+      "country": "India",
+      "state": "Karnataka",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2016
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.1,
+      "supply": 36247.686
+    },
+    {
+      "key": "UCR-285",
+      "projectID": "285",
+      "name": "Ground Mounted Small Scale Solar Power Project by Vinati Organics Limited in Osmanabad, Maharashtra",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=6T6UJ4mOiv9TeUOMMCrU6g%3D%3D",
+      "country": "India",
+      "state": "Maharashtra",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-ID"
+      ],
+      "vintages": [
+        2023
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.153986,
+      "supply": 165.18976952610927
+    },
+    {
+      "key": "UCR-170",
+      "projectID": "170",
+      "name": "250 kW Ground Mounted Solar Power Project By M/S Sadhwani Solar Power Plant",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=Gp592Y2BKiVni4P9isHEPQ%3D%3D",
+      "country": "India",
+      "state": "Himachal Pradesh",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-ID"
+      ],
+      "vintages": [
+        2021
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.153986,
+      "supply": 6e-18
+    },
+    {
+      "key": "UCR-433",
+      "projectID": "433",
+      "name": "2.107 MW Bundled Solar Power Project by Som Shiva Impex Ltd., Gujarat",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=MJ96LiQ1ooN7FPEllU%2Fo8g%3D%3D",
+      "country": "India",
+      "state": "Gujarat",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-ID"
+      ],
+      "vintages": [
+        2023
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.153986,
+      "supply": 503.27971042524433
+    },
+    {
+      "key": "UCR-419",
+      "projectID": "419",
+      "name": "30 MW Solar Power Project TKSPL, Tamil Nadu, India",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=0JehaXlRWdRtJT0YseDMYw%3D%3D",
+      "country": "India",
+      "state": "Tamil Nadu",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2023
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.153986,
+      "supply": 14989.17447
+    },
+    {
+      "key": "UCR-356",
+      "projectID": "356",
+      "name": "Large Scale Solar Power Project in Rajasthan",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=y06k5h8A75jqrWqtcsaSXQ%3D%3D",
+      "country": "India",
+      "state": "Rajasthan",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2022
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.153986,
+      "supply": 3773.341107338932
+    },
+    {
+      "key": "UCR-80",
+      "projectID": "80",
+      "name": "992.7 Kw Grid Connected Rooftop Solar Plant at Berger Paints, Hindupur",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=Rb5abM6AlOlmnw99rtqT2A%3D%3D",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-ID"
+      ],
+      "vintages": [
+        2021
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.153986,
+      "supply": 1e-18
+    },
+    {
+      "key": "UCR-438",
+      "projectID": "438",
+      "name": "18 MW Solar Power Plants in Karnataka M/s Asian Fab Tec Limited",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=UuLI%2BQrXIKyqUUMNpPWMYA%3D%3D",
+      "country": "India",
+      "state": "Karnataka",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2023
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.153986,
+      "supply": 6842.159134749551
+    },
+    {
+      "key": "UCR-420",
+      "projectID": "420",
+      "name": "23 MW Bundled Solar Grid Power Project TNSPEPL, Tamil Nadu, India",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=mjRTAW9uRAO0xr9FPxYTqg%3D%3D",
+      "country": "India",
+      "state": "Tamil Nadu",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2023
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.153986,
+      "supply": 14449.249710764494
+    },
+    {
+      "key": "UCR-436",
+      "projectID": "436",
+      "name": "135 MW solar Power plant in Karnataka M/s Asian Fab Tec Limited",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=8x3wSYoeSVVIeslWaynzKA%3D%3D",
+      "country": "India",
+      "state": "Karnataka",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2023
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.153986,
+      "supply": 15048.04818486376
+    },
+    {
+      "key": "UCR-437",
+      "projectID": "437",
+      "name": "60 MW solar Power plant in Karnataka M/s Asian Fab Tec Limited",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=Q7Gfzau8vPtziTFQ43qIiw%3D%3D",
+      "country": "India",
+      "state": "Karnataka",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2023
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.153986,
+      "supply": 15098.443450173281
+    },
+    {
+      "key": "UCR-50",
+      "projectID": "50",
+      "name": "7.676 MW Bundled Solar Power Project by Sudiva Spinners Private Limited",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=71JYZpPjyGYGwXLcVadDmw%3D%3D",
+      "country": "India",
+      "state": "Rajasthan",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-ID"
+      ],
+      "vintages": [
+        2021
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.153986,
+      "supply": 705.5081806517999
+    },
+    {
+      "key": "UCR-367",
+      "projectID": "367",
+      "name": "3MW Solar PV Power Plant by Eaama Estates Private Limited, Vizianagaram",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=o3ucHfUe%2BE27NzmFvHc51A%3D%3D",
+      "country": "India",
+      "state": "Andhra Pradesh",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-ID"
+      ],
+      "vintages": [
+        2022
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.153986,
+      "supply": 941.953464
+    },
+    {
+      "key": "UCR-81",
+      "projectID": "81",
+      "name": "2 MW Bundled Solar Power Project in Himachal Pradesh, India",
+      "registry": "UCR",
+      "url": "https://www.ucarbonregistry.io/Registry/Details?id=TtA%2FkFsKEx7Q8uiw%2B4GWWg%3D%3D",
+      "country": "India",
+      "state": "Himachal Pradesh",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-ID"
+      ],
+      "vintages": [
+        2021
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.153986,
+      "supply": 1e-18
+    },
+    {
+      "key": "VCS-784",
+      "projectID": "784",
+      "name": "1.6 MW Bundled Rice Husk Based Cogeneration Plant By M/S Milk Food Limited (MFL) In Patiala (Punjab) & Moradabad (U.P) Districts",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/784",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.C.; AMS-I.D.",
+        "AMS-IC",
+        "AMS-ID"
+      ],
+      "vintages": [
+        2011
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.406,
+      "supply": 0
+    },
+    {
+      "key": "VCS-766",
+      "projectID": "766",
+      "name": "Teesta- V Hydro Power Project In Sikkim",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/766",
+      "country": "India",
+      "state": "Sikkim",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2009,
+        2010
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.686,
+      "supply": 677668.99
+    },
+    {
+      "key": "VCS-566",
+      "projectID": "566",
+      "name": "10 MW Wind Power Project In Maharashtra By Deepak Fertilizers And Petrochemicals Corporation Limited",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/566",
+      "country": "India",
+      "state": "Maharashtra",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [
+        2015,
+        2013,
+        2014
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.7,
+      "supply": 48958.909999999996
+    },
+    {
+      "key": "VCS-631",
+      "projectID": "631",
+      "name": "13.25 MW Wind Power Generation By Rmtl, In Kutch, Gujarat",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/631",
+      "country": "India",
+      "state": "Gujarat",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [
+        2014,
+        2015,
+        2016
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.77,
+      "supply": 31008.999
+    },
+    {
+      "key": "VCS-2026",
+      "projectID": "2026",
+      "name": "Allain Duhangan Hydroelectric Project (ADHP)",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/2026",
+      "country": "India",
+      "state": "Himachal Pradesh",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2019
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.77,
+      "supply": 11750.99
+    },
+    {
+      "key": "VCS-1580",
+      "projectID": "1580",
+      "name": "Solar Grouped Project By Acme Group (Ekiesl-VCS-Aug-16-01)",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1580",
+      "country": "India",
+      "state": null,
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002; AMS-I.D.",
+        "ACM0002",
+        "AMS-ID"
+      ],
+      "vintages": [
+        2017,
+        2016
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.84,
+      "supply": 141.03
+    },
+    {
+      "key": "VCS-1525",
+      "projectID": "1525",
+      "name": "Wind Power Project At Jaibhim By SIIL",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1525",
+      "country": "India",
+      "state": "Maharashtra",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2011,
+        2012
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.84,
+      "supply": 85716.98999999999
+    },
+    {
+      "key": "VCS-498",
+      "projectID": "498",
+      "name": "Grid-Connected Wind Electricity Generation Project In Tamil Nadu, India",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/498",
+      "country": "India",
+      "state": "Tamil Nadu",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [
+        2012,
+        2014,
+        2010,
+        2013,
+        2011
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.91,
+      "supply": 25921.979999999996
+    },
+    {
+      "key": "VCS-1578",
+      "projectID": "1578",
+      "name": "15 MW Solar Photovoltaic Power Project At Gujarat",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1578",
+      "country": "India",
+      "state": "Gujarat",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "AMS-I.D.",
+        "AMS-ID"
+      ],
+      "vintages": [
+        2012
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.91,
+      "supply": 632.99
+    },
+    {
+      "key": "VCS-1195",
+      "projectID": "1195",
+      "name": "Wind Power Project In Rajasthan",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1195",
+      "country": "India",
+      "state": "Rajasthan",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2016
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.98,
+      "supply": 724.98
+    },
+    {
+      "key": "VCS-1190",
+      "projectID": "1190",
+      "name": "Wind Power Project In Gujarat",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1190",
+      "country": "India",
+      "state": "Gujarat",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2018,
+        2017
+      ],
+      "hasSupply": true,
+      "priceUSD": 0.98,
+      "supply": 3757.469
+    },
+    {
+      "key": "VCS-1547",
+      "projectID": "1547",
+      "name": "5MW Biomass Based Cogeneration Project At Sainsons",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/1547",
+      "country": "India",
+      "state": null,
+      "category": "Other",
+      "methodologies": [
+        "ACM0006"
+      ],
+      "vintages": [
+        2020
+      ],
+      "hasSupply": true,
+      "priceUSD": 1.4,
+      "supply": 0
+    },
+    {
+      "key": "VCS-292",
+      "projectID": "292",
+      "name": "150 MW Grid Connected Wind Power Based Electricity Generation Project In Gujarat, India.",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/292",
+      "country": "India",
+      "state": "Gujarat",
+      "category": "Renewable Energy",
+      "methodologies": [
+        "ACM0002"
+      ],
+      "vintages": [
+        2020
+      ],
+      "hasSupply": true,
+      "priceUSD": 1.442,
+      "supply": 40449.76280401
+    },
+    {
+      "key": "ICR-172",
+      "projectID": "172",
+      "name": "Cropcity Afforestation of Mahogany Trees in Rural India",
+      "registry": "ICR",
+      "url": null,
+      "country": "India",
+      "state": null,
+      "category": "Forestry",
+      "methodologies": [
+        "AR-AMS0007"
+      ],
+      "vintages": [
+        2023,
+        2022,
+        2021
+      ],
+      "hasSupply": true,
+      "priceUSD": 18.2,
+      "supply": 0
+    },
+    {
+      "key": "VCS-982",
+      "projectID": "982",
+      "name": "Combined Cycle Natural Gas Based Grid Connected Power Plant At Jegurupadu, India",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/982",
+      "country": "India",
+      "state": null,
+      "category": "Other",
+      "methodologies": [
+        "AM0029"
+      ],
+      "vintages": [
+        2010
+      ],
+      "hasSupply": true,
+      "priceUSD": 2.8,
+      "supply": 0
+    },
+    {
+      "key": "VCS-68",
+      "projectID": "68",
+      "name": "119.8 MW Natural Gas Based Combined Cycle Power Plant, At Tanjavur, Tamilnadu By M/S Aban Power Company Limited",
+      "registry": "VCS",
+      "url": "https://registry.verra.org/app/projectDetail/VCS/68",
+      "country": "India",
+      "state": null,
+      "category": "Other",
+      "methodologies": [
+        "AM0029"
+      ],
+      "vintages": [
+        2010
+      ],
+      "hasSupply": true,
+      "priceUSD": 2.8,
+      "supply": 0
+    }
+  ]
+}

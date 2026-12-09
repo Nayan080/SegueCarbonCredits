@@ -210,9 +210,9 @@ function fastTrackHighlights() {
   </section>`;
 }
 
-export function ExperienceHome(calculator = '') {
+export function ExperienceHome(calculator = '', market = '') {
   return `<main id="main-content" tabindex="-1" class="exp-home">${CinematicHero()}
-    ${fastTrackHighlights()}
+    ${market}${fastTrackHighlights()}
     <section class="exp-wrap exp-section audit-home-entry">
       <div class="exp-section-heading"><h2>${htmlText("Where are you")} <em>${htmlText("starting from?")}</em></h2></div>
       <div class="audit-audiences">

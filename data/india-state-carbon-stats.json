@@ -1,0 +1,1116 @@
+{
+  "metadata": {
+    "lastSyncedAt": "2026-12-09T07:22:49.280Z",
+    "carbonmarkFetchedAt": "2026-12-09T07:22:49.280Z",
+    "sources": [
+      "https://api.carbonmark.com/carbonProjects?country=India"
+    ],
+    "license": "CC BY 4.0 (derived summary)",
+    "unassignedProjects": 23
+  },
+  "states": [
+    {
+      "stateSlug": "andhra-pradesh",
+      "stateName": "Andhra Pradesh",
+      "projectCount": 8,
+      "registriesBreakdown": {
+        "VCS": 7,
+        "UCR": 1
+      },
+      "topMethodologies": {
+        "AM0029": 3,
+        "ACM0002": 4,
+        "AMS-ID": 1
+      },
+      "totalSupplyOrIssued": 941.953464,
+      "supplyRecords": 8,
+      "sampleVerifiedProjects": [
+        {
+          "key": "VCS-837",
+          "name": "Natural Gas Based Combined Cycle Power Generation, At Kothapeta, East Godavari, Andhra Pradesh, India",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/837",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-1985",
+          "name": "100 MW Bundled Wind Power Project In Anantapuram, Andhra Pradesh",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1985",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-1792",
+          "name": "Ghani Solar Renewable Power Project By Greenko Group",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1792",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-1291",
+          "name": "Hydro Power Project In Backward District Of Andhra Pradesh, India",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1291",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-1261",
+          "name": "Grid Connected Electricity Generation Using Natural Gas By Lanco Kondapalli Power Limited",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1261",
+          "registry": "VCS"
+        }
+      ],
+      "projects": [
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AM0029"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AM0029"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AM0029"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "AMS-ID"
+          ]
+        }
+      ]
+    },
+    {
+      "stateSlug": "arunachal-pradesh",
+      "stateName": "Arunachal Pradesh",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "assam",
+      "stateName": "Assam",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "bihar",
+      "stateName": "Bihar",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "chhattisgarh",
+      "stateName": "Chhattisgarh",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "goa",
+      "stateName": "Goa",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "gujarat",
+      "stateName": "Gujarat",
+      "projectCount": 8,
+      "registriesBreakdown": {
+        "VCS": 5,
+        "UCR": 3
+      },
+      "topMethodologies": {
+        "AMS-I.D.": 3,
+        "AMS-ID": 5,
+        "ACM0002": 3
+      },
+      "totalSupplyOrIssued": 110561.27139343525,
+      "supplyRecords": 8,
+      "sampleVerifiedProjects": [
+        {
+          "key": "VCS-1079",
+          "name": "Bundled Wind Power Project In Jamnagar, Gujarat",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1079",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-631",
+          "name": "13.25 MW Wind Power Generation By Rmtl, In Kutch, Gujarat",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/631",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-1578",
+          "name": "15 MW Solar Photovoltaic Power Project At Gujarat",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1578",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-1190",
+          "name": "Wind Power Project In Gujarat",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1190",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-292",
+          "name": "150 MW Grid Connected Wind Power Based Electricity Generation Project In Gujarat, India.",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/292",
+          "registry": "VCS"
+        }
+      ],
+      "projects": [
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        }
+      ]
+    },
+    {
+      "stateSlug": "haryana",
+      "stateName": "Haryana",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "himachal-pradesh",
+      "stateName": "Himachal Pradesh",
+      "projectCount": 6,
+      "registriesBreakdown": {
+        "VCS": 4,
+        "UCR": 2
+      },
+      "topMethodologies": {
+        "ACM0002": 3,
+        "AMS-I.D.": 1,
+        "AMS-ID": 3
+      },
+      "totalSupplyOrIssued": 11750.99,
+      "supplyRecords": 6,
+      "sampleVerifiedProjects": [
+        {
+          "key": "VCS-92",
+          "name": "300MW Hydropower Project By JHPL",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/92",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-1742",
+          "name": "Hydroelectric Project In Kinnaur District In Himachal Pradesh",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1742",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-493",
+          "name": "5 MW Brahm Ganga Hydro – Electric Project At Kullu District Of Himachal Pradesh, India",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/493",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-2026",
+          "name": "Allain Duhangan Hydroelectric Project (ADHP)",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/2026",
+          "registry": "VCS"
+        }
+      ],
+      "projects": [
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        }
+      ]
+    },
+    {
+      "stateSlug": "jharkhand",
+      "stateName": "Jharkhand",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "karnataka",
+      "stateName": "Karnataka",
+      "projectCount": 10,
+      "registriesBreakdown": {
+        "VCS": 6,
+        "UCR": 4
+      },
+      "topMethodologies": {
+        "AMS-I.D.": 4,
+        "AMS-ID": 4,
+        "ACM0002": 6
+      },
+      "totalSupplyOrIssued": 91527.90268550081,
+      "supplyRecords": 10,
+      "sampleVerifiedProjects": [
+        {
+          "key": "VCS-927",
+          "name": "13.75 MW Wind Power Project In Davangere, Karnataka, India",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/927",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-619",
+          "name": "15 MW Grid Connected Renewable Energy Wind Turbine In Karnataka",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/619",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-51",
+          "name": "29.70 MW Wind Power Project In Karnataka India",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/51",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-265",
+          "name": "4.5 MW Grouped Small Hydropower Projects For Grid System By Bhoruka Power Corporation Limited In Karnataka State, India.",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/265",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-132",
+          "name": "9 MW Neria Hyrdroelectric Project, Karnataka, India",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/132",
+          "registry": "VCS"
+        }
+      ],
+      "projects": [
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "ACM0002"
+          ]
+        }
+      ]
+    },
+    {
+      "stateSlug": "kerala",
+      "stateName": "Kerala",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "madhya-pradesh",
+      "stateName": "Madhya Pradesh",
+      "projectCount": 1,
+      "registriesBreakdown": {
+        "VCS": 1
+      },
+      "topMethodologies": {
+        "AMS-III.Z": 1,
+        "AMS-IIIZ": 1
+      },
+      "totalSupplyOrIssued": 0,
+      "supplyRecords": 1,
+      "sampleVerifiedProjects": [
+        {
+          "key": "VCS-1549",
+          "name": "AAC Block Project By Aerocon Buildwell PVt. Ltd. (Ekiesl- June 2016-02)",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1549",
+          "registry": "VCS"
+        }
+      ],
+      "projects": [
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-III.Z",
+            "AMS-IIIZ"
+          ]
+        }
+      ]
+    },
+    {
+      "stateSlug": "maharashtra",
+      "stateName": "Maharashtra",
+      "projectCount": 8,
+      "registriesBreakdown": {
+        "VCS": 5,
+        "UCR": 3
+      },
+      "topMethodologies": {
+        "AMS-I.D.": 3,
+        "AMS-ID": 5,
+        "ACM0002": 3
+      },
+      "totalSupplyOrIssued": 178421.43041428723,
+      "supplyRecords": 8,
+      "sampleVerifiedProjects": [
+        {
+          "key": "VCS-870",
+          "name": "Wind Power Project By M/S Chhotabhai Jethabhai Patel & Co. (CJP) At Sinnar, Maharashtra",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/870",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-1693",
+          "name": "Wind Power Project In Maharashtra State, India",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1693",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-1671",
+          "name": "Wind Based Power Generation By Panama Wind Energy Private Limited In Maharashtra, India",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1671",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-566",
+          "name": "10 MW Wind Power Project In Maharashtra By Deepak Fertilizers And Petrochemicals Corporation Limited",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/566",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-1525",
+          "name": "Wind Power Project At Jaibhim By SIIL",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1525",
+          "registry": "VCS"
+        }
+      ],
+      "projects": [
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        }
+      ]
+    },
+    {
+      "stateSlug": "manipur",
+      "stateName": "Manipur",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "meghalaya",
+      "stateName": "Meghalaya",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "mizoram",
+      "stateName": "Mizoram",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "nagaland",
+      "stateName": "Nagaland",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "odisha",
+      "stateName": "Odisha",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "punjab",
+      "stateName": "Punjab",
+      "projectCount": 2,
+      "registriesBreakdown": {
+        "VCS": 2
+      },
+      "topMethodologies": {
+        "AMS-III.M.": 1,
+        "AMS-IIIM": 1,
+        "AMS-I.C.": 1,
+        "AMS-IC": 1
+      },
+      "totalSupplyOrIssued": 0,
+      "supplyRecords": 2,
+      "sampleVerifiedProjects": [
+        {
+          "key": "VCS-614",
+          "name": "Chemical Recovery Project At Satia Industries Ltd. (Sil), Formerly Known As Satia Paper Mills Limited Village Rupana, Punjab",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/614",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-1160",
+          "name": "6.5 MW Cogeneration Project In Akbarpur, Punjab",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1160",
+          "registry": "VCS"
+        }
+      ],
+      "projects": [
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-III.M.",
+            "AMS-IIIM"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.C.",
+            "AMS-IC"
+          ]
+        }
+      ]
+    },
+    {
+      "stateSlug": "rajasthan",
+      "stateName": "Rajasthan",
+      "projectCount": 7,
+      "registriesBreakdown": {
+        "VCS": 5,
+        "UCR": 2
+      },
+      "topMethodologies": {
+        "AMS-I.D.": 3,
+        "AMS-ID": 4,
+        "ACM0002": 3
+      },
+      "totalSupplyOrIssued": 5203.829287990731,
+      "supplyRecords": 7,
+      "sampleVerifiedProjects": [
+        {
+          "key": "VCS-499",
+          "name": "Positive Climate Care 4.67 MW Bundled Grid Connected Wind Power Project Activity In Jaisalmer, Rajasthan, India",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/499",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-1781",
+          "name": "MRMPL Wind Power Project",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1781",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-1203",
+          "name": "Suzlon 8.40 MW Wind Power Project",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1203",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-1021",
+          "name": "Grid Connected Wind Power Project By M/S. D. J. Malpani In Rajasthan",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1021",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-1195",
+          "name": "Wind Power Project In Rajasthan",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1195",
+          "registry": "VCS"
+        }
+      ],
+      "projects": [
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        }
+      ]
+    },
+    {
+      "stateSlug": "sikkim",
+      "stateName": "Sikkim",
+      "projectCount": 1,
+      "registriesBreakdown": {
+        "VCS": 1
+      },
+      "topMethodologies": {
+        "ACM0002": 1
+      },
+      "totalSupplyOrIssued": 677668.99,
+      "supplyRecords": 1,
+      "sampleVerifiedProjects": [
+        {
+          "key": "VCS-766",
+          "name": "Teesta- V Hydro Power Project In Sikkim",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/766",
+          "registry": "VCS"
+        }
+      ],
+      "projects": [
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        }
+      ]
+    },
+    {
+      "stateSlug": "tamil-nadu",
+      "stateName": "Tamil Nadu",
+      "projectCount": 5,
+      "registriesBreakdown": {
+        "VCS": 3,
+        "UCR": 2
+      },
+      "topMethodologies": {
+        "AMS-I.D.": 2,
+        "AMS-ID": 2,
+        "ACM0002": 3
+      },
+      "totalSupplyOrIssued": 55360.40418076449,
+      "supplyRecords": 5,
+      "sampleVerifiedProjects": [
+        {
+          "key": "VCS-682",
+          "name": "Wind Power Project At Anthiyur, Tamil Nadu",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/682",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-1768",
+          "name": "216 MWac Kamuthi Solar Power Project",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/1768",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-498",
+          "name": "Grid-Connected Wind Electricity Generation Project In Tamil Nadu, India",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/498",
+          "registry": "VCS"
+        }
+      ],
+      "projects": [
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "UCR",
+          "methodologies": [
+            "ACM0002"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        }
+      ]
+    },
+    {
+      "stateSlug": "telangana",
+      "stateName": "Telangana",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "tripura",
+      "stateName": "Tripura",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "uttar-pradesh",
+      "stateName": "Uttar Pradesh",
+      "projectCount": 1,
+      "registriesBreakdown": {
+        "VCS": 1
+      },
+      "topMethodologies": {
+        "ACM0006": 1
+      },
+      "totalSupplyOrIssued": 0,
+      "supplyRecords": 1,
+      "sampleVerifiedProjects": [
+        {
+          "key": "VCS-624",
+          "name": "15 MW Biomass Residue Based Power Project At Ghazipur, India",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/624",
+          "registry": "VCS"
+        }
+      ],
+      "projects": [
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0006"
+          ]
+        }
+      ]
+    },
+    {
+      "stateSlug": "uttarakhand",
+      "stateName": "Uttarakhand",
+      "projectCount": 2,
+      "registriesBreakdown": {
+        "VCS": 2
+      },
+      "topMethodologies": {
+        "AMS-I.D.": 1,
+        "AMS-ID": 1,
+        "ACM0002": 1
+      },
+      "totalSupplyOrIssued": 0,
+      "supplyRecords": 2,
+      "sampleVerifiedProjects": [
+        {
+          "key": "VCS-274",
+          "name": "Hanuman Ganga Hydro (4.95 MW) Plant At Uttarakhand",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/274",
+          "registry": "VCS"
+        },
+        {
+          "key": "VCS-173",
+          "name": "Vishnuprayag Hydro-Electric Project (Vhep) By Jaiprakash Power Ventures Ltd.(Jpvl)",
+          "url": "https://registry.verra.org/app/projectDetail/VCS/173",
+          "registry": "VCS"
+        }
+      ],
+      "projects": [
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "AMS-I.D.",
+            "AMS-ID"
+          ]
+        },
+        {
+          "registry": "VCS",
+          "methodologies": [
+            "ACM0002"
+          ]
+        }
+      ]
+    },
+    {
+      "stateSlug": "west-bengal",
+      "stateName": "West Bengal",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "andaman-and-nicobar-islands",
+      "stateName": "Andaman and Nicobar Islands",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "chandigarh",
+      "stateName": "Chandigarh",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "dadra-and-nagar-haveli-and-daman-and-diu",
+      "stateName": "Dadra and Nagar Haveli and Daman and Diu",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "delhi",
+      "stateName": "Delhi",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "jammu-and-kashmir",
+      "stateName": "Jammu and Kashmir",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "ladakh",
+      "stateName": "Ladakh",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "lakshadweep",
+      "stateName": "Lakshadweep",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    },
+    {
+      "stateSlug": "puducherry",
+      "stateName": "Puducherry",
+      "projectCount": 0,
+      "registriesBreakdown": {},
+      "topMethodologies": {},
+      "totalSupplyOrIssued": null,
+      "supplyRecords": 0,
+      "sampleVerifiedProjects": [],
+      "projects": []
+    }
+  ]
+}
