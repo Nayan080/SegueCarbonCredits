@@ -7,6 +7,9 @@ import { eligibilityRules, fastTrack, GOLD_BIOCHAR_URL, oemTrack, programmeDiscl
 import { assetTypes, operatingStages, preliminaryFit, telemetryOptions } from './intake.js';
 import { htmlText, t } from './i18n.js';
 import { heroAvif, heroSizes, heroWebp } from './hero-image.js';
+import { calculatorSection } from './calculator-view.js';
+import { marketTicker } from './price-ticker.js';
+import { verifierCTA } from './market-tools.js';
 
 const fieldPhoto = '/public/kerala-fields.webp';
 const number = i => String(i + 1).padStart(2, '0');
@@ -23,7 +26,6 @@ export function CinematicHero() {
     <div class="exp-hero-copy"><span class="exp-kicker">${htmlText('Carbon projects in India')}</span>
       <h1>${htmlText('Digital MRV and')} <em>${htmlText('grouped carbon projects')}</em></h1>
       <p>${htmlText('SegueCarbonCredits is a Digital MRV (dMRV) and grouped-project aggregation platform for small and mid-sized Indian CBG and biogas plants, biomass boilers, biochar kilns and commercial EV fleets. Group similar assets and plan to collect IoT, meter and satellite evidence where the methodology permits.')}</p>
-      <p class="market-hero-note">${htmlText('Grouped projects can share verification costs. The ₹25L–₹80L standalone audit range is a planning estimate.')}</p>
       <div class="exp-actions">${action('/assessment','Start a preliminary assessment')}${action('/process','See how it works',true)}</div>
     </div>
     <figure class="exp-hero-scene">
@@ -122,19 +124,8 @@ export function ProjectExplorer(projects, requested = typeof location === 'undef
   const choices = new Map(explorerChoices.map(choice=>[choice.anchor,choice]));
   return `<section class="exp-wrap pathway-directory" id="project-explorer">
     <header class="pathway-intro"><h1>${htmlText('Explore project')} <em>${htmlText('pathways.')}</em></h1>
-      <p>${htmlText('Choose an activity to see relevant resources, documents and requirements. Eligibility depends on the applicable methodology and technical review.')}</p></header>
-    <section aria-labelledby="priority-pathways" class="pathway-featured">
-      <div class="pathway-section-heading"><h2 id="priority-pathways">${htmlText('Fast-Track Green Assets')}</h2>
-        <a class="exp-text-link" href="#all-pathways">${htmlText('All pathways')} <span aria-hidden="true">↓</span></a></div>
-      <p>${htmlText(fastTrackTarget)}</p>
-      <div class="pathway-feature-grid">${fastTrack.map(item=>{
-        const choice = choices.get(item.id);
-        return `<article class="pathway-feature"><a data-link href="${pathwayLink(choice)}" aria-labelledby="featured-${item.id}">
-          <img src="/public/pathways/${choice.image}.jpg" width="960" height="640" loading="lazy" decoding="async" alt="">
-          <div class="pathway-feature-copy"><h3 id="featured-${item.id}">${htmlText(item.title)}</h3><p>${htmlText(item.detail)}</p>
-          <span class="pathway-card-action">${htmlText('Review requirements')} <span aria-hidden="true">↗</span></span></div></a></article>`;
-      }).join('')}</div>
-    </section>
+      <p>${htmlText('Choose an activity to see relevant resources, documents and requirements. Eligibility depends on the applicable methodology and technical review.')}</p>
+      <a class="exp-text-link" href="#all-pathways">${htmlText('All pathways')} <span aria-hidden="true">↓</span></a></header>
     <section id="all-pathways" class="pathway-catalog" aria-labelledby="all-pathways-title">
       <h2 id="all-pathways-title">${htmlText('All pathways')}</h2>
       <nav aria-label="${htmlText('Project category')}" class="pathway-jumps">${pathwayGroups.map(([id,label])=>`<a href="#pathways-${id}">${htmlText(label)}</a>`).join('')}</nav>
@@ -144,6 +135,17 @@ export function ProjectExplorer(projects, requested = typeof location === 'undef
           return `<li><a href="${pathwayLink(choice)}" data-link><span><strong>${htmlText(pathwayTitle(choice))}</strong>
             <small>${htmlText(choice.resource)}</small></span><span aria-hidden="true">↗</span></a></li>`;
         }).join('')}</ul></section>`).join('')}</div>
+    </section>
+    <section aria-labelledby="priority-pathways" class="pathway-featured">
+      <div class="pathway-section-heading"><h2 id="priority-pathways">${htmlText('Fast-Track Green Assets')}</h2></div>
+      <p>${htmlText(fastTrackTarget)}</p>
+      <div class="pathway-feature-grid">${fastTrack.map(item=>{
+        const choice = choices.get(item.id);
+        return `<article class="pathway-feature"><a data-link href="${pathwayLink(choice)}" aria-labelledby="featured-${item.id}">
+          <img src="/public/pathways/${choice.image}.jpg" width="960" height="640" loading="lazy" decoding="async" alt="">
+          <div class="pathway-feature-copy"><h3 id="featured-${item.id}">${htmlText(item.title)}</h3><p>${htmlText(item.detail)}</p>
+          <span class="pathway-card-action">${htmlText('Review requirements')} <span aria-hidden="true">↗</span></span></div></a></article>`;
+      }).join('')}</div>
     </section>
     <details class="pathway-rules"><summary>${htmlText('3 Key Eligibility Rules (Read Before Applying)')}</summary>${eligibilityRules({showHeading:false})}</details>
   </section>`;
@@ -207,12 +209,14 @@ function fastTrackHighlights() {
       <h3>${htmlText(item.title)}</h3><strong translate="no">${item.method}</strong><p>${htmlText(item.detail)}</p>
       ${action(`/opportunities#${item.id}`,'Review requirements')}
     </article>`).join('')}</div>
+    <div class="audit-reference-links">
+      <a data-link href="/locations">${htmlText("Explore opportunities by state")} <span aria-hidden="true">↗</span></a>
+    </div>
   </section>`;
 }
 
-export function ExperienceHome(calculator = '', market = '') {
+export function ExperienceHome() {
   return `<main id="main-content" tabindex="-1" class="exp-home">${CinematicHero()}
-    ${market}${fastTrackHighlights()}
     <section class="exp-wrap exp-section audit-home-entry">
       <div class="exp-section-heading"><h2>${htmlText("Where are you")} <em>${htmlText("starting from?")}</em></h2></div>
       <div class="audit-audiences">
@@ -221,15 +225,17 @@ export function ExperienceHome(calculator = '', market = '') {
         <article><h3>${htmlText("I’m exploring credits to buy")}</h3><p>${htmlText("Understand what buyers review and share your requirements privately.")}</p>${action('/buyers','Explore buyer engagement')}</article>
       </div>
     </section>
-    ${calculator}<section class="audit-trust"><div class="exp-wrap exp-section audit-trust-grid">
+    <div class="exp-wrap home-market">${marketTicker()}${verifierCTA()}</div>
+    ${fastTrackHighlights()}
+    <section class="audit-trust"><div class="exp-wrap exp-section audit-trust-grid">
       <div class="exp-section-heading"><h2>${htmlText("Evidence comes")} <em>${htmlText("before estimates.")}</em></h2><p>${htmlText("Land area alone can’t tell you how many credits a project might generate. The project needs an applicable method, defensible records and independent review.")}</p></div>
       <div class="audit-reference-links">
         <a data-link href="/learn">${htmlText("Learn what a carbon credit represents")} <span aria-hidden="true">↗</span></a>
-        <a data-link href="/locations">${htmlText("Explore opportunities by state")} <span aria-hidden="true">↗</span></a>
         <a data-link href="/measurement">${htmlText("See how outcomes are measured")} <span aria-hidden="true">↗</span></a>
         <a data-link href="/calculator">${htmlText("Calculate a scenario with your own assumptions")} <span aria-hidden="true">↗</span></a>
       </div>
     </div></section>
+    ${calculatorSection({landing:true})}
   </main>`;
 }
 

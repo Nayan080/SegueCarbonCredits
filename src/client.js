@@ -16,14 +16,14 @@ import { htmlText, locale, observeView, savedLanguage, setLanguage, t } from './
 import { bindLanguagePicker } from './language-picker.js';
 import { bindFieldInfo } from './field-info.js';
 import { stateNames, states } from './india-states.js';
-import { bindMarketTools, marketTicker, offerPage, registryDirectory, statePage, stateSlugForPath, verifierCTA } from './market-tools.js';
+import { bindMarketTools, marketTicker, offerPage, locationsPage, statePage, stateSlugForPath } from './market-tools.js';
 import { bindEstimators,calculatorHub } from './calculator-tools.js';
 import { bindWidgets,widgetsPage } from './widget-page.js';
 import { guidesPage } from './compliance-guides.js';
 import { toolHtml as growth } from './tools-copy.js';
 import { pageStructuredData,structuredDataJSON } from './page-structured.js';
 import { areaToSquareMetres, areaUnits, BEE_METHODS_URL, BEE_FRAMEWORK_URL, BEE_PROCEDURE_URL, BEE_NOTIFICATION_URL, METHOD_REVIEWED, pathwayIntelligence } from './project-data.js';
-import { ExperienceHome, AboutExperience, AnimatedProcessDiagram, CarbonLifecycle, ProjectExplorer, IndiaOpportunityMap, CarbonMeasurementVisual, LandownerJourney, BuyerEcosystem, bindExperience } from './experience.js';
+import { ExperienceHome, AboutExperience, AnimatedProcessDiagram, CarbonLifecycle, ProjectExplorer, CarbonMeasurementVisual, LandownerJourney, BuyerEcosystem, bindExperience } from './experience.js';
 window.SCC_CONFIG ??= publicConfig;
 const config = window.SCC_CONFIG;
 const supaUrl = config.supabaseUrl || '';
@@ -116,7 +116,6 @@ function relocateLegacySection() {
 const btn = (to,label,cls='button button-dark')=>link(to,`${htmlText(label)}<span aria-hidden="true">${icon('arrow')}</span>`,cls);
 const badge=(text)=>`<span class="eyebrow"><i></i>${text}</span>`;
 const arrow='↗';
-function home() { return ExperienceHome(calculatorSection({landing:true}),marketTicker()+verifierCTA()); }
 function learnPage() {
   return `<main class="exp-route"><article class="shell audit-learning">
     <header class="audit-page-intro audit-standalone"><h1>${htmlText("Carbon credits,")} <em>${htmlText("in plain language.")}</em></h1>
@@ -151,7 +150,7 @@ async function loadPublishedArticles() {
   }
 }
 function opportunitiesPage() {
-  return `<main class="exp-route">${marketTicker()}${ProjectExplorer(projects)}</main>`;
+  return `<main class="exp-route">${ProjectExplorer(projects)}${marketTicker()}</main>`;
 }
 function processPage() {
   return `<main class="exp-route"><section class="shell audit-process-intro">
@@ -171,11 +170,58 @@ function measurementPage() {
 function frameworkPage(){
   const date = value => new Intl.DateTimeFormat(`${locale}-IN`, { dateStyle:'long', timeZone:'UTC' }).format(new Date(value+' UTC'));
   const methods=[['BM EN01.001','Grid-connected renewable electricity'],['BM EN01.002','Hydrogen production from electrolysis of water'],['BM IN02.001','Industrial energy efficiency and fuel switching'],['BM IN02.002','Hydrogen production using methane from biogas'],['BM WA03.001','Landfill methane recovery'],['BM WA03.002','Flaring or use of landfill gas'],['BM AG04.001','Methane recovery from livestock/manure at households and small farms'],['BM FR05.001','Afforestation/reforestation of degraded mangrove habitats'],['BM FR05.002','Afforestation/reforestation of lands except wetlands'],['BM AG04.002','Emission reduction through improved rice management'],['BM WA03.003','Production of compressed bio-gas (CBG)'],['BM EN01.003','Electricity and heat generation from biomass']];return `<main><section class="page-hero shell">${badge(htmlText('India first · source review {date}',{date:date(METHOD_REVIEWED)}))}<h1>${htmlText("India’s carbon market.")}<br><em>${htmlText("Rules matter.")}</em></h1><p>${htmlText("India’s Carbon Credit Trading Scheme (CCTS) includes compliance and offset mechanisms. The Bureau of Energy Efficiency (BEE) publishes procedures and applicable methodologies. Check official sources for current scope.")}</p></section><section class="section shell framework-cards"><article><span class="card-number">01 ↗</span><h2>${htmlText("Bureau of Energy Efficiency")}</h2><p>${htmlText("BEE administers the scheme and publishes project procedures and methodologies for the offset mechanism.")}</p><a rel="noopener" target="_blank" href="${BEE_FRAMEWORK_URL}" class="text-link">${htmlText("Official BEE carbon market page ↗")}</a></article><article><span class="card-number">02 ↗</span><h2>${htmlText("Project route")}</h2><p>${htmlText("Project proponent prepares project design; an accredited carbon verification agency validates and verifies; the administrator reviews registration and issuance under the procedure.")}</p><a rel="noopener" target="_blank" href="${BEE_PROCEDURE_URL}" class="text-link">${htmlText("Current offset procedure ↗")}</a></article><article><span class="card-number">03 ↗</span><h2>${htmlText("Segue’s role")}</h2><p>${htmlText('Segue groups eligible assets and organises monitoring evidence for independent review.')} ${htmlText(programmeDisclaimer)}</p></article></section>${tradingRules()}<section class="section shell"><div class="section-heading"><div>${badge('BEE catalogue · 12 listed methods')}<h2>${htmlText("Published methodologies")}<br><em>${htmlText("have defined scopes.")}</em></h2></div><p>${htmlText('Checked {reviewed}. The catalogue page was last updated {published}. Confirm status and detailed criteria at BEE before decisions.',{reviewed:date(METHOD_REVIEWED),published:date('7 July 2026')})}</p></div><div class="method-list">${methods.map(([c,t])=>`<div><span>${c}</span><b>${t}</b><i>${htmlText("Listed by BEE")}</i></div>`).join('')}</div><p class="source-note">${htmlText('A listed method is not proof that a specific project qualifies. Method availability and scope can change.')} ${htmlText(programmeDisclaimer)}</p></section><section class="section shell official-links"><h2>${htmlText("Read the source material")}</h2><a target="_blank" rel="noopener" href="${BEE_FRAMEWORK_URL}">${htmlText("BEE · Indian Carbon Market ↗")}</a><a target="_blank" rel="noopener" href="${BEE_PROCEDURE_URL}">${htmlText("BEE · Offset procedure ↗")}</a><a target="_blank" rel="noopener" href="${BEE_METHODS_URL}">${htmlText("BEE · Methodology catalogue ↗")}</a><a target="_blank" rel="noopener" href="${BEE_NOTIFICATION_URL}">${htmlText("Ministry of Power · CCTS notification ↗")}</a><small>${htmlText('Reviewed {date}. Regulatory information can change; check official sources before relying on it.',{date:date(METHOD_REVIEWED)})}</small></section></main>`;}
-function locationsPage() {
-  return `<main class="exp-route">${registryDirectory()}${IndiaOpportunityMap({heading:'h2'})}</main>`;
+
+function buyersPage() {
+  return `<main class="exp-route buyer-page">
+    <div class="shell buyer-lead">
+      <section class="page-hero buyer-intro">
+        ${badge('For potential project owners & buyers')}
+        <h1>${htmlText("Good credits start")}<br>${htmlText("with")} <em>${htmlText("good questions.")}</em></h1>
+        <p>${htmlText("Review the programme, vintage and evidence before deciding how to acquire or use credits. Domestic CCCs and voluntary credits follow different rules.")}</p>
+      </section>
+      <section class="section buyer-inquiry-section">
+        <div><span class="eyebrow"><i></i>${htmlText("FOR CREDIT BUYERS")}</span>
+          <h2>${htmlText("Tell us what you’re")}<br><em>${htmlText("looking for.")}</em></h2>
+          <p>${htmlText("Share general requirements to open a conversation. We do not publish buyer contacts or promise a matching project.")}</p>
+        </div>
+        <form id="buyer-inquiry-form" class="contact-form buyer-inquiry-form">
+          ${field('name','Your name','text',true,'autocomplete="name" maxlength="180"')}
+          ${field('organization','Organization','text',true,'autocomplete="organization" maxlength="180"')}
+          ${field('email','Work email','email',true,'autocomplete="email" maxlength="240"')}
+          ${selectField('buyer_type','I am a',['Corporate buyer','Compliance entity','Project aggregator','Trader or intermediary','International organization','Other'],true)}
+          ${areaField('requirements','Credit type, programme or timing you are exploring',true,'maxlength="2000"')}
+          <label class="consent"><input name="consent" type="checkbox" required><span>${htmlText("I agree to the")} <a data-link href="/privacy">${htmlText("Privacy Policy")}</a> ${htmlText("and consent to a response. No buyer details will be made public.")}</span></label>
+          <button class="button button-dark" type="submit">${htmlText("Send a buyer enquiry")} <span>↗</span></button>
+          <p id="buyer-feedback" role="status"></p>
+        </form>
+      </section>
+    </div>
+    <section class="section shell buyer-hero">
+      <div class="buyer-note"><span>${htmlText("01 — THE MARKET")}</span>
+        <h2>${htmlText("What a buyer may look for.")}</h2>
+        <ul>
+          <li>${htmlText("Programme and methodology fit")}</li><li>${htmlText("Independent verification & registry record")}</li>
+          <li>${htmlText("Credit vintage and delivery schedule")}</li><li>${htmlText("Environmental and social safeguards")}</li>
+          <li>${htmlText("Ownership, claims and transfer rights")}</li><li>${htmlText("Price, volume, fees and contract terms")}</li>
+        </ul>
+      </div>
+      <div class="buyer-copy"><span class="eyebrow"><i></i>${htmlText("Buyer categories")}</span>
+        <h2>${htmlText("Many kinds of organizations participate.")}</h2>
+        <p>${htmlText("Corporate climate programmes, compliance entities where permitted, traders, project aggregators and international organizations may seek credits under rules that apply to their intended use.")}</p>
+        <p>${htmlText("SegueCarbonCredits prepares grouped-project evidence for due diligence. Domestic CCC trades must use the CERC-permitted route. Voluntary purchases depend on programme rules and authorization to share project information.")}</p>
+        ${btn('/buyers#buyer-inquiry-form','Discuss a buyer enquiry','button button-dark')}
+      </div>
+    </section>
+    ${tradingRules()}${BuyerEcosystem()}
+    <section class="section shell">
+      <div class="section-heading"><div>${badge('Shared vocabulary')}<h2>${htmlText("Terms buyers use,")}<br><em>${htmlText("in plain language.")}</em></h2></div></div>
+      <div class="buyer-terms">${[['Vintage','The year the credited climate outcome occurred.'],['Co-benefits','Other social or ecological outcomes, where evidenced and relevant.'],['Due diligence','A buyer’s review of project evidence, rights, quality and claims.'],['Retirement','A registry action that removes a credit from circulation for a stated use.'],['Offtake','A contract to purchase credits under agreed future delivery terms.'],['Price factors','Programme, quality, vintage, volume, delivery, demand and contract terms.']].map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('')}</div>
+    </section>
+    <section class="final-cta"><span class="eyebrow eyebrow-light"><i></i>${htmlText("Transparency before a transaction")}</span>
+    <h2>${htmlText("Explore the opportunity.")}<br>${htmlText("Understand the terms.")}</h2>${btn('/assessment','Discuss your project','button button-cream')}</section>
+  </main>`;
 }
 
-function buyersPage(){return `<main><section class="page-hero shell">${badge('For potential project owners & buyers')}<h1>${htmlText("Good credits start")}<br>${htmlText("with")} <em>${htmlText("good questions.")}</em></h1><p>${htmlText("Review the programme, vintage and evidence before deciding how to acquire or use credits. Domestic CCCs and voluntary credits follow different rules.")}</p></section>${tradingRules()}<section class="section shell buyer-hero"><div class="buyer-note"><span>${htmlText("01 — THE MARKET")}</span><h2>${htmlText("What a buyer may look for.")}</h2><ul><li>${htmlText("Programme and methodology fit")}</li><li>${htmlText("Independent verification & registry record")}</li><li>${htmlText("Credit vintage and delivery schedule")}</li><li>${htmlText("Environmental and social safeguards")}</li><li>${htmlText("Ownership, claims and transfer rights")}</li><li>${htmlText("Price, volume, fees and contract terms")}</li></ul></div><div class="buyer-copy"><span class="eyebrow"><i></i>${htmlText("Buyer categories")}</span><h2>${htmlText("Many kinds of organizations participate.")}</h2><p>${htmlText("Corporate climate programmes, compliance entities where permitted, traders, project aggregators and international organizations may seek credits under rules that apply to their intended use.")}</p><p>${htmlText("SegueCarbonCredits prepares grouped-project evidence for due diligence. Domestic CCC trades must use the CERC-permitted route. Voluntary purchases depend on programme rules and authorization to share project information.")}</p>${btn('/buyers#buyer-inquiry-form','Discuss a buyer enquiry','button button-dark')}</div></section><section class="section shell"><div class="section-heading"><div>${badge('Shared vocabulary')}<h2>${htmlText("Terms buyers use,")}<br><em>${htmlText("in plain language.")}</em></h2></div></div><div class="buyer-terms">${[['Vintage','The year the credited climate outcome occurred.'],['Co-benefits','Other social or ecological outcomes, where evidenced and relevant.'],['Due diligence','A buyer’s review of project evidence, rights, quality and claims.'],['Retirement','A registry action that removes a credit from circulation for a stated use.'],['Offtake','A contract to purchase credits under agreed future delivery terms.'],['Price factors','Programme, quality, vintage, volume, delivery, demand and contract terms.']].map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('')}</div></section><section class="section shell buyer-inquiry-section"><div><span class="eyebrow"><i></i>${htmlText("FOR CREDIT BUYERS")}</span><h2>${htmlText("Tell us what you’re")}<br><em>${htmlText("looking for.")}</em></h2><p>${htmlText("Share general requirements to open a conversation. We do not publish buyer contacts or promise a matching project.")}</p></div><form id="buyer-inquiry-form" class="contact-form buyer-inquiry-form">${field('name','Your name','text',true,'autocomplete="name" maxlength="180"')}${field('organization','Organization','text',true,'autocomplete="organization" maxlength="180"')}${field('email','Work email','email',true,'autocomplete="email" maxlength="240"')}${selectField('buyer_type','I am a',['Corporate buyer','Compliance entity','Project aggregator','Trader or intermediary','International organization','Other'],true)}${areaField('requirements','Credit type, programme or timing you are exploring',true,'maxlength="2000"')}<label class="consent"><input name="consent" type="checkbox" required><span>${htmlText("I agree to the")} <a data-link href="/privacy">${htmlText("Privacy Policy")}</a> ${htmlText("and consent to a response. No buyer details will be made public.")}</span></label><button class="button button-dark" type="submit">${htmlText("Send a buyer enquiry")} <span>↗</span></button><p id="buyer-feedback" role="status"></p></form></section><section class="final-cta"><span class="eyebrow eyebrow-light"><i></i>${htmlText("Transparency before a transaction")}</span><h2>${htmlText("Explore the opportunity.")}<br>${htmlText("Understand the terms.")}</h2>${btn('/assessment','Discuss your project','button button-cream')}</section></main>`;}
 function servicesPage() {
   const services = [
     ['Pre-commissioning screening','Check methodology fit, carbon rights and what evidence of prior consideration the programme requires.'],
@@ -205,9 +251,9 @@ function calculatorPage() {
           <p id="area-normalization" class="field-hint" role="status">${htmlText("Area is optional. It is only used for unit conversion.")}</p>
           <div id="methodology-summary" role="status"></div>
         </details>`;
-  return `<main class="exp-route">${marketTicker()}<section class="shell audit-page-intro audit-standalone"><h1>${htmlText("Estimate proceeds for")} <em>${htmlText("a grouped project.")}</em></h1>
+  return `<main class="exp-route"><section class="shell audit-page-intro audit-standalone"><h1>${htmlText("Estimate proceeds for")} <em>${htmlText("a grouped project.")}</em></h1>
     <p>${htmlText("Compare annual credit, price, development, monitoring and platform-fee assumptions in Indian rupees. Change any value to model your own scenario.")}</p></section>
-    ${calculatorSection({details})}<div class="shell audit-route-links">${link('/calculators',growth('calculators'),'exp-text-link')}${link('/opportunities','Compare project pathways ↗','exp-text-link')}${btn('/assessment','Request an assessment')}</div></main>`;
+    ${calculatorSection({details})}${marketTicker()}<div class="shell audit-route-links">${link('/calculators',growth('calculators'),'exp-text-link')}${link('/opportunities','Compare project pathways ↗','exp-text-link')}${btn('/assessment','Request an assessment')}</div></main>`;
 }
 
 function assessmentPage() {
@@ -311,13 +357,8 @@ function contactPage() {
 const legal=(kind)=>({privacy:`<h2>${htmlText("Information we collect")}</h2><p>${htmlText("When you submit an assessment or enquiry, we collect the contact, location and project information you choose to share, plus a reference number and the date and time of your submission. Please do not submit government ID numbers, bank details or sensitive personal data in your message.")}</p><h2>${htmlText("Why we use it")}</h2><p>${htmlText("We use your information to respond to your request, conduct a preliminary screening, coordinate project discussions you ask for and maintain security and audit records. We do not sell your personal data or publish your documents.")}</p><h2>${htmlText("Who may receive it")}</h2><p>${htmlText("We may share relevant project details with a technical partner only for a purpose we explain and with your permission. We do not share private buyer contacts or project documents publicly.")}</p><h2>${htmlText("Storage and choices")}</h2><p>${htmlText("Account documents are stored privately. Contact us to request access to your information, a correction or deletion. Legal and record-retention requirements may apply.")}</p><h2>${htmlText("Security and contact")}</h2><p>${htmlText("We use access controls and secure connections. No online system can promise absolute security. For a privacy request, contact")} <a href="mailto:${esc(emailTo)}">${esc(emailTo)}</a>.</p><p>${htmlText("Data protection obligations depend on applicable law and how information is used.")}</p>`,terms:`<h2>${htmlText("What the platform does")}</h2><p>${htmlText("SegueCarbonCredits provides information, preliminary screening and facilitation. It is not a carbon credit issuer, government authority, registry, legal adviser or independent validator.")}</p><h2>${htmlText("No eligibility or earnings promise")}</h2><p>${htmlText("Submitting an enquiry or using the calculator does not confirm that a project qualifies, will be registered, will generate credits, attract a buyer or produce revenue.")}</p><h2>${htmlText("Partners and agreements")}</h2><p>${htmlText("Technical studies, project development, validation, verification, registry and buyer transactions may involve separate providers and contracts. Scope, responsibilities, data sharing, fees and commissions must be agreed in writing before work begins.")}</p><h2>${htmlText("Your responsibilities")}</h2><p>${htmlText("Provide information you are authorized to share. Confirm land, asset and stakeholder rights before project work. Do not rely on website content as legal, financial, tax or investment advice.")}</p><h2>${htmlText("Updates and contact")}</h2><p>${htmlText("We may update educational content as sources change. If you have a question about these terms, contact")} <a href="mailto:${esc(emailTo)}">${esc(emailTo)}</a>.</p>`,disclaimer:`<h2>${htmlText("Independent facilitator")}</h2><p>${htmlText("SegueCarbonCredits is an independent intermediary and facilitation partner. We are not operated by, endorsed by or affiliated with the Government of India, BEE, a registry or a carbon-credit programme.")}</p><h2>${htmlText("Preliminary information only")}</h2><p>${htmlText("Educational pages describe general concepts. The calculator requires your own credit-volume, price and cost assumptions. Its arithmetic is not an eligibility decision, verified inventory, market quotation, offer or financial forecast.")}</p><h2>${htmlText("Costs and commissions")}</h2><p>${htmlText("Technical studies, project development, validation, verification, registry, monitoring and transaction charges may apply. Brokerage fees or commissions will be disclosed in a separate written engagement. Third-party rates and market prices can change.")}</p><h2>${htmlText("Project outcomes")}</h2><p>${htmlText("Only the applicable programme can determine project eligibility and issue credits, after its procedures and verification requirements. A project may be delayed, rejected, produce fewer credits than expected or fail to find a buyer. Rights, benefit sharing and environmental and social safeguards require project-specific review.")}</p><h2>${htmlText("Dynamic regulatory information")}</h2><p>${htmlText("The India framework page links to official sources and shows a review date. Always confirm the latest government procedures and approved methodology before making decisions.")}</p><h2>${htmlText("Professional advice")}</h2><p>${htmlText("Obtain independent legal, financial, tax, technical and environmental advice for your circumstances. Website content is not a substitute.")}</p>`})[kind];
 function legalPage(type){const title={privacy:'Privacy policy',terms:'Terms of use',disclaimer:'Service and estimate disclaimer'}[type];return `<main><section class="page-hero shell"><h1>${title}</h1><p>${htmlText("This information is pending legal review.")}</p></section><article class="legal-body shell">${legal(type)}</article></main>`;}
 function notFound(){return `<main><section class="empty-workspace shell"><h1>${htmlText("Page not found")}</h1><p>${htmlText("The address may have changed. Return to the homepage or contact the team for help finding it.")}</p><div class="audit-receipt-actions">${btn('/','Return to the homepage')}${link('/contact','Contact our team','exp-text-link')}</div></section></main>`;}
-function withExperience(page, visual, atEnd = false) {
-  const markup = page().replace('<main>', '<main class="exp-route">');
-  if (atEnd) return markup.replace('</main>', visual + '</main>');
-  return markup.replace('</section>', '</section>' + visual);
-}
 const routes = {
-  '/': home,
+  '/': ExperienceHome,
   '/about': AboutExperience,
   '/learn': learnPage,
   '/opportunities': opportunitiesPage,
@@ -325,7 +366,7 @@ const routes = {
   '/process': processPage,
   '/measurement': measurementPage,
   '/india-framework': frameworkPage,
-  '/buyers': () => withExperience(buyersPage, BuyerEcosystem()),
+  '/buyers': buyersPage,
   '/services': servicesPage,
   '/calculator': calculatorPage,
   '/assessment': assessmentPage,

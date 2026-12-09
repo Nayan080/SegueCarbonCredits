@@ -1,0 +1,88 @@
+.exp-home .exp-hero {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  min-height: 0;
+}
+
+.exp-home .exp-hero-copy {
+  padding-block: clamp(30px, 4vw, 60px);
+}
+
+.exp-home .exp-hero h1 { max-width: 13ch; }
+.exp-home .exp-hero-copy p { max-width: 56ch; }
+.exp-home .audit-home-entry { padding-block: clamp(32px, 5vw, 58px); }
+.market-fast-track > .audit-reference-links { margin-block-start: 12px; }
+
+.home-market {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(14px, 2.3vw, 30px);
+}
+
+.home-market > .shell { width: 100%; margin: 0; }
+.home-market .market-verifier-cta { align-items: flex-start; }
+
+.pathway-intro + .pathway-catalog { margin-block-start: 0; }
+.pathway-catalog + .pathway-featured { margin-block-start: clamp(32px, 6vw, 64px); }
+
+.registry-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-areas: "query downloads" "results results";
+  align-items: start;
+  gap: 12px clamp(16px, 3vw, 32px);
+}
+
+.registry-query { grid-area: query; min-width: 0; }
+.registry-query .market-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 12px 0;
+}
+.registry-results { grid-area: results; min-width: 0; }
+.registry-toolbar .registry-downloads { grid-area: downloads; min-width: 0; margin: 0; }
+
+.buyer-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(22px, 4vw, 64px);
+  align-items: start;
+  padding-block-start: clamp(36px, 5vw, 72px);
+}
+
+.buyer-lead .buyer-intro { padding: 0; }
+.buyer-lead .buyer-intro h1 { overflow-wrap: anywhere; }
+.buyer-lead .buyer-inquiry-section { display: block; min-width: 0; padding: 0; }
+.buyer-inquiry-section > div { margin-block-end: 16px; }
+.buyer-lead + .buyer-hero { padding-block-start: clamp(35px, 5vw, 70px); }
+
+.offer-fields + .offer-fields, .market-mode-fields > .offer-fields {
+  border-block-start: 1px solid var(--ui-line);
+  padding-block-start: 14px;
+}
+.tool-panel .tool-estimator { gap: clamp(16px, 2.6vw, 32px); }
+
+@media (min-width: 961px) {
+  .home-market .carbon-price-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-market .carbon-price-grid article {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .home-market, .buyer-lead, .registry-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .registry-toolbar { grid-template-areas: "query" "results" "downloads"; }
+}
+
+@media (max-width: 650px) {
+  .exp-home .exp-hero { grid-template-columns: minmax(0, 1fr); }
+  .exp-home .exp-hero-scene { aspect-ratio: 1.5; }
+}
+
+@media (max-width: 700px) {
+  .registry-query .market-fields { grid-template-columns: minmax(0, 1fr); }
+}

@@ -6,6 +6,15 @@ import { hasPage } from '../src/page-meta.js';
 
 const template = await readFile(new URL('../index.html',import.meta.url),'utf8');
 
+function assertInOrder(markup, selectors) {
+  let offset = 0;
+  for (const selector of selectors) {
+    const match = markup.indexOf(selector,offset);
+    assert.ok(match !== -1, 'Expected next item: '+selector);
+    offset = match+selector.length;
+  }
+}
+
 test('public pages use matching page titles, Open Graph and canonical URLs', () => {
   const html = renderPageHtml(template,'/measurement/','https://carbon.test');
   assert.match(html,/<title>How carbon is measured · SegueCarbonCredits<\/title>/);
@@ -37,8 +46,15 @@ test('the initial homepage HTML includes localized content and crawlable links',
   assert.match(main,/<a [^>]*href="\/opportunities"/);
   assert.match(main,/<source type="image\/avif" srcset="[^"]+"/);
   assert.match(main,/<img [^>]*srcset="[^"]+"[^>]*fetchpriority="high"/);
+  assertInOrder(main, ['class="exp-hero"','class="audit-audiences"','class="exp-wrap home-market"',
+    'data-market-ticker','class="shell market-verifier-cta"','market-fast-track','class="audit-trust"','id="landing-calculator"']);
   assert.match(html,/<link rel="preload" as="image" type="image\/avif"/);
   assert.match(html,/<style>\.exp-hero\{display:grid\}<\/style>/);
   assert.doesNotMatch(html,/<link rel="stylesheet"/);
   assert.match(renderPageHtml(template,'/about'),/<link rel="stylesheet" href="\/src\/site\.css"/);
+});
+
+test('registry filters lead into the results and data downloads before the opportunity map', () => {
+  const html = renderPageHtml(template,'/locations');
+  assertInOrder(html, ['id="registry-filter"','data-state-results','class="registry-downloads"','id="india-explorer"']);
 });

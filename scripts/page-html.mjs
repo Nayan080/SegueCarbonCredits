@@ -1,21 +1,19 @@
 import { pageMetadata, pagePath, socialImage, socialImageAlt } from '../src/page-meta.js';
 import config from '../public/config.js';
-import { calculatorSection } from '../src/calculator-view.js';
 import { ExperienceHome } from '../src/experience.js';
 import { heroAvif, heroSizes } from '../src/hero-image.js';
 import { setLanguage, t } from '../src/i18n.js';
 import { siteFooter, siteHeader } from '../src/site-layout.js';
-import { marketTicker, offerPage, registryDirectory, statePage, stateSlugForPath, verifierCTA } from '../src/market-tools.js';
+import { offerPage, locationsPage, statePage, stateSlugForPath } from '../src/market-tools.js';
 import { pageStructuredData,structuredDataJSON } from '../src/page-structured.js';
 import { embedRoute } from '../src/embed-settings.js';
 import { calculatorHub } from '../src/calculator-tools.js';
 import { widgetsPage } from '../src/widget-page.js';
 import { guidesPage } from '../src/compliance-guides.js';
-import { IndiaOpportunityMap } from '../src/india-explorer.js';
 
 await setLanguage('hi',{persist:false});
 
-const homepage = siteHeader('/') + ExperienceHome(calculatorSection({landing:true}),marketTicker()+verifierCTA()) + siteFooter(config);
+const homepage = siteHeader('/') + ExperienceHome() + siteFooter(config);
 
 const escape = value => value.replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
@@ -58,7 +56,7 @@ export function renderPageHtml(template, path, site = '', missing = false, homep
   }
   const publicViews={
     '/calculators':calculatorHub,'/widgets':widgetsPage,'/guides':guidesPage,'/verify-offer':offerPage,
-    '/locations':()=>`<main class="exp-route">${registryDirectory()}${IndiaOpportunityMap({heading:'h2'})}</main>`,
+    '/locations':locationsPage,
   };
   const view=state?()=>statePage(state):publicViews[pathname];
   if(!missing&&view)return html.replace('<div id="app"></div>',()=>`<div id="app">${siteHeader(pathname)}${view().replace('<main ','<main id="main-content" tabindex="-1" ')}${siteFooter(config)}</div>`);

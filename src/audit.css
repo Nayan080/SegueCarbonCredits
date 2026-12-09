@@ -352,7 +352,6 @@ main [id] { scroll-margin-block-start: 86px; }
 }
 
 .announcement [data-language-toggle] { border: 0; text-decoration: none; font-size: .8rem; font-weight: 700; padding-inline: 6px; }
-.exp-hero-copy .market-hero-note { margin-top: 10px; font-size: .86rem; }
 .market-section, .market-landing-calculator { margin-block: clamp(24px,4vw,55px); }
 .market-section h2, .market-fast-track h2, .market-eligibility h2, .market-choice-groups h2 {
   margin: 0 0 10px;

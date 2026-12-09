@@ -42,7 +42,7 @@ test('every pathway has its own linked image, description and deep link', async 
 
 test('the pathway directory links every activity to its own detail view', () => {
   const overview = ProjectExplorer([]);
-  const catalog = overview.split('id="all-pathways"')[1];
+  const catalog = overview.split('id="all-pathways"')[1].split('aria-labelledby="priority-pathways"')[0];
   const listed = Array.from(catalog.matchAll(/href="\/opportunities#([^"]+)"/g),match=>match[1]);
   assert.deepEqual(listed.sort(),explorerChoices.map(choice=>choice.anchor).sort());
   const projects = explorerChoices.map(choice=>[choice.id,choice.title,'Overview','Screening','Documents']);

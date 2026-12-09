@@ -11,6 +11,7 @@ import { bindMarketTicker,marketAPI } from './price-ticker.js';
 import { registryLicence,registryPaths } from './registry-exports.js';
 import { toolHtml as gh } from './tools-copy.js';
 import { offerQuestions } from './compliance-guides.js';
+import { IndiaOpportunityMap } from './india-explorer.js';
 export { marketTicker } from './price-ticker.js';
 
 const m = (key,values) => esc(marketText(key,values));
@@ -50,18 +51,27 @@ function attribution() {
 export function registryDirectory() {
   const filterOptions = values => [['',marketText('all')],...values.map(value=>[value,value])];
   return `<section class="shell market-directory" id="registry-directory"><h1>${m('directory')}</h1><p>${m('stateIntro')}</p>
-    <section class="registry-downloads"><h2>${gh('exports')}</h2>
-      <p>${gh('attribution')} <a href="${registryLicence}" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
-      <div class="market-actions"><a class="button button-dark" href="${registryPaths.csv}" download>${gh('csv')}</a>
-        <a class="button" href="${registryPaths.json}" download>${gh('json')}</a></div></section>
-    ${!registryData.metadata.lastSyncedAt?`<p>${m('unavailableState')}</p>`:`
-    ${attribution()}
-    <form class="market-fields" id="registry-filter" role="search">
-      ${field('search','search','maxlength="100"')}${choose('registry',filterOptions(registryOptions))}
-      ${choose('methodology',filterOptions(methodOptions))}${choose('sort',[['desc',marketText('highFirst')],['asc',marketText('lowFirst')]])}
-    </form>
-    <div data-state-results aria-live="polite"></div>
-    ${registryData.metadata.unassignedProjects?`<p class="market-source">${m('geographyNote',{count:number(registryData.metadata.unassignedProjects)})}</p>`:''}`}</section>`;
+    <div class="registry-toolbar">
+      <div class="registry-query">${registryData.metadata.lastSyncedAt?`
+        ${attribution()}
+        <form class="market-fields" id="registry-filter" role="search">
+          ${field('search','search','maxlength="100"')}${choose('registry',filterOptions(registryOptions))}
+          ${choose('methodology',filterOptions(methodOptions))}${choose('sort',[['desc',marketText('highFirst')],['asc',marketText('lowFirst')]])}
+        </form>`:`<p>${m('unavailableState')}</p>`}</div>
+      ${registryData.metadata.lastSyncedAt?`<div class="registry-results">
+        <div data-state-results aria-live="polite"></div>
+        ${registryData.metadata.unassignedProjects?`<p class="market-source">${m('geographyNote',{count:number(registryData.metadata.unassignedProjects)})}</p>`:''}
+      </div>`:''}
+      <section class="registry-downloads"><h2>${gh('exports')}</h2>
+        <p>${gh('attribution')} <a href="${registryLicence}" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+        <div class="market-actions"><a class="button button-dark" href="${registryPaths.csv}" download>${gh('csv')}</a>
+          <a class="button" href="${registryPaths.json}" download>${gh('json')}</a></div></section>
+    </div>
+  </section>`;
+}
+
+export function locationsPage() {
+  return `<main class="exp-route">${registryDirectory()}${IndiaOpportunityMap({heading:'h2'})}</main>`;
 }
 
 const stateRecordFor = slug => stateRecord.get(slug);
@@ -150,15 +160,17 @@ const assessmentAsset = asset => ({'existing-trees':'forest',compost:'waste'})[a
 
 export function offerPage() {
   return `<main class="exp-route"><section class="shell audit-page-intro audit-standalone"><h1>${m('verify')}</h1><p>${m('verifyIntro')}</p></section>
-    <section class="shell market-offer"><form id="offer-form"><div class="market-fields">
+    <section class="shell market-offer"><form id="offer-form"><div class="market-fields offer-fields">
       ${choose('mode',[['owner',marketText('owner')],['buyer',marketText('buyer')]])}
       ${choose('registry',[['UNKNOWN',marketText('unmentioned')],...registries.slice(0,-1)])}
       ${field('project','text','maxlength="140" autocomplete="off"')}
+    </div><div class="market-fields offer-fields">
       ${choose('currency',[['USD','USD ($)'],['INR','INR (₹)']])}
       ${field('price','number','min="0.01" max="1000000000" step="any"')}
       ${choose('channel',['unknown','private','approved'].map(key=>[key,marketText(key)]))}
-      <div class="market-mode-fields" data-offer-role="buyer" hidden>${field('vintage','number','min="1900" max="'+new Date().getFullYear()+'" step="1"')}</div>
-      <div class="market-mode-fields" data-offer-role="owner">
+    </div>
+      <div class="market-mode-fields" data-offer-role="buyer" hidden><div class="market-fields offer-fields">${field('vintage','number','min="1900" max="'+new Date().getFullYear()+'" step="1"')}</div></div>
+      <div class="market-mode-fields" data-offer-role="owner"><div class="market-fields offer-fields">
         ${field('share','number','min="0" max="100" step="any"')}
         ${field('commissioned','date')}${choose('asset',assetOptions())}
         ${choose('upfront',yesNo())}${choose('invoice',yesNo())}${choose('coverage',yesNo())}${choose('prior',yesNo())}

@@ -13,6 +13,7 @@ export function calculatorSection({landing = false, details = ''} = {}) {
   return `<section class="shell calculator-layout audit-calculator${landing?' market-landing-calculator':''}" id="${landing?'landing-calculator':'financial-flow'}">
       <form id="calc-form" class="calculator-form">
         <h2>${htmlText(landing?'Grouped-project calculator':'Scenario assumptions')}</h2>
+        ${landing?`<p class="field-hint">${htmlText('Grouped projects can share verification costs. The ₹25L–₹80L standalone audit range is a planning estimate.')}</p>`:''}
         <fieldset class="market-presets"><legend>${htmlText("Illustrative asset presets")}</legend>
           <div class="exp-choices">${calculatorPresets.map(({id,label})=>`<button type="button" data-calculator-preset="${id}" aria-pressed="${id==='custom'}">${htmlText(label)}</button>`).join('')}</div>
           <p class="field-hint">${htmlText("Each preset uses editable annual planning assumptions and a fixed fee based on its example sale value.")}</p>
