@@ -3,7 +3,7 @@ import { languagePicker } from './language-picker.js';
 import { esc, link } from './markup.js';
 import { socialIcon } from './social-icons.js';
 import { toolHtml as growth } from './tools-copy.js';
-import { hasPage } from './page-meta.js';
+import { hasPage, pagePath } from './page-meta.js';
 
 const groups = [
   {id:'pathways',label:'Pathways',items:[
@@ -26,15 +26,18 @@ const groups = [
 ];
 
 const chevron = '<span class="nav-chevron" aria-hidden="true"></span>';
+const assessmentPath = '/assessment';
 
 function navigation(pathname,mobile=false) {
-  const current = path => pathname===path||(path==='/locations'&&pathname.startsWith('/locations/'));
-  const navLink = ([path,label,subtitle],dropdown=false) => `<a data-link href="${path}"${dropdown?' role="menuitem"':''}${current(path)?` aria-current="${pathname===path?'page':'location'}"`:''}>
+  const matches = path => pagePath(path)===pathname;
+  const directoryDetail = path => path==='/locations'&&pathname.startsWith('/locations/')&&hasPage(pathname);
+  const navLink = ([path,label,subtitle],dropdown=false) => `<a data-link href="${path}"${dropdown?' role="menuitem"':''}${directoryDetail(path)?' aria-current="location"':''}>
     <span>${htmlText(label)}</span>${subtitle?`<small class="nav-subtitle">${htmlText(subtitle)}</small>`:''}</a>`;
   return groups.map(({id,path,label,items})=>{
-    if(path)return navLink([path,label]);
-    const links=items.filter(([href])=>hasPage(href));
-    const active=links.some(([href])=>current(href));
+    if(path)return matches(path)?'':navLink([path,label]);
+    const links=items.filter(([href])=>hasPage(href)&&!matches(href));
+    if(!links.length)return '';
+    const active=items.some(([href])=>matches(href)||directoryDetail(href));
     const state=active?' data-nav-current':'';
     if(mobile)return `<details name="mobile-nav-group" class="nav-accordion"${active?' open':''}${state}>
       <summary>${htmlText(label)}${chevron}</summary><div class="nav-accordion-links">${links.map(item=>navLink(item)).join('')}</div></details>`;
@@ -44,19 +47,20 @@ function navigation(pathname,mobile=false) {
   }).join('');
 }
 
-export function siteHeader(pathname) {
+export function siteHeader(path) {
+  const pathname=pagePath(path);
   return `<a class="skip-main" href="#main-content">${htmlText("Skip to main content")}</a>
     <div class="announcement"><span>${htmlText('Carbon project guidance for India')}</span>${languagePicker()}</div>
     <header class="site-header"><a href="/" data-link class="brand" aria-label="${htmlText("SegueCarbonCredits homepage")}"><span class="brand-mark" aria-hidden="true">S</span><span translate="no">segue<span class="brand-light">carboncredits</span></span></a>
       <button type="button" class="menu-toggle" aria-label="${htmlText("Open navigation")}" aria-expanded="false" aria-controls="mobile-navigation" aria-haspopup="dialog">☰</button>
       <nav class="nav-links" aria-label="${htmlText("Main navigation")}">${navigation(pathname)}</nav>
-      <div class="nav-actions">
-        <a href="/assessment" data-link class="button button-dark button-small nav-assessment">
+      ${pathname===assessmentPath?'':`<div class="nav-actions">
+        <a href="${assessmentPath}" data-link class="button button-dark button-small nav-assessment">
           <span class="nav-assessment-full">${htmlText('Check your potential')}</span>
           <span class="nav-assessment-compact">${htmlText('Assess')}</span>
           <span class="nav-assessment-arrow" aria-hidden="true">↗</span>
         </a>
-      </div>
+      </div>`}
     </header>
     <dialog class="mobile-navigation" id="mobile-navigation" aria-labelledby="mobile-navigation-title">
       <div class="mobile-navigation-panel"><div class="mobile-navigation-title"><h2 id="mobile-navigation-title">${htmlText("Menu")}</h2><button type="button" class="text-button" data-menu-close autofocus aria-label="${htmlText("Close navigation")}">×</button></div>

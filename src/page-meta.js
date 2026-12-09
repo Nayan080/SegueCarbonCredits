@@ -33,13 +33,20 @@ for (const [slug,name] of stateNames) {
 }
 
 export const pagePaths = Object.keys(metadata);
-export const pagePath = path => path.replace(/\/+$/, '') || '/';
+export function pagePath(path) {
+  const pathname=path.split(/[?#]/,1)[0]
+    .replace(/\/+$/,'')
+    .replace(/\/index\.html$/i,'')
+    .replace(/\.html$/i,'') || '/';
+  return pathname==='/for-buyers'?'/buyers':pathname;
+}
 export const hasPage = path => Object.hasOwn(metadata, pagePath(path));
 export const socialImage = '/public/kerala-fields.webp';
 export const socialImageAlt = 'Aerial view of cultivated rice fields in Ottappalam, Kerala';
 
 export function pageMetadata(path, translate = value => value) {
-  const [name,description,noindex = false] = hasPage(path) ? metadata[pagePath(path)]
+  const normalized=pagePath(path);
+  const [name,description,noindex = false] = Object.hasOwn(metadata,normalized) ? metadata[normalized]
     : ['Page not found','The requested page could not be found. Return to the SegueCarbonCredits homepage.',true];
   return { title: `${translate(name)} · SegueCarbonCredits`, description:translate(description), noindex };
 }

@@ -13,6 +13,7 @@
     { "source": "/process", "destination": "/process/index.html" },
     { "source": "/india-framework", "destination": "/india-framework/index.html" },
     { "source": "/buyers", "destination": "/buyers/index.html" },
+    { "source": "/for-buyers", "destination": "/buyers/index.html" },
     { "source": "/services", "destination": "/services/index.html" },
     { "source": "/calculator", "destination": "/calculator/index.html" },
     { "source": "/calculators", "destination": "/calculators/index.html" },
