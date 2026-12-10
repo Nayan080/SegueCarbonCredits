@@ -1,3 +1,4 @@
+import { summaryLabel } from './ui-icons.js';
 import registryData from '../data/india-state-carbon-stats.json' with {type:'json'};
 import { esc } from './markup.js';
 import { locale, t } from './i18n.js';
@@ -97,7 +98,7 @@ export function statePage(slug) {
     </section><section class="shell market-directory"><h2>${m('options')}</h2><p>${m('pathwayNote')}</p>
       <ul class="market-pathways">${statePathways(slug).map(asset=>`<li>${link('/assessment?state='+slug+'&asset='+asset,m(asset))}</li>`).join('')}</ul>
       ${button('/assessment?state='+slug,m('assess'))}
-      <details class="market-state-faq"><summary>${m('faq')}</summary><p>${m('coverageNote')} ${m('pathwayNote')}</p></details>
+      <details class="market-state-faq">${summaryLabel(m('faq'))}<p>${m('coverageNote')} ${m('pathwayNote')}</p></details>
     </section></main>`;
 }
 
@@ -178,7 +179,7 @@ export function offerPage() {
       <div class="market-actions"><button class="button button-dark" type="submit">${m('run')}</button></div>
       <p data-offer-status role="status"></p></form>
     <section data-offer-results class="market-offer-report" hidden tabindex="-1"></section>
-    <details class="market-state-faq"><summary>${m('separation')}</summary><p>${m('disclosure')} ${framework()}</p></details>
+    <details class="market-state-faq">${summaryLabel(m('separation'))}<p>${m('disclosure')} ${framework()}</p></details>
     <p class="market-source">${m('disclaimer')}</p></section>${offerQuestions()}</main>`;
 }
 

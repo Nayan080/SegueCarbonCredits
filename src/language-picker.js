@@ -1,3 +1,4 @@
+import { uiIcon } from './ui-icons.js';
 import { htmlText, languages, locale, t } from './i18n.js';
 
 const label = ([code,native,english]) => code === 'en' ? '<span lang="en">English</span>'
@@ -8,7 +9,7 @@ export function languagePicker() {
   return `<div class="language-picker">
     <button type="button" data-language-toggle aria-controls="language-menu" aria-expanded="false"
       aria-label="${htmlText('Change language')}">
-      <bdi>${current[1]}</bdi><span aria-hidden="true">⌄</span>
+      <bdi>${current[1]}</bdi>${uiIcon('chevron')}
     </button>
     <section id="language-menu" class="language-menu" hidden aria-label="${htmlText('Languages')}">
       <label for="language-search">${htmlText('Search languages')}</label>

@@ -1,3 +1,4 @@
+import { uiIcon } from './ui-icons.js';
 import { htmlText, locale, t } from './i18n.js';
 import { enableInlineValidation, isPending, loadingState, retryButton, showFeedback, validateFields, withPending } from './ui-state.js';
 import { operatingStages, optionLabel, telemetryOptions } from './intake.js';
@@ -19,7 +20,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g,char=>({'&':'&amp
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const date = value => value && Number.isFinite(Date.parse(value))
   ? new Intl.DateTimeFormat(`${locale}-IN`,{dateStyle:'medium',timeZone:'Asia/Kolkata'}).format(new Date(value)) : '—';
-const cta = (href,title) => `<a class="button button-dark button-small" data-link href="${escape(href)}">${htmlText(title)} <span aria-hidden="true">↗</span></a>`;
+const cta = (href,title) => `<a class="button button-dark button-small" data-link href="${escape(href)}">${htmlText(title)} ${uiIcon('arrow')}</a>`;
 const option = (value,title,chosen) => `<option value="${escape(value)}"${value===chosen?' selected':''}>${htmlText(title)}</option>`;
 const errorBox = (heading,detail) => `<div class="ws-message"><h2>${htmlText(heading)}</h2><p>${htmlText(detail)}</p></div>`;
 const failed = (message,label) => `<p role="status">${htmlText(message)}</p>${retryButton(label)}`;

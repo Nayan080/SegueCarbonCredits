@@ -46,11 +46,16 @@ test('the initial homepage HTML includes localized content and crawlable links',
   assert.match(main,/<a [^>]*href="\/opportunities"/);
   assert.match(main,/<source type="image\/avif" srcset="[^"]+"/);
   assert.match(main,/<img [^>]*srcset="[^"]+"[^>]*fetchpriority="high"/);
-  assertInOrder(main, ['class="exp-hero"','class="audit-audiences"','class="exp-wrap home-market"',
-    'data-market-ticker','class="shell market-verifier-cta"','market-fast-track','class="audit-trust"','id="landing-calculator"']);
+  assertInOrder(html, ['class="exp-hero"','home-audience-grid','class="home-facts"','class="home-market-band"',
+    'data-market-ticker','id="landing-calculator"','class="home-assets"','class="audit-trust"','class="shell market-verifier-cta"','class="footer"']);
+  assert.match(main,/data-market-currency="INR" aria-pressed="true"/);
+  assert.match(main,/data-calculator-preset="cbg" aria-pressed="true"/);
+  assert.match(main,/id="net-value">₹69,50,000/);
+  assert.match(html,/SegueIT का एक जलवायु प्रौद्योगिकी उत्पाद/);
   assert.match(html,/<link rel="preload" as="image" type="image\/avif"/);
   assert.match(html,/<style>\.exp-hero\{display:grid\}<\/style>/);
-  assert.doesNotMatch(html,/<link rel="stylesheet"/);
+  assert.doesNotMatch(html,/<link rel="stylesheet" href="\/src\/site\.css"/);
+  assert.match(html,/fonts\.googleapis\.com\/css2\?family=Noto\+Sans\+Devanagari.*family=Noto\+Serif\+Devanagari.*display=swap/);
   assert.match(renderPageHtml(template,'/about'),/<link rel="stylesheet" href="\/src\/site\.css"/);
 });
 

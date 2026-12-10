@@ -1,3 +1,4 @@
+import { summaryLabel } from './ui-icons.js';
 import { applicantRoles, assetTypes, operatingStages, optionLabel, preliminaryFit, telemetryOptions } from './intake.js';
 import { areaUnits } from './project-data.js';
 import { htmlText, t } from './i18n.js';
@@ -47,7 +48,7 @@ export function assessmentFields(data,step,states) {
       return `<div class="form-grid">${input('capacity',t('Asset scale or capacity'),'text','required maxlength="240"')}
         ${select('telemetry_readiness',t('Telemetry or monitoring available'),telemetryOptions)}</div>
         <p class="field-hint">${htmlText('Include units if known, such as tonnes per day, boiler steam output, hectares or number of vehicles. Enter “Not yet known” if you are still planning.')}</p>
-        <details class="audit-method-detail"><summary>${htmlText('Add optional land and asset details')}</summary><div class="form-grid">
+        <details class="audit-method-detail">${summaryLabel(htmlText('Add optional land and asset details'))}<div class="form-grid">
         ${input('area',t('Approximate land area'),'number','min="0" step="any"')}
         ${select('unit',t('Area unit'),plain(areaUnits),false)}
         ${input('ownership',t('Rights to the land or asset'))}

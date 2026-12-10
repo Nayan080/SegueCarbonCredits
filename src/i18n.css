@@ -13,6 +13,30 @@ html:not([lang="en"]) :is(h1,h2,h3,h4,legend,button,input,select,textarea) {
   letter-spacing: normal;
 }
 
+html[lang="hi"] {
+  --hindi-serif: "DM Serif Display", "Noto Serif Devanagari", Georgia, serif;
+  --hindi-sans: "DM Sans", "Noto Sans Devanagari", var(--indic-fonts);
+}
+html[lang="hi"] :is(body, h3, h4, legend, button, input, select, textarea) { font-family: var(--hindi-sans); }
+html[lang="hi"] :is(h1, h2) { font-family: var(--hindi-serif); }
+html[lang="hi"] :is(.exp-hero h1 em, .exp-section-heading h2 em) { font-family: var(--hindi-serif); }
+
+.ui-icon { flex: none; display: inline-block; vertical-align: -.1em; }
+summary.ui-disclosure {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  list-style: none;
+}
+.ui-disclosure::-webkit-details-marker { display: none; }
+.ui-disclosure::marker { content: ""; }
+.ui-disclosure > span { min-width: 0; }
+.ui-disclosure > .ui-icon, [data-language-toggle] > .ui-icon { transition: transform .18s ease; }
+details[open] > .ui-disclosure > .ui-icon,
+[data-language-toggle][aria-expanded="true"] > .ui-icon { transform: rotate(180deg); }
+
 [dir="rtl"] :is(h1,h2,h3,h4,button,label,legend) { line-height: 1.65; }
 [dir="rtl"] :is(input[type="email"],input[type="tel"],input[type="number"],.brand) { direction: ltr; }
 [dir="rtl"] :is(.exp-hero,.footer,.ws-page,main) { text-align: start; }

@@ -1,3 +1,4 @@
+import { arrowLabel, uiIcon } from './ui-icons.js';
 import { htmlText, t } from './i18n.js';
 
 // Selection anchors on the Survey of India artwork, in its original SVG coordinates.
@@ -65,7 +66,7 @@ function result(region, category) {
     <p>${htmlText("Illustrative pathways to investigate. Local conditions and an applicable methodology determine what can be assessed.")}</p>
     ${keys.length?`<ul class="exp-map-opportunities">${keys.map(key => {
       const [title, id, description] = categories[key];
-      return `<li><a data-link href="/opportunities#${id}">${htmlText(title)} <span aria-hidden="true">↗</span></a><p>${htmlText(description)}</p></li>`;
+      return `<li><a data-link href="/opportunities#${id}">${htmlText(title)} ${uiIcon('arrow')}</a><p>${htmlText(description)}</p></li>`;
     }).join('')}</ul>`:`<p>${htmlText("No examples match this state and category.")}</p><button type="button" class="button button-outline button-small" data-clear-map-category>${htmlText("Show all pathways for this state")}</button>`}
     <p class="exp-public-list"><a data-link href="/opportunities">${htmlText("Browse all project pathways")}</a></p>`;
 }
@@ -81,7 +82,7 @@ export function IndiaOpportunityMap({heading='h1'} = {}) {
         ${regions.map(([name,x,y]) => `<button type="button" tabindex="-1" class="exp-map-marker" data-map-region="${stateKey(name)}" aria-label="${htmlText(name)}" title="${htmlText(name)}" aria-pressed="false"
           style="--x:${(Number(x)-48)/6.86}%;--y:${(Number(y)-150)/7.9}%"></button>`).join('')}
       </div>
-      <figcaption>${htmlText("State and territory selectors ·")} <a href="https://commons.wikimedia.org/wiki/File:States_of_India_(Survey_of_India).svg" target="_blank" rel="noopener">${htmlText("Survey of India boundary map ↗")}</a></figcaption>
+      <figcaption>${htmlText("State and territory selectors ·")} <a href="https://commons.wikimedia.org/wiki/File:States_of_India_(Survey_of_India).svg" target="_blank" rel="noopener">${arrowLabel(htmlText("Survey of India boundary map ↗"))}</a></figcaption>
     </figure><div class="exp-map-panel">
       <div class="exp-map-filters">
         <label>${htmlText("State or union territory")}<select data-map-state><option value="">${htmlText("All India")}</option>${regions.map(([name])=>`<option value="${stateKey(name)}">${htmlText(name)}</option>`).join('')}</select></label>

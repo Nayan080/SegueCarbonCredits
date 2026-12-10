@@ -1,26 +1,90 @@
 .exp-home .exp-hero {
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   min-height: 0;
 }
 
 .exp-home .exp-hero-copy {
-  padding-block: clamp(30px, 4vw, 60px);
+  padding-block: clamp(26px, 3.2vw, 50px);
 }
 
 .exp-home .exp-hero h1 { max-width: 13ch; }
+html[lang="hi"] .exp-home .exp-hero h1 { max-width: none; }
 .exp-home .exp-hero-copy p { max-width: 56ch; }
 .exp-home .audit-home-entry { padding-block: clamp(32px, 5vw, 58px); }
-.market-fast-track > .audit-reference-links { margin-block-start: 12px; }
+.home-audience-grid, .home-asset-grid { border: 0; gap: clamp(12px, 2vw, 24px); }
+.home-audience-grid article, .home-asset-grid article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: clamp(16px, 2.4vw, 30px);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  background: #fff;
+}
+.home-audience-grid article { border-block-start: 3px solid var(--ui-accent); }
+.home-assets { background: #f0f4ec; }
+.home-method {
+  margin-block-end: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e4eddd;
+  color: var(--ui-accent);
+  font-size: .82rem;
+  font-weight: 700;
+}
+.home-facts { border-block: 1px solid var(--ui-line); }
+.home-facts ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-facts li {
+  display: grid;
+  place-items: center;
+  padding: 14px 10px;
+  text-align: center;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.home-facts li + li { border-inline-start: 1px solid var(--ui-line); }
 
+.home-market-band { padding-block: clamp(28px, 4.4vw, 64px); }
 .home-market {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  align-items: stretch;
   gap: clamp(14px, 2.3vw, 30px);
 }
 
 .home-market > .shell { width: 100%; margin: 0; }
-.home-market .market-verifier-cta { align-items: flex-start; }
+.home-market #landing-calculator {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--ui-line);
+  border-radius: 12px;
+  background: #f0f4ec;
+  padding: clamp(16px, 3vw, 30px);
+}
+.home-market .calculator-form { margin: 0; padding: 0; border: 0; background: transparent; gap: 8px; }
+.home-market .audit-results { position: static; margin-block-start: 16px; }
+.home-market .scenario-output {
+  flex-flow: row wrap;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.home-market .calculator-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: space-between;
+}
+.home-market .calculator-form label input { margin-block-start: 0; }
+.home-market .field-caption { min-height: 26px; }
+.home-trust-lead .market-verifier-cta { width: 100%; margin: 22px 0 0; }
+.footer-contact { display: grid; justify-items: start; gap: 8px; margin-block-start: 12px; }
+.footer-contact a, .footer-bottom a { text-decoration: underline; text-underline-offset: .2em; }
 
 .pathway-intro + .pathway-catalog { margin-block-start: 0; }
 .pathway-catalog + .pathway-featured { margin-block-start: clamp(32px, 6vw, 64px); }
@@ -73,14 +137,33 @@
   }
 }
 
+@media (min-width: 500px) {
+  .home-market .market-presets .exp-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-market .market-presets button { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 600px), (pointer: coarse) {
+  .home-market .field-caption { min-height: 36px; }
+}
+
+@media (max-width: 960px) {
+  .home-market { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 800px) {
-  .home-market, .buyer-lead, .registry-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .buyer-lead, .registry-toolbar { grid-template-columns: minmax(0, 1fr); }
   .registry-toolbar { grid-template-areas: "query" "results" "downloads"; }
 }
 
 @media (max-width: 650px) {
   .exp-home .exp-hero { grid-template-columns: minmax(0, 1fr); }
   .exp-home .exp-hero-scene { aspect-ratio: 1.5; }
+  .home-facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-facts li:nth-child(3) { border-inline-start: 0; }
+  .home-facts li:nth-child(n+3) { border-block-start: 1px solid var(--ui-line); }
 }
 
 @media (max-width: 700px) {

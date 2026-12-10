@@ -10,11 +10,14 @@ import { heroAvif, heroSizes, heroWebp } from './hero-image.js';
 import { calculatorSection } from './calculator-view.js';
 import { marketTicker } from './price-ticker.js';
 import { verifierCTA } from './market-tools.js';
+import { bilingual } from './tools-copy.js';
+import { operatorAttribution } from './entity-copy.js';
+import { uiIcon, summaryLabel } from './ui-icons.js';
 
 const fieldPhoto = '/public/kerala-fields.webp';
 const number = i => String(i + 1).padStart(2, '0');
 const action = (href, label, secondary = false) =>
-  `<a class="exp-action${secondary ? ' exp-action-secondary' : ''}" href="${href}" data-link>${htmlText(label)}<span aria-hidden="true">↗</span></a>`;
+  `<a class="exp-action${secondary ? ' exp-action-secondary' : ''}" href="${href}" data-link>${htmlText(label)}${uiIcon('arrow')}</a>`;
 const heading = (label, title, copy = '') => `<div class="exp-section-heading">
   <span class="exp-kicker">${htmlText(label)}</span><h2>${title}</h2>${copy ? `<p>${htmlText(copy)}</p>` : ''}</div>`;
 const choices = (rows, groupLabel, label = row => htmlText(row[0])) => `<div class="exp-choices" role="group" aria-label="${htmlText(groupLabel)}">
@@ -68,7 +71,7 @@ export function AnimatedProcessDiagram() {
       </div>
       <div class="exp-story-mobile">
         ${businessStages.map((stage,i)=>`<details name="segue-business-story"${i===0?' open':''}>
-          <summary><span>${number(i)}</span>${htmlText(stage[0])}</summary>
+          <summary><span>${number(i)}</span>${htmlText(stage[0])}${uiIcon('chevron','story-summary-chevron')}</summary>
           <div class="exp-story-panel">${businessVisual(stage,i)}</div>
         </details>`).join('')}
       </div>
@@ -99,7 +102,7 @@ function projectDetail(projects, choice) {
     </figure><div class="pathway-detail-copy">
     <dl class="exp-detail-list"><div><dt>${htmlText("Indian application")}</dt><dd>${htmlText(intel.india)}</dd></div><div><dt>${htmlText("Resource")}</dt><dd>${htmlText(resource)}</dd></div>
     <div><dt>${htmlText("Eligibility to review")}</dt><dd>${htmlText(risks)}</dd></div><div><dt>${htmlText("Documents to gather")}</dt><dd>${htmlText(docs)}</dd></div></dl>
-    <details class="audit-method-detail"><summary>${htmlText("Methodology, monitoring and risks")}</summary>
+    <details class="audit-method-detail">${summaryLabel(htmlText("Methodology, monitoring and risks"))}
       <ul>${intel.methodology.map(method=>`<li><b translate="no">${method.code}</b> · ${htmlText(method.name)}<p>${htmlText(method.scope)}</p></li>`).join('')}</ul>
       <dl class="exp-detail-list">${[['Eligibility',intel.eligibility],['Baseline',intel.baseline],['Additionality',intel.additionality],['Monitoring',intel.monitoring],['Independent review',intel.verification],['Technical evidence',intel.technical],['Duration',intel.duration],['Co-benefits',intel.coBenefits],['Risk factors',intel.risks]].map(([label, text])=>`<div><dt>${htmlText(label)}</dt><dd>${htmlText(text)}</dd></div>`).join('')}</dl>
       ${methodLinks}
@@ -133,7 +136,7 @@ export function ProjectExplorer(projects, requested = typeof location === 'undef
         <h3>${htmlText(label)}</h3><ul>${anchors.map(anchor=>{
           const choice = choices.get(anchor);
           return `<li><a href="${pathwayLink(choice)}" data-link><span><strong>${htmlText(pathwayTitle(choice))}</strong>
-            <small>${htmlText(choice.resource)}</small></span><span aria-hidden="true">↗</span></a></li>`;
+            <small>${htmlText(choice.resource)}</small></span>${uiIcon('arrow')}</a></li>`;
         }).join('')}</ul></section>`).join('')}</div>
     </section>
     <section aria-labelledby="priority-pathways" class="pathway-featured">
@@ -144,17 +147,17 @@ export function ProjectExplorer(projects, requested = typeof location === 'undef
         return `<article class="pathway-feature"><a data-link href="${pathwayLink(choice)}" aria-labelledby="featured-${item.id}">
           <img src="/public/pathways/${choice.image}.jpg" width="960" height="640" loading="lazy" decoding="async" alt="">
           <div class="pathway-feature-copy"><h3 id="featured-${item.id}">${htmlText(item.title)}</h3><p>${htmlText(item.detail)}</p>
-          <span class="pathway-card-action">${htmlText('Review requirements')} <span aria-hidden="true">↗</span></span></div></a></article>`;
+          <span class="pathway-card-action">${htmlText('Review requirements')} ${uiIcon('arrow')}</span></div></a></article>`;
       }).join('')}</div>
     </section>
-    <details class="pathway-rules"><summary>${htmlText('3 Key Eligibility Rules (Read Before Applying)')}</summary>${eligibilityRules({showHeading:false})}</details>
+    <details class="pathway-rules">${summaryLabel(htmlText('3 Key Eligibility Rules (Read Before Applying)'))}${eligibilityRules({showHeading:false})}</details>
   </section>`;
 }
 
 export function CarbonLifecycle() {
   return `<section class="exp-wrap exp-section audit-stage-guide" id="carbon-lifecycle">
     ${heading('Project reference',`${htmlText("What each stage")} <em>${htmlText("requires")}</em>`,'Open a stage for its people, records and decisions. Timelines and requirements vary by programme and methodology.')}
-    <ol>${lifecycle.map(([title,,what,who,docs,challenge,next])=>`<li><details name="stage-guide"><summary>${htmlText(title)}</summary><p>${htmlText(what)}</p>
+    <ol>${lifecycle.map(([title,,what,who,docs,challenge,next])=>`<li><details name="stage-guide">${summaryLabel(htmlText(title))}<p>${htmlText(what)}</p>
       <dl class="exp-detail-list">${[['Who is involved',who],['Records to prepare',docs],['Potential challenge',challenge],['Next step',next]].map(([label,text])=>`<div><dt>${htmlText(label)}</dt><dd>${htmlText(text)}</dd></div>`).join('')}</dl></details></li>`).join('')}</ol>
   </section>`;
 }
@@ -202,46 +205,51 @@ export function BuyerEcosystem() {
 const fastTrackTarget = '6–12 month issuance target for qualifying, audit-ready projects. Monitoring, verification and programme approval can take longer.';
 
 function fastTrackHighlights() {
-  return `<section class="exp-wrap exp-section audit-home-entry market-fast-track">
-    <h2>${htmlText('Fast-Track Green Assets')}</h2>
-    <p>${htmlText(fastTrackTarget)}</p>
-    <div class="audit-audiences">${fastTrack.map(item=>`<article>
-      <h3>${htmlText(item.title)}</h3><strong translate="no">${item.method}</strong><p>${htmlText(item.detail)}</p>
+  return `<section class="home-assets"><div class="exp-wrap exp-section audit-home-entry">
+    <div class="exp-section-heading"><h2>${htmlText('Fast-Track Green Assets')}</h2><p>${htmlText(fastTrackTarget)}</p></div>
+    <div class="audit-audiences home-asset-grid">${fastTrack.map(item=>`<article>
+      <span class="home-method" translate="no">${item.method}</span><h3>${htmlText(item.title)}</h3><p>${htmlText(item.detail)}</p>
       ${action(`/opportunities#${item.id}`,'Review requirements')}
     </article>`).join('')}</div>
-    <div class="audit-reference-links">
-      <a data-link href="/locations">${htmlText("Explore opportunities by state")} <span aria-hidden="true">↗</span></a>
-    </div>
-  </section>`;
+  </div></section>`;
 }
+
+const homeFacts = [
+  ['36 States & UTs mapped', '36 राज्य और केंद्र शासित प्रदेश'],
+  ['23 languages supported', '23 भाषाएँ उपलब्ध'],
+  ['₹0 upfront dMRV model', 'dMRV के लिए ₹0 अग्रिम शुल्क वाला मॉडल'],
+  ['BEE CCTS & CERC aligned', 'BEE CCTS और CERC के अनुरूप'],
+];
 
 export function ExperienceHome() {
   return `<main id="main-content" tabindex="-1" class="exp-home">${CinematicHero()}
     <section class="exp-wrap exp-section audit-home-entry">
       <div class="exp-section-heading"><h2>${htmlText("Where are you")} <em>${htmlText("starting from?")}</em></h2></div>
-      <div class="audit-audiences">
+      <div class="audit-audiences home-audience-grid">
         <article><h3>${htmlText("I own or manage a resource")}</h3><p>${htmlText("Compare possible activities for farms, forests, coastal land, and waste or energy assets.")}</p>${action('/opportunities','Explore project categories')}</article>
         <article><h3>${htmlText("I install equipment")}</h3><p>${htmlText("Explore the OEM / EPC Partner Track and plan carbon screening and metering before commissioning.")}</p>${action('/services','Explore the partner track')}</article>
         <article><h3>${htmlText("I’m exploring credits to buy")}</h3><p>${htmlText("Understand what buyers review and share your requirements privately.")}</p>${action('/buyers','Explore buyer engagement')}</article>
       </div>
     </section>
-    <div class="exp-wrap home-market">${marketTicker()}${verifierCTA()}</div>
+    <div class="home-facts"><ul class="exp-wrap">${homeFacts.map(fact=>`<li>${bilingual(fact)}</li>`).join('')}</ul></div>
+    <div class="home-market-band"><div class="exp-wrap home-market">${marketTicker({currencyToggle:true})}${calculatorSection({landing:true})}</div></div>
     ${fastTrackHighlights()}
     <section class="audit-trust"><div class="exp-wrap exp-section audit-trust-grid">
-      <div class="exp-section-heading"><h2>${htmlText("Evidence comes")} <em>${htmlText("before estimates.")}</em></h2><p>${htmlText("Land area alone can’t tell you how many credits a project might generate. The project needs an applicable method, defensible records and independent review.")}</p></div>
+      <div class="home-trust-lead"><div class="exp-section-heading"><h2>${htmlText("Evidence comes")} <em>${htmlText("before estimates.")}</em></h2><p>${htmlText("Land area alone can’t tell you how many credits a project might generate. The project needs an applicable method, defensible records and independent review.")}</p></div>${verifierCTA()}</div>
       <div class="audit-reference-links">
-        <a data-link href="/learn">${htmlText("Learn what a carbon credit represents")} <span aria-hidden="true">↗</span></a>
-        <a data-link href="/measurement">${htmlText("See how outcomes are measured")} <span aria-hidden="true">↗</span></a>
-        <a data-link href="/calculator">${htmlText("Calculate a scenario with your own assumptions")} <span aria-hidden="true">↗</span></a>
+        <a data-link href="/learn">${htmlText("Learn what a carbon credit represents")} ${uiIcon('arrow')}</a>
+        <a data-link href="/measurement">${htmlText("See how outcomes are measured")} ${uiIcon('arrow')}</a>
+        <a data-link href="/calculator">${htmlText("Calculate a scenario with your own assumptions")} ${uiIcon('arrow')}</a>
+        <a data-link href="/locations">${htmlText("Explore opportunities by state")} ${uiIcon('arrow')}</a>
       </div>
     </div></section>
-    ${calculatorSection({landing:true})}
   </main>`;
 }
 
 export function AboutExperience() {
   return `<main class="exp-route"><section class="exp-wrap exp-section audit-about">
     <span class="exp-kicker">${htmlText("About SegueCarbonCredits")}</span><h1>${htmlText("Grouped carbon projects")} <em>${htmlText("built for India")}</em></h1>
+    <p>${operatorAttribution()}</p>
     <p class="audit-lead">${htmlText("We bring smaller assets together under applicable methodologies and organise digital measurement, reporting and verification (dMRV) records for independent review.")}</p>
     <div class="audit-editorial"><div><h2>${htmlText("What we group")}</h2><p>${htmlText("We screen CBG and biogas plants, industrial biomass boilers, biochar kilns, commercial EV fleets and other assets. Each group needs compatible activities, documented rights and a monitoring plan.")}</p></div>
     <div><h2>${htmlText("Zero-upfront revenue-share aggregation")}</h2><p>${revenueModel}</p></div>

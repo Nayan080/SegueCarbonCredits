@@ -1,6 +1,6 @@
 import { pageMetadata, pagePath, socialImage, socialImageAlt } from '../src/page-meta.js';
 import config from '../public/config.js';
-import { ExperienceHome } from '../src/experience.js';
+import { AboutExperience, ExperienceHome } from '../src/experience.js';
 import { heroAvif, heroSizes } from '../src/hero-image.js';
 import { setLanguage, t } from '../src/i18n.js';
 import { siteFooter, siteHeader } from '../src/site-layout.js';
@@ -56,7 +56,7 @@ export function renderPageHtml(template, path, site = '', missing = false, homep
   }
   const publicViews={
     '/calculators':calculatorHub,'/widgets':widgetsPage,'/guides':guidesPage,'/verify-offer':offerPage,
-    '/locations':locationsPage,
+    '/locations':locationsPage,'/about':AboutExperience,
   };
   const view=state?()=>statePage(state):publicViews[pathname];
   if(!missing&&view)return html.replace('<div id="app"></div>',()=>`<div id="app">${siteHeader(pathname)}${view().replace('<main ','<main id="main-content" tabindex="-1" ')}${siteFooter(config)}</div>`);

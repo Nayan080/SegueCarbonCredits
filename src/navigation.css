@@ -25,16 +25,11 @@
   background: transparent;
 }
 .nav-chevron {
-  width: 7px;
-  height: 7px;
   flex: none;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: translateY(-2px) rotate(45deg);
   transition: transform .18s ease;
 }
 .nav-trigger[aria-expanded=true] .nav-chevron, .nav-accordion[open] .nav-chevron {
-  transform: translateY(2px) rotate(225deg);
+  transform: rotate(180deg);
 }
 .nav-dropdown {
   position: absolute;

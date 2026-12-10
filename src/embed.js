@@ -4,6 +4,7 @@ import { marketTicker,bindMarketTicker } from './price-ticker.js';
 import { estimator,bindEstimators } from './calculator-tools.js';
 import { bindFieldInfo } from './field-info.js';
 import { toolText,toolHtml as h } from './tools-copy.js';
+import { productAttribution } from './entity-copy.js';
 
 const kind=embedRoute(location.pathname);
 const {lang,theme}=readEmbedSettings(location.search);
@@ -14,7 +15,7 @@ const title=kind==='benchmarks'?'benchmarks':'shipment';
 document.title=toolText(title)+' · SegueCarbonCredits';
 application.innerHTML=`<main class="widget-embed">${kind==='benchmarks'?marketTicker({embedded:true})
   :`<h1>${h('shipment')}</h1><p>${h('shipmentIntro')}</p>${estimator('shipment',{embedded:true})}`}
-  <footer><a href="/" target="_blank" rel="noopener noreferrer">${h('powered')}</a></footer></main>`;
+  <footer><a href="/" target="_blank" rel="noopener noreferrer">${h('powered')}</a><p>${productAttribution()}</p></footer></main>`;
 const lifecycle=new AbortController();
 bindFieldInfo(application,lifecycle.signal);
 bindMarketTicker(application,lifecycle.signal);

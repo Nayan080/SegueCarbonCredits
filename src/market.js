@@ -1,3 +1,4 @@
+import { uiIcon } from './ui-icons.js';
 import { htmlText } from './i18n.js';
 import { BEE_METHODS_URL } from './project-data.js';
 
@@ -18,7 +19,7 @@ export const fastTrack = [
   { id:'11', preset:'biochar', title:'Biochar (Agri-Waste / Parali Pyrolysis)', method:'Puro.earth / Verra VCS', detail:'Document residue sourcing, process records and durable end use for voluntary carbon removal.' },
 ];
 
-export const verifiedSource = (href,label) => `<a class="exp-text-link" href="${href}" target="_blank" rel="noopener">${htmlText(label)} <span aria-hidden="true">↗</span></a>`;
+export const verifiedSource = (href,label) => `<a class="exp-text-link" href="${href}" target="_blank" rel="noopener">${htmlText(label)} ${uiIcon('arrow')}</a>`;
 
 export function tradingRules() {
   return `<section class="section shell market-section" id="cerc-trading">

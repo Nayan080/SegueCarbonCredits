@@ -1,3 +1,4 @@
+import { summaryLabel } from './ui-icons.js';
 import { locale } from './i18n.js';
 import { esc } from './markup.js';
 import { bilingual,toolHtml as h } from './tools-copy.js';
@@ -68,7 +69,7 @@ export function faqStructured(path) {
 
 export function offerQuestions() {
   return `<section class="shell tool-shell tool-faq"><h2>${h('faq')}</h2>
-    ${faqEntries(offerFAQ).map(({name,text})=>`<details><summary>${esc(name)}</summary><p>${esc(text)}</p></details>`).join('')}</section>`;
+    ${faqEntries(offerFAQ).map(({name,text})=>`<details>${summaryLabel(esc(name))}<p>${esc(text)}</p></details>`).join('')}</section>`;
 }
 
 export function guidesPage() {
@@ -79,7 +80,7 @@ export function guidesPage() {
       ${guides.map(({id,title,paragraphs,question,answer,sources})=>`<article id="${id}" class="tool-guide">
         <h2>${esc(bilingual(title))}</h2><p class="market-source">${h('reviewed')} · <time datetime="${reviewed}">${esc(date)}</time></p>
         ${paragraphs.map(paragraph=>`<p>${esc(bilingual(paragraph))}</p>`).join('')}
-        <details><summary>${esc(bilingual(question))}</summary><p>${esc(bilingual(answer))}</p></details>
+        <details>${summaryLabel(esc(bilingual(question)))}<p>${esc(bilingual(answer))}</p></details>
         <ul>${sources.map(([name,url])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a></li>`).join('')}</ul>
       </article>`).join('')}
     </div></main>`;
